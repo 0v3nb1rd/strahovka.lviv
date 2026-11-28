@@ -19,7 +19,8 @@ const formatDate = (d: Date) =>
 
 type SearchParams = { env?: string; status?: string }
 
-export default async function LeadsPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function LeadsPage(props: { searchParams: Promise<SearchParams> }) {
+  const searchParams = await props.searchParams
   // Default: leads of this deployment's environment, so test leads stay out of sight on production.
   const env =
     searchParams.env === 'all' || LEAD_ENVS.includes(searchParams.env as never) ? searchParams.env! : currentEnv()

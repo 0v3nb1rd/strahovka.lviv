@@ -56,3 +56,7 @@ const RICH: sanitizeHtml.IOptions = {
 export const sanitizeInline = (html: string | null | undefined): string => (html ? sanitizeHtml(html, INLINE) : '')
 
 export const sanitizeRich = (html: string | null | undefined): string => (html ? sanitizeHtml(html, RICH) : '')
+
+/** Text without any tags or entities-as-markup, for <title>, meta description and other plain-text places. */
+export const toPlainText = (html: string | null | undefined): string =>
+  html ? sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} }).replace(/\s+/g, ' ').trim() : ''

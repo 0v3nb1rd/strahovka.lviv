@@ -1,22 +1,19 @@
-import dynamic from 'next/dynamic'
-
 import { getPostBySlug } from '@/lib/_actions/blog'
 import { sanitizeRich } from '@/lib/sanitize'
 import { baseUrl } from '@/utils'
 import BlurImage from '@/components/Blur-image'
 import LazyMount from '@/components/LazyMount'
-
-const DisqusComments = dynamic(() => import('@/components/DisqusComments'), { ssr: false })
-
+import DisqusComments from '@/components/DisqusCommentsClient'
 import { FooterBlock, HeaderBlock } from '@/components/NewsList'
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
-export default async function NewPage({ params }: Props) {
+export default async function NewPage(props: Props) {
+  const params = await props.params
   const data = await getPostBySlug(params.slug)
 
   return (

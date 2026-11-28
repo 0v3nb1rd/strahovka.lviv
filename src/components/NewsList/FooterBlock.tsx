@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useLocalStorage } from 'usehooks-ts'
 
 import { BiLike, BiShare, BiMessageAltDetail, BiBookmark } from 'react-icons/bi'
 

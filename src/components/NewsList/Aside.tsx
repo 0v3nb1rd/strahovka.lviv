@@ -1,7 +1,6 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useRouter } from 'next/router'
 
 import Link from 'next/link'
 import { BiInfoCircle, BiHome, BiNews } from 'react-icons/bi'
