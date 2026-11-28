@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 
-import ReCAPTCHA from 'react-google-recaptcha'
+import type ReCAPTCHA from 'react-google-recaptcha'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 
@@ -13,6 +13,7 @@ import Button from '../UI/Button'
 import Filed from '../Forms/Filed'
 import { newIdempotencyKey, sendContactForm, SendResult } from '@/lib/api'
 import { FormStatus, Honeypot } from '../Forms/LeadFormParts'
+import LazyReCAPTCHA from '../Forms/LazyReCAPTCHA'
 import { orderSchema } from '@/lib/validation/schema'
 
 export interface ServiceFormValues {
@@ -176,8 +177,7 @@ const Modal = (props: Props) => {
                 </div>
                 <Honeypot ref={honeypotRef} />
 
-                <ReCAPTCHA
-                  sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_KEY!}
+                <LazyReCAPTCHA
                   size="normal"
                   className="mt-4"
                   onChange={setCaptcha}

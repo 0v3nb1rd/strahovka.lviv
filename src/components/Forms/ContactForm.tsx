@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react'
 
-import ReCAPTCHA from 'react-google-recaptcha'
+import type ReCAPTCHA from 'react-google-recaptcha'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 
@@ -11,6 +11,7 @@ import Filed from './Filed'
 import { contactSchema } from '@/lib/validation/schema'
 import { newIdempotencyKey, sendContactForm, SendResult } from '@/lib/api'
 import { FormStatus, Honeypot } from './LeadFormParts'
+import LazyReCAPTCHA from './LazyReCAPTCHA'
 
 type FormValues = {
   fullName?: string
@@ -80,8 +81,7 @@ export default function ContactForm({ className, ...rest }: { className?: string
       </div>
       <Honeypot ref={honeypotRef} />
 
-      <ReCAPTCHA
-        sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_KEY!}
+      <LazyReCAPTCHA
         size="normal"
         className="mt-4"
         onChange={setCaptcha}
