@@ -1,5 +1,5 @@
-import Providers from '@/components/Providers'
 import { DrawerAdm } from './components'
+import { getSession } from '@/lib/auth/session'
 import '@/styles/globals.scss'
 
 type propType = {
@@ -11,23 +11,24 @@ export const metadata = {
   description: 'This is an admin panel',
 }
 
-export default function RootLayout(props: propType) {
+export default async function RootLayout(props: propType) {
+  // proxy.ts and each page enforce access; the layout only needs the user for the menu.
+  const session = await getSession()
+
   return (
     // Browser extensions add attributes to <html> before hydration; this only silences that element.
     <html lang="uk" suppressHydrationWarning>
       <body>
-        <Providers>
-          <div className="drawer drawer-mobile">
-            <input id="drawer-adm" type="checkbox" className="drawer-toggle" />
-            <div className="drawer-content">
-              <label htmlFor="drawer-adm" className="btn-primary drawer-button btn lg:hidden">
-                Open drawer
-              </label>
-              {props.children}
-            </div>
-            <DrawerAdm />
+        <div className="drawer-mobile drawer">
+          <input id="drawer-adm" type="checkbox" className="drawer-toggle" />
+          <div className="drawer-content">
+            <label htmlFor="drawer-adm" className="btn-primary drawer-button btn lg:hidden">
+              Open drawer
+            </label>
+            {props.children}
           </div>
-        </Providers>
+          <DrawerAdm user={session ? { name: session.user.name, role: session.user.role } : null} />
+        </div>
       </body>
     </html>
   )

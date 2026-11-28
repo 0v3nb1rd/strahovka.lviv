@@ -3,6 +3,9 @@
 // Use the SQL-like API only (select/insert/update…), not `db.query…`: the relational API is
 // rewritten in drizzle-orm 1.0, so relations are intentionally not defined here.
 import {
+  bigint,
+  boolean,
+  check,
   foreignKey,
   index,
   integer,
@@ -68,17 +71,117 @@ export const service = pgTable(
   ]
 )
 
+// Better Auth tables and columns (src/lib/auth.ts). TS keys are the field names Better Auth uses,
+// DB columns are snake_case; new timestamps are timestamptz.
+const authTs = { precision: 3, mode: 'date', withTimezone: true } as const
+
+/** Roles stored in User.role; permissions per role are in src/lib/auth/permissions.ts. */
+export const ROLES = ['root', 'admin', 'manager', 'user'] as const
+export type Role = (typeof ROLES)[number]
+
 export const user = pgTable(
   'User',
   {
     id: serial().primaryKey().notNull(),
     email: text().notNull(),
-    name: text(),
-    password: text().notNull(),
-    role: text(),
+    name: text().notNull(),
+    // Legacy bcrypt hash from NextAuth. Copied to Account (provider_id 'credential') by migration
+    // 0001; Better Auth does not read it. Drop the column once password sign-in is verified.
+    password: text(),
+    role: text().$type<Role>().default('user').notNull(),
+    emailVerified: boolean('email_verified').default(false).notNull(),
+    image: text(),
+    createdAt: timestamp('created_at', authTs).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', authTs)
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+    // admin plugin
+    banned: boolean().default(false),
+    banReason: text('ban_reason'),
+    banExpires: timestamp('ban_expires', authTs),
   },
-  (table) => [uniqueIndex('User_email_key').using('btree', table.email.asc().nullsLast().op('text_ops'))]
+  (table) => [
+    uniqueIndex('User_email_key').using('btree', table.email.asc().nullsLast().op('text_ops')),
+    check('User_role_check', sql`${table.role} IN ('root', 'admin', 'manager', 'user')`),
+  ]
 )
+
+export const session = pgTable(
+  'session',
+  {
+    id: serial().primaryKey(),
+    token: text().notNull().unique(),
+    userId: integer('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    expiresAt: timestamp('expires_at', authTs).notNull(),
+    ipAddress: text('ip_address'),
+    userAgent: text('user_agent'),
+    createdAt: timestamp('created_at', authTs).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', authTs)
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+    // admin plugin (impersonation is not granted to any role)
+    impersonatedBy: integer('impersonated_by'),
+  },
+  (table) => [index('session_user_id_idx').on(table.userId)]
+)
+
+export const account = pgTable(
+  'account',
+  {
+    id: serial().primaryKey(),
+    // Provider's user id; for 'credential' it is the User id.
+    accountId: text('account_id').notNull(),
+    providerId: text('provider_id').notNull(),
+    userId: integer('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    accessToken: text('access_token'),
+    refreshToken: text('refresh_token'),
+    idToken: text('id_token'),
+    accessTokenExpiresAt: timestamp('access_token_expires_at', authTs),
+    refreshTokenExpiresAt: timestamp('refresh_token_expires_at', authTs),
+    scope: text(),
+    // bcrypt hash for 'credential' accounts
+    password: text(),
+    createdAt: timestamp('created_at', authTs).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', authTs)
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [
+    index('account_user_id_idx').on(table.userId),
+    uniqueIndex('account_provider_account_key').on(table.providerId, table.accountId),
+  ]
+)
+
+export const verification = pgTable(
+  'verification',
+  {
+    id: serial().primaryKey(),
+    identifier: text().notNull(),
+    value: text().notNull(),
+    expiresAt: timestamp('expires_at', authTs).notNull(),
+    createdAt: timestamp('created_at', authTs).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', authTs)
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [index('verification_identifier_idx').on(table.identifier)]
+)
+
+// Rate limit counters (rateLimit.storage 'database': serverless instances share no memory).
+export const rateLimit = pgTable('rate_limit', {
+  id: serial().primaryKey(),
+  key: text().notNull().unique(),
+  count: integer().notNull(),
+  lastRequest: bigint('last_request', { mode: 'number' }).notNull(),
+})
 
 export const post = pgTable(
   'Post',

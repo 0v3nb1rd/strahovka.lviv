@@ -1,8 +1,10 @@
 import { getPosts } from '@/lib/_actions/blog'
 
 import NewsList from '@/components/NewsList/NewsList'
+import { requirePagePermission } from '@/lib/auth/session'
 
 export default async function NewsPage() {
+  await requirePagePermission({ content: ['edit'] }, '/adm/blog/')
   const newsData = await getPosts()
 
   return (

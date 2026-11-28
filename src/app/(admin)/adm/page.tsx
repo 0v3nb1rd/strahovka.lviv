@@ -1,11 +1,12 @@
-// import { SessionProvider } from 'next-auth/react'
+import { requirePagePermission } from '@/lib/auth/session'
 
 interface Props {
   Component: React.ReactNode
   props: any
 }
 
-export default function Admin() {
+export default async function Admin() {
+  await requirePagePermission({ lead: ['view'] }, '/adm/')
   return (
     <section className="p-4">
       <div className="container">
