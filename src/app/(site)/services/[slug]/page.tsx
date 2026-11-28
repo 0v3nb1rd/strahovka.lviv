@@ -9,7 +9,7 @@ import { Suspense } from 'react'
 import Badge from '@/components/Badge'
 
 interface Props {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 const loader = `
@@ -17,7 +17,8 @@ const loader = `
     <div className="spinner"></div>
   </div>`
 
-export default async function NewPage({ params }: Props) {
+export default async function NewPage(props: Props) {
+  const params = await props.params
   const { serviceCat } = await getServiceCatBySlug(params.slug)
   const { service } = await getRelatedService(serviceCat?.id || 1)
 
@@ -44,7 +45,7 @@ export default async function NewPage({ params }: Props) {
         <div className="title mx-auto w-[42rem] max-w-full">
           <div className="flex flex-col items-center">
             <span
-              className="badge-secondary badge badge-lg mb-3"
+              className="badge badge-secondary badge-lg mb-3"
               dangerouslySetInnerHTML={{ __html: sanitizeInline(serviceCat?.category_ua) }}
             />
             <h1
@@ -55,7 +56,14 @@ export default async function NewPage({ params }: Props) {
         </div>
 
         <div className="relative h-52 overflow-hidden  rounded-2xl sm:h-64 md:h-[480px]">
-          <BlurImage src={`${serviceCat?.image_url}`} className="object-cover" alt={`${serviceCat?.title}`} fill priority sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+          <BlurImage
+            src={`${serviceCat?.image_url}`}
+            className="object-cover"
+            alt={`${serviceCat?.title}`}
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          />
         </div>
 
         <div

@@ -1,12 +1,13 @@
 'use client'
 
 import Image, { ImageProps } from 'next/image'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 export default function BlurImage(props: ImageProps) {
   const [loading, setLoading] = useState(true)
-  const [src, setSrc] = useState(props.src)
-  useEffect(() => setSrc(props.src), [props.src]) // update the `src` value when the `prop.src` value changes
+  // The src that failed to load; a new `props.src` is tried again automatically.
+  const [failedSrc, setFailedSrc] = useState<ImageProps['src'] | null>(null)
+  const src = failedSrc === props.src ? `https://avatar.vercel.sh/${props.alt}` : props.src
 
   return (
     <Image
@@ -18,7 +19,7 @@ export default function BlurImage(props: ImageProps) {
         setLoading(false)
       }}
       onError={() => {
-        setSrc(`https://avatar.vercel.sh/${props.alt}`) // if the image fails to load, use the default avatar
+        setFailedSrc(props.src) // if the image fails to load, use the default avatar
       }}
     />
   )

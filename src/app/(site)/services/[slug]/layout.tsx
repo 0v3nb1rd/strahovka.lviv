@@ -1,32 +1,23 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
-interface RootLayoutProps {
-  children: React.ReactNode
-  params: { slug: string }
-}
+import { getServiceCatBySlug } from '@/lib/_actions/services'
+import { toPlainText } from '@/lib/sanitize'
 
-// Old versions
-// export const metadata = {
-//   title: 'Страхові послуги | Strahovka.lviv',
-//   description:
-//     "Послуги Страхування у Львові та Україні | Автострахування Страхування майна Страхування здоров'я Калькулятор розрахунку ціни тел. 0687678898; 0936555899",
-// }
+type Props = { children: React.ReactNode; params: Promise<{ slug: string }> }
 
-type Post = {
-  userId: number
-  id: number
-  title: string
-  body: string
-}
-// ToDo: replace before Production
-export async function generateMetadata({ params }: RootLayoutProps): Promise<Metadata> {
-  const res = await fetch(`https://jsonplaceholder.typicode.com/posts${1}`)
-  const data = (await res.json()) as Post
+export async function generateMetadata(props: Omit<Props, 'children'>): Promise<Metadata> {
+  const { slug } = await props.params
+  const { serviceCat } = await getServiceCatBySlug(slug)
+  if (!serviceCat) return {}
+
+  const title = toPlainText(serviceCat.title)
+  const description = toPlainText(serviceCat.short_text)
   return {
-    title: data.title,
+    title: title ? `${title} | Strahovka.lviv` : undefined,
+    description: description || undefined,
   }
 }
 
-export default function ServiceLayout({ children, params }: RootLayoutProps) {
+export default function ServiceLayout({ children }: Props) {
   return <>{children}</>
 }

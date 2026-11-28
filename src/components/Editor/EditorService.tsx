@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { revalidatePath } from 'next/cache'
 
 import type { Service, Service_category } from '@/db/schema'
 import BlurImage from '@/components/Blur-image'
@@ -22,7 +21,7 @@ export const EditorService = ({ serviceCat }: { serviceCat: Service_category }) 
         <div className="flex flex-col gap-8">
           <div className="title mx-auto w-[42rem] max-w-full">
             <div className="flex flex-col items-center">
-              <span className="badge-secondary badge badge-lg mb-3">{serviceCat?.category_ua}</span>
+              <span className="badge badge-secondary badge-lg mb-3">{serviceCat?.category_ua}</span>
               <EditTitle id={serviceCat?.id} text={serviceCat?.title} ref={refTitle} />
             </div>
           </div>
