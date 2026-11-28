@@ -60,14 +60,23 @@ const Modal = (props: Props) => {
     }
   }, [])
 
+  // Closing the modal clears the captcha and the status message (state adjusted during render,
+  // https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes).
+  const [prevChecked, setPrevChecked] = useState(checked)
+  if (checked !== prevChecked) {
+    setPrevChecked(checked)
+    if (!checked) {
+      setCaptcha(null)
+      setResult(null)
+    }
+  }
+
   useEffect(() => {
     if (checked) {
       // New key per opening of the modal: one opening = at most one stored lead.
       idempotencyKey.current = newIdempotencyKey()
     } else {
       recaptchaRef.current?.reset()
-      setCaptcha(null)
-      setResult(null)
     }
   }, [checked])
 
@@ -163,7 +172,7 @@ const Modal = (props: Props) => {
                 <p className="mt-1 text-3xl font-semibold text-gray-600">{title}</p>
               </div>
 
-              <Form onSubmit={handleSubmit(onSubmit)}>
+              <Form onSubmit={(event) => handleSubmit(onSubmit)(event)}>
                 <div className="flex flex-col gap-6">
                   <Filed register={register} errors={errors?.fullName} fieldName="fullName" label="Ім'я" required />
                   <Filed register={register} errors={errors?.phone} fieldName="phone" label="Телефон" required />

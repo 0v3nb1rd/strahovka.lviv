@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Image from 'next/image'
 
 const PromoSection = () => {
@@ -8,9 +9,9 @@ const PromoSection = () => {
           Поліс ОСАЦВ не захищає Ваш автомобіль. Він захищає інших учасників дорожнього руху, яким може бути завдано
           шкоди, якщо Ви стали винуватцем ДТП.
         </p>
-        <a href="/" className="btn-outline btn">
+        <Link href="/" className="btn-outline btn">
           Детальніше
-        </a>
+        </Link>
       </div>
       <div className="pic">
         <Image src="https://picsum.photos/600/300" width={520} height={300} alt="promo image" />

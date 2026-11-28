@@ -69,7 +69,7 @@ export default function CtaBlock() {
         </h3>
 
         <Form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={(event) => handleSubmit(onSubmit)(event)}
           className="mx-auto mt-4 flex w-full max-w-md flex-col gap-3 sm:flex-row sm:gap-0"
         >
           <input

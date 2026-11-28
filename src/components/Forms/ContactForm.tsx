@@ -65,7 +65,7 @@ export default function ContactForm({ className, ...rest }: { className?: string
     }
   }
   return (
-    <Form onSubmit={handleSubmit(onSubmit)} className={className}>
+    <Form onSubmit={(event) => handleSubmit(onSubmit)(event)} className={className}>
       <div className="flex flex-col gap-6">
         <Filed register={register} errors={errors?.fullName} fieldName="fullName" label="Ваше ім'я" required />
         <Filed register={register} errors={errors?.phone} fieldName="phone" label="Телефон" required />
