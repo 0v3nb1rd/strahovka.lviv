@@ -35,6 +35,9 @@ export interface ISiteConfig {
 	}
 }
 
+// Facebook page shown by the Page plugin on the blog (differs from socialLinks.facebook).
+export const facebookPageUrl = 'https://www.facebook.com/pustomyty.online/'
+
 const siteConfig: ISiteConfig = {
   siteName: 'STRAHOVKA',
   logo_src: '/logo_old.svg',

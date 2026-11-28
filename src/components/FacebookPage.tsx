@@ -1,6 +1,8 @@
 'use client'
 
 import { FacebookErrorBoundary, FacebookProvider, Page } from 'react-facebook'
+import { facebookPageUrl } from '@/config/site'
+import { FACEBOOK_PAGE_HEIGHT, FACEBOOK_PAGE_WIDTH } from './facebookPageSize'
 
 const FacebookPage = () => {
   return (
@@ -13,8 +15,12 @@ const FacebookPage = () => {
         }
       >
         <Page
-          href="https://www.facebook.com/pustomyty.online/"
+          href={facebookPageUrl}
           tabs="timeline"
+          width={FACEBOOK_PAGE_WIDTH}
+          height={FACEBOOK_PAGE_HEIGHT}
+          // Fit the sidebar column (304 px on 2xl): the plugin renders at its container width.
+          adaptContainerWidth
         />
       </FacebookErrorBoundary>
     </FacebookProvider>

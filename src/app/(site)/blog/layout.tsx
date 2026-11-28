@@ -1,12 +1,10 @@
-import dynamic from 'next/dynamic'
 import { Suspense } from 'react'
 
 import RelatedPosts from '@/components/RelatedNews'
 import Aside from '@/components/NewsList/Aside'
 import LoadingNews from './components/LoadingNews'
 import LoadingTopNews from './components/LoadingTopNews'
-
-const FacebookPage = dynamic(() => import('@/components/FacebookPage'), { ssr: false })
+import FacebookPageFacade from '@/components/FacebookPageFacade'
 
 export const metadata = {
   title: 'Новини | Strahovka.lviv',
@@ -32,8 +30,8 @@ const NewsLayout = async (props: any) => {
                 <RelatedPosts maxLength={3} />
               </Suspense>
             </div>
-            <div className="mx-2">
-              <FacebookPage />
+            <div className="mx-2 w-[calc(100%-1rem)] max-w-[340px] shrink-0">
+              <FacebookPageFacade />
             </div>
           </section>
 
