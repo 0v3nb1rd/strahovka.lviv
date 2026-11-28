@@ -1,13 +1,14 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import ReCAPTCHA from 'react-google-recaptcha'
+import type ReCAPTCHA from 'react-google-recaptcha'
 import { Button, Form } from '../UI'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { subscribeSchema } from '@/lib/validation/schema'
 import { newIdempotencyKey, sendContactForm, SendResult } from '@/lib/api'
 import { FormStatus, Honeypot } from './LeadFormParts'
+import LazyReCAPTCHA from './LazyReCAPTCHA'
 
 type SubscribeValues = {
   email: string
@@ -87,8 +88,7 @@ export default function CtaBlock() {
           </Button>
           <Honeypot ref={honeypotRef} />
         </Form>
-        <ReCAPTCHA
-          sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_KEY!}
+        <LazyReCAPTCHA
           size="normal"
           className="mt-4"
           onChange={setCaptcha}
