@@ -24,7 +24,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout(props: propType) {
   return (
-    <html lang={`uk`}>
+    // Browser extensions add attributes to <html> before hydration; this only silences that element.
+    <html lang="uk" suppressHydrationWarning>
       <body>
         <div className="drawer absolute">
           <input
