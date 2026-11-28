@@ -4,6 +4,7 @@ import { getPostBySlug } from '@/lib/_actions/blog'
 import { sanitizeRich } from '@/lib/sanitize'
 import { baseUrl } from '@/utils'
 import BlurImage from '@/components/Blur-image'
+import LazyMount from '@/components/LazyMount'
 
 const DisqusComments = dynamic(() => import('@/components/DisqusComments'), { ssr: false })
 
@@ -52,7 +53,14 @@ export default async function NewPage({ params }: Props) {
 
       <div className="relative mb-6 flex h-full flex-col overflow-hidden rounded-2xl bg-white">
         <div className="p-5">
-          <DisqusComments post={{ id: '1', title: data?.title }} path={`${baseUrl}/news/${params.slug}`} />
+          {/* Disqus (~480 kB) loads near the viewport, after page load and on an idle main thread. */}
+          <LazyMount
+            whenIdle
+            placeholderClassName="min-h-[300px]"
+            placeholder={<p className="text-sm text-gray-500">Коментарі завантажуються…</p>}
+          >
+            <DisqusComments post={{ id: '1', title: data?.title }} path={`${baseUrl}/news/${params.slug}`} />
+          </LazyMount>
           <p>Comments Block: </p>
         </div>
       </div>
