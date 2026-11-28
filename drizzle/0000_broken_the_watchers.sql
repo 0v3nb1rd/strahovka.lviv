@@ -1,0 +1,3 @@
+-- Baseline: these tables already existed (created by Prisma migrations) when the project moved
+-- to Drizzle, so this migration is intentionally empty. Applying it only records it in
+-- drizzle.__drizzle_migrations; the schema it stands for is drizzle/meta/0000_snapshot.json.
