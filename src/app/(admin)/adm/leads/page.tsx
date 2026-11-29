@@ -3,6 +3,7 @@ import type { LeadStatus } from '@/db/schema'
 
 import { currentEnv, LEAD_ENVS, LeadPayload, listLeads } from '@/lib/leads'
 import RetryButton from './RetryButton'
+import { requirePagePermission } from '@/lib/auth/session'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,6 +21,7 @@ const formatDate = (d: Date) =>
 type SearchParams = { env?: string; status?: string }
 
 export default async function LeadsPage(props: { searchParams: Promise<SearchParams> }) {
+  await requirePagePermission({ lead: ['view'] }, '/adm/leads/')
   const searchParams = await props.searchParams
   // Default: leads of this deployment's environment, so test leads stay out of sight on production.
   const env =

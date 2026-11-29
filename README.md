@@ -7,7 +7,7 @@ A modern, bilingual (Ukrainian/English) insurance website built with Next.js, fe
 ## Features
 
 - 🌐 Bilingual support (Ukrainian/English)
-- 🔒 Secure authentication with NextAuth.js
+- 🔒 Authentication with Better Auth (Google sign-in, roles for the admin area)
 - 📱 Responsive design with Tailwind CSS and DaisyUI
 - 📝 Rich text editor (TinyMCE) for content management
 - 📧 Email notifications
@@ -20,11 +20,11 @@ A modern, bilingual (Ukrainian/English) insurance website built with Next.js, fe
 
 ## Tech Stack
 
-- **Framework:** Next.js 14
+- **Framework:** Next.js 16
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS, DaisyUI
 - **Database:** PostgreSQL (Neon) with Drizzle ORM
-- **Authentication:** NextAuth.js
+- **Authentication:** Better Auth
 - **Form Handling:** React Hook Form with Yup validation
 - **Content Editor:** TinyMCE
 - **Email:** Nodemailer
@@ -61,7 +61,9 @@ A modern, bilingual (Ukrainian/English) insurance website built with Next.js, fe
    DATABASE_URL="postgresql://user:password@localhost:5432/strahovka"
    NEXT_PUBLIC_RECAPTCHA_KEY="your-recaptcha-public-key"
    RECAPTCHA_SECRET_KEY="your-recaptcha-secret-key"
-   NEXTAUTH_SECRET="your-nextauth-secret"
+   BETTER_AUTH_SECRET="random-string"   # openssl rand -base64 32
+   GOOGLE_CLIENT_ID="…"                # optional: Google sign-in
+   GOOGLE_CLIENT_SECRET="…"
    NEXT_PUBLIC_TINY_KEY="your-tinymce-key"
    ```
 

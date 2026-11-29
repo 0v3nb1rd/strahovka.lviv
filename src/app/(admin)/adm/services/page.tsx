@@ -1,9 +1,11 @@
 import { ServiceList } from '@/components/Services'
 import { getServiceCat } from '@/lib/_actions/services'
+import { requirePagePermission } from '@/lib/auth/session'
 
 export const dynamic = 'force-dynamic'
 
 export default async function ServicePage() {
+  await requirePagePermission({ content: ['edit'] }, '/adm/services/')
   const { serviceCat } = await getServiceCat()
 
   return (

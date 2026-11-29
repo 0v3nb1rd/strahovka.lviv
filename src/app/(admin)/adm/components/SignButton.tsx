@@ -1,23 +1,27 @@
 'use client'
 
-import { signIn, signOut, useSession } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
-export default function SignButton() {
-  const { data: session } = useSession()
+import { authClient } from '@/lib/auth-client'
 
-  if (session && session.user) {
-    return (
-      <div className="mx-auto flex items-center gap-4">
-        <p className="text-sky-600">{session.user.name}</p>
-        <button onClick={() => signOut()} className="btn-secondary btn">
-          Sign Out
-        </button>
-      </div>
-    )
+export default function SignButton({ name }: { name: string }) {
+  const router = useRouter()
+  const [pending, setPending] = useState(false)
+
+  async function signOut() {
+    setPending(true)
+    await authClient.signOut()
+    router.replace('/login/')
+    router.refresh()
   }
+
   return (
-    <button onClick={() => signIn()} className="btn-primary btn">
-      Sign In
-    </button>
+    <div className="mx-auto flex items-center gap-4">
+      <p className="text-sky-600">{name}</p>
+      <button type="button" onClick={signOut} disabled={pending} className="btn-secondary btn">
+        Вийти
+      </button>
+    </div>
   )
 }
