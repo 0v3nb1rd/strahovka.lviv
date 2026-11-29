@@ -102,6 +102,8 @@ export const user = pgTable(
     banned: boolean().default(false),
     banReason: text('ban_reason'),
     banExpires: timestamp('ban_expires', authTs),
+    // lastLoginMethod plugin: 'google' | 'email' (password); null until the next sign-in
+    lastLoginMethod: text('last_login_method'),
   },
   (table) => [
     uniqueIndex('users_email_key').using('btree', table.email.asc().nullsLast().op('text_ops')),

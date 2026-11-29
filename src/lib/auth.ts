@@ -1,11 +1,14 @@
 import { betterAuth, type BaseURLConfig } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
-import { admin } from 'better-auth/plugins'
+import { admin, lastLoginMethod } from 'better-auth/plugins'
+import { APIError, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api'
 import * as bcrypt from 'bcrypt'
 
 import { db } from '@/lib/db'
-import { account, rateLimit, session, user, verification } from '@/db/schema'
+import { account, rateLimit, ROLES, session, user, verification, type Role } from '@/db/schema'
 import { ac, roles } from '@/lib/auth/permissions'
+import { checkUserAdminAction, type UserAdminAction } from '@/lib/auth/user-admin-rules'
+import { countActiveRoots, getUserRole } from '@/lib/users'
 import { isMailConfigured, sendUserEmail } from '@/lib/mailer/mailer'
 import { baseUrl } from '@/utils'
 
@@ -29,6 +32,46 @@ export const googleSignInEnabled = !isPreview && !!googleClientId && !!googleCli
 
 const MINUTE = 60
 const DAY = 24 * 60 * MINUTE
+
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
+const isRole = (role: unknown): role is Role => typeof role === 'string' && (ROLES as readonly string[]).includes(role)
+
+// Target-side rules for the admin plugin's /admin/* endpoints (see user-admin-rules.ts). Requests
+// without a target user (list-users) or without a session pass through: the plugin itself answers
+// 401/403/404 for those.
+const guardUserAdmin = createAuthMiddleware(async (ctx) => {
+  if (!ctx.path.startsWith('/admin/')) return
+  const body = isObject(ctx.body) ? ctx.body : {}
+  // The target as the plugin reads it: `query.id` on get-user, `body.userId` everywhere else. A
+  // present but malformed value (null, object, "abc") is rejected here: the plugin would coerce it.
+  const query = isObject(ctx.query) ? ctx.query : {}
+  const hasId = ctx.path === '/admin/get-user' ? 'id' in query : 'userId' in body
+  if (!hasId) return
+  const rawId = ctx.path === '/admin/get-user' ? query.id : body.userId
+  if (!/^\d{1,9}$/.test(String(rawId))) throw new APIError('BAD_REQUEST', { message: 'Невірний id користувача' })
+  const targetId = Number(rawId)
+
+  const actorSession = await getSessionFromCtx(ctx, { disableCookieCache: true })
+  if (!actorSession || !isRole(actorSession.user.role)) return
+  const targetRole = await getUserRole(targetId)
+  if (!targetRole) return
+
+  const data = isObject(body.data) ? body.data : undefined
+  let action: UserAdminAction = 'other'
+  let newRole: unknown
+  if (ctx.path === '/admin/set-role') [action, newRole] = ['set-role', body.role]
+  else if (ctx.path === '/admin/update-user' && data && 'role' in data) [action, newRole] = ['set-role', data.role]
+  else if (ctx.path === '/admin/ban-user') action = 'ban'
+
+  const result = checkUserAdminAction({
+    actor: { id: Number(actorSession.user.id), role: actorSession.user.role },
+    target: { id: targetId, role: targetRole },
+    action,
+    newRole,
+    rootCount: targetRole === 'root' ? await countActiveRoots() : 0,
+  })
+  if (!result.ok) throw new APIError(result.status === 403 ? 'FORBIDDEN' : 'BAD_REQUEST', { message: result.message })
+})
 
 export const auth = betterAuth({
   appName: 'Страхування Львів',
@@ -103,7 +146,13 @@ export const auth = betterAuth({
       '/reset-password': { window: 15 * MINUTE, max: 5 },
     },
   },
-  plugins: [admin({ ac, roles, defaultRole: 'user', adminRoles: ['root'] })],
+  hooks: { before: guardUserAdmin },
+  plugins: [
+    admin({ ac, roles, defaultRole: 'user', adminRoles: ['root'] }),
+    // `users.last_login_method` ('google' | 'email') for /adm/users. The plugin's own cookie (readable
+    // by page scripts, 30 days) is only a sign-in page hint we do not use, so it is not set.
+    lastLoginMethod({ storeInDatabase: true, beforeStoreCookie: () => false }),
+  ],
   telemetry: { enabled: false },
 })
 
