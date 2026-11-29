@@ -12,8 +12,9 @@ export const metadata = {
 }
 
 export default async function RootLayout(props: propType) {
-  // proxy.ts and each page enforce access; the layout only needs the user for the menu.
-  const session = await getSession()
+  // proxy.ts and each page enforce access; the layout only needs the user for the menu. Fresh, like
+  // the page guard (one cached DB read per request), so the menu matches the current role.
+  const session = await getSession({ fresh: true })
 
   return (
     // Browser extensions add attributes to <html> before hydration; this only silences that element.
