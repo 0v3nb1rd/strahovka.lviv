@@ -1,4 +1,5 @@
 // Server only: imports the auth instance (DB, bcrypt). Client components use lib/auth-client.ts.
+import { cache } from 'react'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 
@@ -10,19 +11,27 @@ import { can, canEnterAdmin, type Permissions } from '@/lib/auth/permissions'
  * change or ban made a moment ago is already seen (use it before writes).
  */
 export async function getSession({ fresh = false } = {}) {
-  return auth.api.getSession({
+  return fresh ? getFreshSession() : readSession(false)
+}
+
+const readSession = async (fresh: boolean) =>
+  auth.api.getSession({
     headers: await headers(),
     query: fresh ? { disableCookieCache: true } : undefined,
   })
-}
+
+// One DB read per request: the admin layout and the page both ask for the fresh session.
+const getFreshSession = cache(() => readSession(true))
 
 /**
  * Guard for admin pages; `proxy.ts` checks the same, this is the second line. No session → sign-in
  * page (back to `path` afterwards); a non-staff user → home page; staff without this
  * permission (a manager on a content page) → the admin start page.
+ * Reads the DB, not the cookie cache: a banned or demoted user loses the admin pages at once, not
+ * after the cache's 5 minutes (`proxy.ts` still uses the cache and lets them through until then).
  */
 export async function requirePagePermission(permissions: Permissions, path: string) {
-  const session = await getSession()
+  const session = await getSession({ fresh: true })
   if (!session) redirect(`/login/?next=${encodeURIComponent(path)}`)
   if (!canEnterAdmin(session.user.role)) redirect('/')
   if (!can(session.user.role, permissions)) redirect('/adm/')

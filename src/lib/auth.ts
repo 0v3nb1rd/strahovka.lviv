@@ -130,8 +130,9 @@ export const auth = betterAuth({
   session: {
     expiresIn: 7 * DAY,
     updateAge: DAY,
-    // Signed copy of the session in a cookie: fewer DB reads per page. Role changes and bans reach
-    // pages that read the cache within maxAge; permission checks before writes bypass it.
+    // Signed copy of the session in a cookie: fewer DB reads per page. Public pages and proxy.ts see
+    // role changes and bans within maxAge; admin pages (requirePagePermission) and permission checks
+    // before writes read the DB.
     cookieCache: { enabled: true, maxAge: 5 * MINUTE },
   },
   rateLimit: {
