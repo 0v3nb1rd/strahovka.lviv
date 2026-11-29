@@ -22,6 +22,13 @@
       "when": 1795915237520,
       "tag": "0002_snake_case_names",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795977644625,
+      "tag": "0003_drop_compat_views",
+      "breakpoints": true
     }
   ]
 }
