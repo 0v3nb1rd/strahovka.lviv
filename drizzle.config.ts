@@ -30,8 +30,6 @@ export default defineConfig({
   schema: './src/db/schema.ts',
   out: './drizzle',
   dbCredentials: { url },
-  // Prisma's migration history stays in the DB for now; it is not part of the app schema.
-  tablesFilter: ['!_prisma_migrations'],
   // Keep DB column names as TypeScript keys (title_ua, like_count…), the same names Prisma exposed.
   introspect: { casing: 'preserve' },
   strict: true,

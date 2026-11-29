@@ -1,5 +1,7 @@
-// Drizzle schema of the existing database (introspected with `drizzle-kit pull` from the dev
-// branch, 27.11.2026). Table and column names are the ones Prisma created; keep them as they are.
+// Drizzle schema. Tables were created by Prisma and introspected with `drizzle-kit pull`
+// (27.11.2026); migration 0002 renamed every table, column, enum, index and constraint to
+// lowercase snake_case (plural table names: `user` is a reserved word in PostgreSQL).
+// TS keys stay as they were (`title_ua`, `idempotencyKey`): DB names are set explicitly.
 // Use the SQL-like API only (select/insert/update…), not `db.query…`: the relational API is
 // rewritten in drizzle-orm 1.0, so relations are intentionally not defined here.
 import {
@@ -22,11 +24,11 @@ import { sql } from 'drizzle-orm'
 // Prisma stored UTC in `timestamp(3)` without time zone; mode 'date' reads it back as UTC Date.
 const ts = { precision: 3, mode: 'date' } as const
 
-export const leadStatus = pgEnum('LeadStatus', ['new', 'delivered', 'failed'])
-export const leadType = pgEnum('LeadType', ['service', 'contacts', 'subscribe'])
+export const leadStatus = pgEnum('lead_status', ['new', 'delivered', 'failed'])
+export const leadType = pgEnum('lead_type', ['service', 'contacts', 'subscribe'])
 
 export const serviceCategory = pgTable(
-  'Service_category',
+  'service_categories',
   {
     id: serial().primaryKey().notNull(),
     title: text().notNull(),
@@ -41,11 +43,11 @@ export const serviceCategory = pgTable(
     image_url: text(),
     created_at: timestamp(ts).default(sql`CURRENT_TIMESTAMP`),
   },
-  (table) => [uniqueIndex('Service_category_slug_key').using('btree', table.slug.asc().nullsLast().op('text_ops'))]
+  (table) => [uniqueIndex('service_categories_slug_key').using('btree', table.slug.asc().nullsLast().op('text_ops'))]
 )
 
 export const service = pgTable(
-  'Service',
+  'services',
   {
     id: serial().primaryKey().notNull(),
     title: text().notNull(),
@@ -60,11 +62,11 @@ export const service = pgTable(
     created_at: timestamp(ts).default(sql`CURRENT_TIMESTAMP`),
   },
   (table) => [
-    uniqueIndex('Service_slug_key').using('btree', table.slug.asc().nullsLast().op('text_ops')),
+    uniqueIndex('services_slug_key').using('btree', table.slug.asc().nullsLast().op('text_ops')),
     foreignKey({
       columns: [table.services_category_id],
       foreignColumns: [serviceCategory.id],
-      name: 'Service_services_category_id_fkey',
+      name: 'services_services_category_id_fkey',
     })
       .onUpdate('cascade')
       .onDelete('restrict'),
@@ -75,17 +77,17 @@ export const service = pgTable(
 // DB columns are snake_case; new timestamps are timestamptz.
 const authTs = { precision: 3, mode: 'date', withTimezone: true } as const
 
-/** Roles stored in User.role; permissions per role are in src/lib/auth/permissions.ts. */
+/** Roles stored in users.role; permissions per role are in src/lib/auth/permissions.ts. */
 export const ROLES = ['root', 'admin', 'manager', 'user'] as const
 export type Role = (typeof ROLES)[number]
 
 export const user = pgTable(
-  'User',
+  'users',
   {
     id: serial().primaryKey().notNull(),
     email: text().notNull(),
     name: text().notNull(),
-    // Legacy bcrypt hash from NextAuth. Copied to Account (provider_id 'credential') by migration
+    // Legacy bcrypt hash from NextAuth. Copied to accounts (provider_id 'credential') by migration
     // 0001; Better Auth does not read it. Drop the column once password sign-in is verified.
     password: text(),
     role: text().$type<Role>().default('user').notNull(),
@@ -102,13 +104,13 @@ export const user = pgTable(
     banExpires: timestamp('ban_expires', authTs),
   },
   (table) => [
-    uniqueIndex('User_email_key').using('btree', table.email.asc().nullsLast().op('text_ops')),
-    check('User_role_check', sql`${table.role} IN ('root', 'admin', 'manager', 'user')`),
+    uniqueIndex('users_email_key').using('btree', table.email.asc().nullsLast().op('text_ops')),
+    check('users_role_check', sql`${table.role} IN ('root', 'admin', 'manager', 'user')`),
   ]
 )
 
 export const session = pgTable(
-  'session',
+  'sessions',
   {
     id: serial().primaryKey(),
     token: text().notNull().unique(),
@@ -126,11 +128,11 @@ export const session = pgTable(
     // admin plugin (impersonation is not granted to any role)
     impersonatedBy: integer('impersonated_by'),
   },
-  (table) => [index('session_user_id_idx').on(table.userId)]
+  (table) => [index('sessions_user_id_idx').on(table.userId)]
 )
 
 export const account = pgTable(
-  'account',
+  'accounts',
   {
     id: serial().primaryKey(),
     // Provider's user id; for 'credential' it is the User id.
@@ -154,13 +156,13 @@ export const account = pgTable(
       .notNull(),
   },
   (table) => [
-    index('account_user_id_idx').on(table.userId),
-    uniqueIndex('account_provider_account_key').on(table.providerId, table.accountId),
+    index('accounts_user_id_idx').on(table.userId),
+    uniqueIndex('accounts_provider_account_key').on(table.providerId, table.accountId),
   ]
 )
 
 export const verification = pgTable(
-  'verification',
+  'verifications',
   {
     id: serial().primaryKey(),
     identifier: text().notNull(),
@@ -172,11 +174,11 @@ export const verification = pgTable(
       .$onUpdate(() => new Date())
       .notNull(),
   },
-  (table) => [index('verification_identifier_idx').on(table.identifier)]
+  (table) => [index('verifications_identifier_idx').on(table.identifier)]
 )
 
 // Rate limit counters (rateLimit.storage 'database': serverless instances share no memory).
-export const rateLimit = pgTable('rate_limit', {
+export const rateLimit = pgTable('rate_limits', {
   id: serial().primaryKey(),
   key: text().notNull().unique(),
   count: integer().notNull(),
@@ -184,7 +186,7 @@ export const rateLimit = pgTable('rate_limit', {
 })
 
 export const post = pgTable(
-  'Post',
+  'posts',
   {
     id: serial().primaryKey().notNull(),
     title: text().notNull(),
@@ -203,11 +205,11 @@ export const post = pgTable(
     author_id: integer().notNull(),
   },
   (table) => [
-    uniqueIndex('Post_slug_key').using('btree', table.slug.asc().nullsLast().op('text_ops')),
+    uniqueIndex('posts_slug_key').using('btree', table.slug.asc().nullsLast().op('text_ops')),
     foreignKey({
       columns: [table.author_id],
       foreignColumns: [user.id],
-      name: 'Post_author_id_fkey',
+      name: 'posts_author_id_fkey',
     })
       .onUpdate('cascade')
       .onDelete('restrict'),
@@ -215,7 +217,7 @@ export const post = pgTable(
 )
 
 export const lead = pgTable(
-  'Lead',
+  'leads',
   {
     id: serial().primaryKey().notNull(),
     type: leadType().notNull(),
@@ -223,23 +225,23 @@ export const lead = pgTable(
     source: text(),
     env: text().notNull(),
     status: leadStatus().default('new').notNull(),
-    telegramDeliveredAt: timestamp(ts),
-    emailDeliveredAt: timestamp(ts),
+    telegramDeliveredAt: timestamp('telegram_delivered_at', ts),
+    emailDeliveredAt: timestamp('email_delivered_at', ts),
     attempts: integer().default(0).notNull(),
-    lastError: text(),
-    idempotencyKey: text().notNull(),
-    createdAt: timestamp(ts)
+    lastError: text('last_error'),
+    idempotencyKey: text('idempotency_key').notNull(),
+    createdAt: timestamp('created_at', ts)
       .default(sql`CURRENT_TIMESTAMP`)
       .notNull(),
     // Prisma set this on the client (@updatedAt); the DB has no default or trigger for it.
-    updatedAt: timestamp(ts)
+    updatedAt: timestamp('updated_at', ts)
       .notNull()
       .$defaultFn(() => new Date())
       .$onUpdate(() => new Date()),
   },
   (table) => [
-    uniqueIndex('Lead_idempotencyKey_key').using('btree', table.idempotencyKey.asc().nullsLast().op('text_ops')),
-    index('Lead_status_createdAt_idx').using(
+    uniqueIndex('leads_idempotency_key_key').using('btree', table.idempotencyKey.asc().nullsLast().op('text_ops')),
+    index('leads_status_created_at_idx').using(
       'btree',
       table.status.asc().nullsLast().op('timestamp_ops'),
       table.createdAt.asc().nullsLast().op('timestamp_ops')
