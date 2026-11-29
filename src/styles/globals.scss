@@ -19,6 +19,13 @@ html {
   scroll-behavior: smooth !important;
 }
 
+// daisyUI 2 only slows the `btn loading` spinner down under reduced motion; pause it instead.
+@media (prefers-reduced-motion: reduce) {
+  .btn.loading::before {
+    animation-play-state: paused;
+  }
+}
+
 .banner {
   @apply relative h-[480px] w-full overflow-hidden rounded-2xl;
   &::after {

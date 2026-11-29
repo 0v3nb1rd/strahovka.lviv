@@ -24,9 +24,10 @@ export const roles = {
     content: ['edit'],
     settings: ['manage'],
   }),
-  // No user management yet: "admin cannot touch root" and "the last root keeps the role" need
-  // hooks the admin plugin does not provide; they come with the /adm/users page.
+  // Users: list, change role, ban/unban (unban needs 'ban'). Which targets and roles are allowed
+  // (not root, not self, never grant root) is checked in lib/auth/user-admin-rules.ts.
   admin: ac.newRole({
+    user: ['list', 'set-role', 'ban'],
     lead: ['view', 'retry'],
     content: ['edit'],
   }),
@@ -57,6 +58,7 @@ export const ADMIN_SECTIONS: Array<{ path: string; label: string | null; permiss
   { path: '/adm/news', label: null, permissions: { content: ['edit'] } },
   { path: '/adm/services', label: 'Services', permissions: { content: ['edit'] } },
   { path: '/adm/leads', label: 'Leads', permissions: { lead: ['view'] } },
+  { path: '/adm/users', label: 'Users', permissions: { user: ['list'] } },
 ]
 
 /** Permission needed for an /adm path; /adm itself and unknown subpaths need staff access. */

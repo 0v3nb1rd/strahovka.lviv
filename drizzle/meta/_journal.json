@@ -29,6 +29,13 @@
       "when": 1795977644625,
       "tag": "0003_drop_compat_views",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795983660991,
+      "tag": "0004_last_login_method",
+      "breakpoints": true
     }
   ]
 }
