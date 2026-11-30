@@ -260,6 +260,8 @@ export const lead = pgTable(
 // Row types, named like the Prisma models the components already import.
 export type Service_category = typeof serviceCategory.$inferSelect
 export type Service = typeof service.$inferSelect
+/** What a service card shows (getRelatedService selects only these: the rows go to a client component). */
+export type ServiceCard = Pick<Service, 'id' | 'title_ua' | 'short_text' | 'icon_url'>
 export type User = typeof user.$inferSelect
 export type Post = typeof post.$inferSelect
 export type Lead = typeof lead.$inferSelect

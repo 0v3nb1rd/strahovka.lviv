@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic'
 import { useState } from 'react'
 
 import Card from './Card'
-import type { Service } from '@/db/schema'
+import type { ServiceCard } from '@/db/schema'
 
 const Modal = dynamic(() => import('@/components/Modal/Modal'), { ssr: false })
 
@@ -37,7 +37,7 @@ const serviceData = {
   ],
 }
 
-export default function ServiceCards({ service }: { service?: Service[] }) {
+export default function ServiceCards({ service }: { service?: ServiceCard[] }) {
   const [modal, setModal] = useState<any>({
     on: false,
     title: 'Замовити послугу',

@@ -2,9 +2,9 @@
 
 import Image from 'next/image'
 import type { MainServices } from '@/@types'
-import type { Service } from '@/db/schema'
+import type { ServiceCard } from '@/db/schema'
 
-interface ServicesProps extends Service {
+interface ServicesProps extends ServiceCard {
   onClick?: any
 }
 interface MainServicesProps extends MainServices {

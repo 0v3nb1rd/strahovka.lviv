@@ -1,5 +1,7 @@
+import { notFound } from 'next/navigation'
+
 import { getRelatedService, getServiceCatBySlug } from '@/lib/_actions/services'
-import { sanitizeInline, sanitizeRich } from '@/lib/sanitize'
+import { sanitizeInline, sanitizeRich, toPlainText } from '@/lib/sanitize'
 
 import Image from 'next/image'
 import Link from 'next/link'
@@ -19,8 +21,12 @@ const loader = `
 
 export default async function NewPage(props: Props) {
   const params = await props.params
-  const { serviceCat } = await getServiceCatBySlug(params.slug)
-  const { service } = await getRelatedService(serviceCat?.id || 1)
+  const { serviceCat, error } = await getServiceCatBySlug(params.slug)
+  if (error) throw error
+  // loading.tsx streams the page, so this answers 200 with the not-found page and a noindex meta
+  // tag (same as the blog), not an HTTP 404.
+  if (!serviceCat) notFound()
+  const { service } = await getRelatedService(serviceCat.id)
 
   return (
     <section className="relative rounded-2xl bg-white p-14 pb-20 shadow-md md:mx-10">
@@ -59,7 +65,7 @@ export default async function NewPage(props: Props) {
           <BlurImage
             src={`${serviceCat?.image_url}`}
             className="object-cover"
-            alt={`${serviceCat?.title}`}
+            alt={toPlainText(serviceCat.title)}
             fill
             priority
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

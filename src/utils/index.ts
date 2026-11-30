@@ -9,7 +9,7 @@ export const addTrailingSlash = (str: string): string => {
 const withHttps = (host?: string) => (host ? `https://${host}` : '')
 
 /**
- * Site base URL without a trailing slash (sitemap, Disqus, NextAuth sign-in request).
+ * Site base URL without a trailing slash (sitemap, Better Auth origin, links in lead alerts).
  * - Vercel production: the project's production domain (strahovka.lviv.ua), not the deployment
  *   URL: that one is temporary, served with noindex, and search engines reject a sitemap using it.
  * - Vercel preview: the stable branch URL, falling back to the deployment URL.

@@ -1,7 +1,7 @@
 import { asc, eq } from 'drizzle-orm'
 
 import { db } from '@/lib/db'
-import { service, serviceCategory, type Service_category } from '@/db/schema'
+import { service, serviceCategory, type ServiceCard, type Service_category } from '@/db/schema'
 import { sanitizeRich } from '@/lib/sanitize'
 import type { ServiceUpdate } from '@/lib/validation/service'
 
@@ -23,12 +23,27 @@ export async function getServiceCatBySlug(slug: string) {
 }
 export async function getRelatedService(service_cat_id: number) {
   try {
-    const rows = await db
-      .select()
+    const rows: ServiceCard[] = await db
+      .select({
+        id: service.id,
+        title_ua: service.title_ua,
+        short_text: service.short_text,
+        icon_url: service.icon_url,
+      })
       .from(service)
       .where(eq(service.services_category_id, service_cat_id))
       .orderBy(asc(service.id))
     return { service: rows }
+  } catch (error) {
+    return { error }
+  }
+}
+
+/** Slugs of the service pages, for sitemap.xml (no change date is stored). */
+export async function getServiceSitemapSlugs() {
+  try {
+    const rows = await db.select({ slug: serviceCategory.slug }).from(serviceCategory).orderBy(asc(serviceCategory.id))
+    return { slugs: rows.map((r) => r.slug) }
   } catch (error) {
     return { error }
   }

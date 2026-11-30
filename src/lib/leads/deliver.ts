@@ -2,7 +2,7 @@ import type { Lead } from '@/db/schema'
 
 import { sendAgencyEmail } from '@/lib/mailer/mailer'
 import { sendTelegramMessage } from '@/lib/telegram'
-import { DeliveryResult, LeadPayload, recordDelivery } from '@/lib/leads'
+import { recordDelivery, type DeliveryResult, type LeadPayload } from '@/lib/leads'
 
 // User input goes into Telegram (parse_mode HTML) and the email body: escape it.
 export const escapeHtml = (s: string | undefined | null): string =>
@@ -16,27 +16,30 @@ const LABELS: Record<Lead['type'], string> = {
 
 type Row = [label: string, value: string | undefined, href?: string]
 
-function rows(p: LeadPayload): Row[] {
+// `source` is the page the form was sent from (the client sends location.pathname): for a question
+// under an article it says which one.
+function rows(p: LeadPayload, source: string | null): Row[] {
   const list: Row[] = [
     ['послуга', p.title],
     ["ім'я", p.fullName],
     ['тел', p.phone, p.phone ? `tel:${p.phone}` : undefined],
     ['email', p.email, p.email ? `mailto:${p.email}` : undefined],
     ['текст', p.message],
+    ['сторінка', source ?? undefined],
   ]
   return list.filter(([, value]) => value)
 }
 
-function formatTelegram(lead: Lead, p: LeadPayload): string {
+export function formatTelegram(lead: Lead, p: LeadPayload): string {
   const env = lead.env === 'production' ? '' : ` [${escapeHtml(lead.env)}]`
-  const lines = rows(p).map(([label, value]) => `<i>${label}</i>: ${escapeHtml(value)}`)
+  const lines = rows(p, lead.source).map(([label, value]) => `<i>${label}</i>: ${escapeHtml(value)}`)
   return [`<b>${LABELS[lead.type]}</b> #${lead.id}${env}`, ...lines].join('\n')
 }
 
-function formatEmail(lead: Lead, p: LeadPayload): { subject: string; html: string } {
+export function formatEmail(lead: Lead, p: LeadPayload): { subject: string; html: string } {
   const env = lead.env === 'production' ? '' : ` [${lead.env}]`
   const subject = `${LABELS[lead.type]}${p.title ? ': ' + p.title : ''} #${lead.id}${env}`
-  const body = rows(p)
+  const body = rows(p, lead.source)
     .map(([label, value, href]) => {
       const v = escapeHtml(value)
       return `<p><i>${label}</i>: ${href ? `<a href="${escapeHtml(href)}">${v}</a>` : v}</p>`

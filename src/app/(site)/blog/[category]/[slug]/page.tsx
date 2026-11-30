@@ -3,10 +3,9 @@ import { notFound } from 'next/navigation'
 
 import { getPostBySlug } from '@/lib/_actions/blog'
 import { sanitizeRich, toPlainText } from '@/lib/sanitize'
-import { commentThread, postPath } from '@/lib/blog-url'
+import { postPath } from '@/lib/blog-url'
 import BlurImage from '@/components/Blur-image'
-import LazyMount from '@/components/LazyMount'
-import DisqusComments from '@/components/DisqusCommentsClient'
+import ContactForm from '@/components/Forms/ContactForm'
 import { FooterBlock, HeaderBlock } from '@/components/NewsList'
 
 interface Props {
@@ -77,18 +76,15 @@ export default async function NewPage(props: Props) {
         <FooterBlock id={data?.id} likes={data?.like_count} />
       </div>
 
-      <div className="relative mb-6 flex h-full flex-col overflow-hidden rounded-2xl bg-white">
-        <div className="p-5">
-          {/* Disqus (~480 kB) loads near the viewport, after page load and on an idle main thread. */}
-          <LazyMount
-            whenIdle
-            placeholderClassName="min-h-[300px]"
-            placeholder={<p className="text-sm text-gray-500">Коментарі завантажуються…</p>}
-          >
-            <DisqusComments thread={commentThread(data)} />
-          </LazyMount>
-        </div>
-      </div>
+      {/* Instead of comments: a reader's question becomes a lead (Telegram + email, with this page's
+          address), through the same form and checks as /contacts/. */}
+      <section aria-labelledby="article-question" className="mb-6 rounded-2xl bg-white p-5">
+        <h2 id="article-question" className="text-lg font-bold">
+          Маєте питання щодо цієї статті?
+        </h2>
+        <p className="mb-6 mt-1 text-sm text-gray-600">Напишіть нам — відповімо телефоном або поштою.</p>
+        <ContactForm />
+      </section>
     </div>
   )
 }
