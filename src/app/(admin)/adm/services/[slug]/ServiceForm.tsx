@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useState, useTransition, type FormEvent } from 'react'
+import { useState, useTransition, type FormEvent } from 'react'
 
 import { RichTextEditor } from '@/components/RichTextEditor'
+import { useUnsavedGuard } from '../../components/useUnsavedGuard'
 import { SERVICE_LIMITS, validateServiceUpdate } from '@/lib/validation/service'
 
 type Fields = { title: string; category_ua: string; short_text: string; full_text: string }
@@ -23,27 +24,7 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
   const [saving, startSaving] = useTransition()
   const dirty = (Object.keys(fields) as (keyof Fields)[]).some((k) => fields[k] !== saved[k])
 
-  // Unsaved changes: warn on closing the tab and on in-app links (client navigation does not fire
-  // beforeunload). Links opening a new tab or with a modifier key leave this page alone.
-  useEffect(() => {
-    if (!dirty) return
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault()
-    const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.('a[href]')
-      if (!link || link.getAttribute('target') === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)
-        return
-      if (!window.confirm('Є незбережені зміни. Піти зі сторінки без збереження?')) {
-        e.preventDefault()
-        e.stopPropagation()
-      }
-    }
-    window.addEventListener('beforeunload', warn)
-    window.addEventListener('click', onClick, true)
-    return () => {
-      window.removeEventListener('beforeunload', warn)
-      window.removeEventListener('click', onClick, true)
-    }
-  }, [dirty])
+  useUnsavedGuard(dirty)
 
   const set = (key: keyof Fields) => (value: string) => {
     setFields((f) => ({ ...f, [key]: value }))

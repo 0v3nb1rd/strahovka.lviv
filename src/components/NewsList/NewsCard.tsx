@@ -26,20 +26,22 @@ export default function NewsCard({ data, maxLength }: Props) {
         <h2 className={`line-clamp-3 font-medium ${maxLength === 3 ? 'text-xl' : 'text-2xl'}`}>{data?.title}</h2>
       </div>
 
-      <figure
-        className={cn(' relative mt-auto w-full', {
-          'h-[240px]': maxLength === 3,
-          'h-[360px]': !maxLength,
-        })}
-      >
-        <BlurImage
-          src={`${data?.image_url}`}
-          alt={data?.title}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-      </figure>
+      {data?.image_url && (
+        <figure
+          className={cn(' relative mt-auto w-full', {
+            'h-[240px]': maxLength === 3,
+            'h-[360px]': !maxLength,
+          })}
+        >
+          <BlurImage
+            src={`${data?.image_url}`}
+            alt={data?.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          />
+        </figure>
+      )}
 
       {maxLength === undefined && <FooterBlock id={data?.id} likes={data?.like_count} />}
     </Link>

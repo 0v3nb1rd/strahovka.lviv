@@ -81,6 +81,10 @@ const authTs = { precision: 3, mode: 'date', withTimezone: true } as const
 export const ROLES = ['root', 'admin', 'manager', 'user'] as const
 export type Role = (typeof ROLES)[number]
 
+// Public pages show only published posts; drafts are visible in the admin only.
+export const POST_STATUSES = ['draft', 'published'] as const
+export type PostStatus = (typeof POST_STATUSES)[number]
+
 export const user = pgTable(
   'users',
   {
@@ -205,8 +209,10 @@ export const post = pgTable(
     views: integer().notNull(),
     created_at: timestamp(ts).default(sql`CURRENT_TIMESTAMP`),
     author_id: integer().notNull(),
+    status: text().$type<PostStatus>().default('published').notNull(),
   },
   (table) => [
+    check('posts_status_check', sql`${table.status} IN ('draft', 'published')`),
     uniqueIndex('posts_slug_key').using('btree', table.slug.asc().nullsLast().op('text_ops')),
     foreignKey({
       columns: [table.author_id],
