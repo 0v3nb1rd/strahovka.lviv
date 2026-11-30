@@ -71,6 +71,10 @@ html {
   .btn.loading::before {
     animation-play-state: paused;
   }
+  // The order modal's box grows from 0.9 and slides in; keep only the backdrop's fade.
+  .modal .modal-box {
+    transition: none;
+  }
 }
 
 .banner {

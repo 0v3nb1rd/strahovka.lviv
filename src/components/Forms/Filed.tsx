@@ -35,6 +35,9 @@ export default function Filed({
   // Ties the floating label to its field (screen readers name the field by it); unique per form,
   // as the order modal and another form can be on one page.
   const id = useId()
+  // The label stays; the error goes under the field and is read with it (aria-describedby).
+  const errorId = `${id}-error`
+  const a11y = { id, 'aria-invalid': errors ? true : undefined, 'aria-describedby': errors ? errorId : undefined }
   return (
     <div className="relative z-0">
       {textarea ? (
@@ -42,7 +45,7 @@ export default function Filed({
           className={`peer block h-24 w-full resize-none appearance-none border-0 border-b border-gray-400 bg-transparent px-2 py-2.5 text-gray-900  focus:outline-none focus:ring-0
 						${errors ? 'border-error' : 'focus:border-accent'}
 					`}
-          id={id}
+          {...a11y}
           placeholder=" "
           {...register(fieldName)}
         ></textarea>
@@ -52,7 +55,7 @@ export default function Filed({
           className={`peer block w-full appearance-none border-0 border-b border-gray-400 bg-transparent px-2 py-2.5 text-gray-900 transition-colors focus:outline-none focus:ring-0
 						${errors ? 'border-error' : 'focus:border-accent'}
 					`}
-          id={id}
+          {...a11y}
           placeholder={placeholder}
           {...register(fieldName)}
         />
@@ -64,10 +67,14 @@ export default function Filed({
           htmlFor={id}
           className="absolute top-3 -z-10 origin-[0] -translate-y-8 scale-75 transform pl-2 text-gray-500 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-8 peer-focus:scale-75 motion-reduce:transition-none"
         >
-          {!errors ? label : <span className="text-red-500">{errors?.message}</span>}
+          {label}
           {required && '*'}
-          {/* {!errors ? label : <span className="absolute ml-2 mt-1 text-xs text-red-500">{errors?.message}</span>} */}
         </label>
+      )}
+      {errors?.message && (
+        <p id={errorId} className="mt-1 px-2 text-sm text-red-600">
+          {errors.message}
+        </p>
       )}
     </div>
   )

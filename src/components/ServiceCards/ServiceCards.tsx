@@ -58,7 +58,8 @@ export default function ServiceCards({ service }: { service?: ServiceCard[] }) {
         <ul className="flex flex-wrap items-center justify-center gap-4">
           {service.map((card) => (
             <li key={card.id}>
-              <Card {...card} onClick={(obj: any) => handleClick(obj)} />
+              {/* Under the page's «… замовити:» heading (h2). */}
+              <Card {...card} heading="h3" onClick={(obj: any) => handleClick(obj)} />
             </li>
           ))}
         </ul>
