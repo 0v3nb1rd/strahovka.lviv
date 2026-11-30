@@ -58,5 +58,17 @@ export const sanitizeInline = (html: string | null | undefined): string => (html
 export const sanitizeRich = (html: string | null | undefined): string => (html ? sanitizeHtml(html, RICH) : '')
 
 /** Text without any tags or entities-as-markup, for <title>, meta description and other plain-text places. */
+// sanitize-html returns HTML, so the text comes back entity-encoded (`&` → `&amp;`); decode it
+// (`&amp;` last) — the result is plain text for React or metadata, which escape it themselves.
+// Never put it into `dangerouslySetInnerHTML`.
 export const toPlainText = (html: string | null | undefined): string =>
-  html ? sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} }).replace(/\s+/g, ' ').trim() : ''
+  html
+    ? sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} })
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#0*39;/g, "'")
+        .replace(/&amp;/g, '&')
+        .replace(/\s+/g, ' ')
+        .trim()
+    : ''

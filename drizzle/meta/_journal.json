@@ -36,6 +36,13 @@
       "when": 1795983660991,
       "tag": "0004_last_login_method",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796048107026,
+      "tag": "0005_post_status",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,10 @@ import { getPostSitemapEntries } from '@/lib/_actions/blog'
 
 const SITE_URL = baseUrl
 
+// Rendered on request: revalidatePath('/sitemap.xml') does not refresh this metadata route, and a
+// newly published or removed article must show up at once. One cheap query per crawler visit.
+export const dynamic = 'force-dynamic'
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = ['', '/blog', '/blog/news', '/blog/tips', '/services', '/cooperation', '/contacts']
 

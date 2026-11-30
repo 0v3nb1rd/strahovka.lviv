@@ -67,7 +67,7 @@ export default async function NewPage(props: Props) {
         </div>
 
         <div
-          className="mx-auto flex max-w-[840px] flex-col gap-4 text-lg font-semibold text-black/60"
+          className="content mx-auto max-w-[840px] text-lg text-black/60"
           dangerouslySetInnerHTML={{ __html: sanitizeRich(serviceCat?.full_text) }}
         />
 

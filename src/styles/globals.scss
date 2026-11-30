@@ -19,8 +19,55 @@ html {
   scroll-behavior: smooth !important;
 }
 
-// daisyUI 2 only slows the `btn loading` spinner down under reduced motion; pause it instead.
+// Rich text from the admin editor (service and article bodies). The same class wraps the editing
+// area in components/RichTextEditor, so the editor shows what the page will show. Tailwind's
+// preflight resets headings and lists, hence the explicit styles.
+.content {
+  & > * + * {
+    margin-top: 1em;
+  }
+  h2 {
+    @apply mt-8 text-2xl font-bold text-black/80;
+  }
+  h3 {
+    @apply mt-6 text-xl font-bold text-black/80;
+  }
+  ul {
+    @apply list-disc pl-6;
+  }
+  ol {
+    @apply list-decimal pl-6;
+  }
+  li + li {
+    margin-top: 0.25em;
+  }
+  blockquote {
+    @apply border-l-4 border-primary pl-4 italic;
+  }
+  a {
+    @apply text-primary underline underline-offset-2;
+    &:focus-visible {
+      @apply rounded-sm outline outline-2 outline-offset-2 outline-primary;
+    }
+  }
+  img {
+    @apply h-auto max-w-full rounded-2xl;
+  }
+  strong {
+    @apply font-bold text-black/80;
+  }
+}
+
+// daisyUI 2 ignores reduced motion for buttons: the pop-in animation and the press scale stay, and
+// the `btn loading` spinner only slows down. Remove the scaling and pause the spinner.
 @media (prefers-reduced-motion: reduce) {
+  .btn {
+    animation: none;
+  }
+  .btn:active:hover,
+  .btn:active:focus {
+    transform: none;
+  }
   .btn.loading::before {
     animation-play-state: paused;
   }

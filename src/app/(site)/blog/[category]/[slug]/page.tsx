@@ -1,5 +1,8 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+
 import { getPostBySlug } from '@/lib/_actions/blog'
-import { sanitizeRich } from '@/lib/sanitize'
+import { sanitizeRich, toPlainText } from '@/lib/sanitize'
 import { baseUrl } from '@/utils'
 import BlurImage from '@/components/Blur-image'
 import LazyMount from '@/components/LazyMount'
@@ -8,13 +11,35 @@ import { FooterBlock, HeaderBlock } from '@/components/NewsList'
 
 interface Props {
   params: Promise<{
+    category: string
     slug: string
   }>
 }
 
+// A published post of this category, or 404 (missing, draft, or the URL's category is wrong).
+async function loadPost(params: Awaited<Props['params']>) {
+  const data = await getPostBySlug(params.slug)
+  return data && data.category === params.category ? data : null
+}
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const data = await loadPost(await props.params)
+  if (!data) return {}
+  const description = toPlainText(data.short_text) || toPlainText(data.full_text).slice(0, 160)
+  return {
+    title: `${toPlainText(data.title)} | Strahovka.lviv`,
+    description,
+    // Relative to metadataBase (site layout); trailing slash as in next.config.js `trailingSlash`.
+    alternates: { canonical: `/blog/${data.category}/${data.slug}/` },
+  }
+}
+
 export default async function NewPage(props: Props) {
   const params = await props.params
-  const data = await getPostBySlug(params.slug)
+  const data = await loadPost(params)
+  // The blog layout streams (<Suspense>), so this answers 200 with the not-found page and a noindex
+  // meta tag (Next.js behaviour), not an HTTP 404; search engines drop the URL either way.
+  if (!data) notFound()
 
   return (
     <div className="flex flex-col">
@@ -28,18 +53,21 @@ export default async function NewPage(props: Props) {
             isFullPage
           />
 
-          <h2 className="line-clamp-3 text-2xl font-medium">{data?.title}</h2>
+          {/* The page heading; same classes as the former <h2>, so it looks the same. */}
+          <h1 className="line-clamp-3 text-2xl font-medium">{data.title}</h1>
         </div>
 
-        <figure className="relative mt-auto h-[360px] w-full">
-          <BlurImage
-            src={`${data?.image_url}`}
-            alt="image news page"
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover"
-          />
-        </figure>
+        {data.image_url && (
+          <figure className="relative mt-auto h-[360px] w-full">
+            <BlurImage
+              src={`${data?.image_url}`}
+              alt="image news page"
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover"
+            />
+          </figure>
+        )}
 
         <div className="description px-5 py-4">
           <div id="content" dangerouslySetInnerHTML={{ __html: sanitizeRich(data?.full_text) }} />
