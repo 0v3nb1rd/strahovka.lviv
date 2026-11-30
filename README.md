@@ -13,7 +13,6 @@ A modern, bilingual (Ukrainian/English) insurance website built with Next.js, fe
 - 📧 Email notifications
 - 🤖 Telegram bot integration
 - 📊 Google Analytics integration
-- 💬 Disqus comments system
 - 🔍 SEO optimized
 - 🛡️ Form protection with Google reCAPTCHA
 - 📱 Mobile-first approach
