@@ -12,8 +12,8 @@ export default async function ServicePage() {
     <section className="p-4">
       <div className="container">
         <div className="title">
-          <h1 className="mr-4 inline-flex text-lg font-bold">News page</h1>
-          length: {serviceCat?.length}
+          <h1 className="text-lg font-bold">Послуги</h1>
+          <p className="text-sm text-gray-600">Натисніть на послугу, щоб редагувати її сторінку.</p>
         </div>
         <div className="flex w-full flex-col">
           <div className="divider"></div>
