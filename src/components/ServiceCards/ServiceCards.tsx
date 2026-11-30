@@ -44,8 +44,10 @@ export default function ServiceCards({ service }: { service?: ServiceCard[] }) {
     desc: '',
   })
 
+  // The modal's title is the service name: it heads the form and goes into the lead
+  // («послуга» in Telegram and the email), so the agency knows what was ordered.
   const handleClick = (obj: any) => {
-    setModal({ ...modal, ...obj, on: true })
+    setModal({ ...modal, ...obj, title: obj.title_ua || 'Замовити послугу', on: true })
   }
 
   const handleClose = () => {
@@ -58,7 +60,8 @@ export default function ServiceCards({ service }: { service?: ServiceCard[] }) {
         <ul className="flex flex-wrap items-center justify-center gap-4">
           {service.map((card) => (
             <li key={card.id}>
-              <Card {...card} onClick={(obj: any) => handleClick(obj)} />
+              {/* Under the page's «… замовити:» heading (h2). */}
+              <Card {...card} heading="h3" onClick={(obj: any) => handleClick(obj)} />
             </li>
           ))}
         </ul>

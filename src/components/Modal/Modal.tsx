@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 
 import type ReCAPTCHA from 'react-google-recaptcha'
 import { useForm } from 'react-hook-form'
@@ -43,6 +43,10 @@ const Modal = (props: Props) => {
   const recaptchaRef = useRef<ReCAPTCHA>(null)
   const honeypotRef = useRef<HTMLInputElement>(null)
   const idempotencyKey = useRef('')
+  const dialogRef = useRef<HTMLDivElement>(null)
+  // The element that had focus when the modal opened (the card's «Замовити» button).
+  const opener = useRef<HTMLElement | null>(null)
+  const titleId = useId()
 
   const {
     register,
@@ -75,8 +79,15 @@ const Modal = (props: Props) => {
     if (checked) {
       // New key per opening of the modal: one opening = at most one stored lead.
       idempotencyKey.current = newIdempotencyKey()
+      // Keyboard and screen-reader users continue inside the modal, not on the page behind it.
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      // daisyUI transitions `visibility` too: right after opening the modal is still hidden and
+      // ignores focus(), so wait until the transition has started.
+      requestAnimationFrame(() => requestAnimationFrame(() => dialogRef.current?.focus()))
     } else {
       recaptchaRef.current?.reset()
+      opener.current?.focus()
+      opener.current = null
     }
   }, [checked])
 
@@ -131,12 +142,14 @@ const Modal = (props: Props) => {
         className={`modal-toggle ${className ? className : ''}`}
       />
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
+        aria-labelledby={titleId}
         tabIndex={-1}
         onClick={handleBackdropClick}
         onKeyDown={handleBackdropKeyDown}
-        className="modal cursor-pointer"
+        className="modal cursor-pointer focus:outline-none"
       >
         <div className={`modal-box relative ${variant === 'sm' ? 'w-screen max-w-sm shadow-md' : ''}`}>
           <button
@@ -169,7 +182,9 @@ const Modal = (props: Props) => {
                 <div className="my-2 flex h-12 justify-center">
                   {icon_url && <Image src={`${icon_url}`} alt="hello" width="48" height="48" />}
                 </div>
-                <p className="mt-1 text-3xl font-semibold text-gray-600">{title}</p>
+                <p id={titleId} className="mt-1 text-3xl font-semibold text-gray-600">
+                  {title}
+                </p>
               </div>
 
               <Form onSubmit={(event) => handleSubmit(onSubmit)(event)}>
