@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type FormEvent } from 'react'
 
-import { RichTextEditor } from '@/components/RichTextEditor'
+import { DraftNotice, PreviewButton, RichTextContent, RichTextEditor, useLocalDraft } from '@/components/RichTextEditor'
 import { useUnsavedGuard } from '../../components/useUnsavedGuard'
 import { SERVICE_LIMITS, validateServiceUpdate } from '@/lib/validation/service'
 
@@ -15,7 +15,18 @@ const ERROR_BY_STATUS: Record<number, string> = {
 }
 
 /** Service category editor: title, badge, short text, page text; one save for all four. */
-export function ServiceForm({ id, slug, initial }: { id: number; slug: string; initial: Fields }) {
+export function ServiceForm({
+  id,
+  slug,
+  imageUrl,
+  initial,
+}: {
+  id: number
+  slug: string
+  /** Page picture, shown in the preview (not editable here). */
+  imageUrl: string
+  initial: Fields
+}) {
   const [saved, setSaved] = useState(initial)
   const [fields, setFields] = useState(initial)
   // Remounts the editor with the HTML the server stored (sanitizeRich may have removed something).
@@ -25,8 +36,11 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
   const dirty = (Object.keys(fields) as (keyof Fields)[]).some((k) => fields[k] !== saved[k])
 
   useUnsavedGuard(dirty)
+  // Unsaved edits survive a closed tab or a crash: a copy in this browser, offered on the next visit.
+  const localDraft = useLocalDraft(`strahovka-cms:service:${id}`, fields, saved)
 
   const set = (key: keyof Fields) => (value: string) => {
+    if (saving) return // the response replaces `fields`: a change typed meanwhile would be lost
     setFields((f) => ({ ...f, [key]: value }))
     setStatus(null) // an old «Збережено» or error no longer describes the form
   }
@@ -58,6 +72,7 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
         }
         setSaved(stored)
         setFields(stored)
+        localDraft.clear()
         if (stored.full_text !== fields.full_text) setEditorKey((k) => k + 1)
         setStatus({ kind: 'ok', text: 'Збережено' })
       } catch {
@@ -68,13 +83,27 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
 
   const input = 'input-bordered input w-full'
   return (
-    <form onSubmit={submit} className="mx-auto flex max-w-4xl flex-col gap-6 p-4 lg:p-8">
+    <form onSubmit={submit} aria-busy={saving} className="mx-auto flex max-w-4xl flex-col gap-6 p-4 lg:p-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-lg font-bold">Редагування послуги</h1>
         <a href={`/services/${slug}/`} target="_blank" rel="noopener noreferrer" className="link text-sm">
           Відкрити на сайті
         </a>
       </div>
+
+      {localDraft.draft && (
+        <DraftNotice
+          savedAt={localDraft.draft.savedAt}
+          onRestore={() => {
+            const value = localDraft.restore()
+            if (!value) return
+            setFields(value)
+            setEditorKey((k) => k + 1) // the editor takes `value` only on mount
+            setStatus(null)
+          }}
+          onDiscard={localDraft.discard}
+        />
+      )}
 
       <label className="flex flex-col gap-1">
         <span className="text-sm font-semibold">Заголовок</span>
@@ -83,6 +112,7 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
           required
           maxLength={SERVICE_LIMITS.title}
           value={fields.title}
+          readOnly={saving}
           onChange={(e) => set('title')(e.target.value)}
         />
       </label>
@@ -92,6 +122,7 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
           className={input}
           maxLength={SERVICE_LIMITS.category_ua}
           value={fields.category_ua}
+          readOnly={saving}
           onChange={(e) => set('category_ua')(e.target.value)}
         />
       </label>
@@ -102,6 +133,7 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
           rows={3}
           maxLength={SERVICE_LIMITS.short_text}
           value={fields.short_text}
+          readOnly={saving}
           onChange={(e) => set('short_text')(e.target.value)}
         />
         <span className="text-xs text-gray-500">Показується в картці послуги й у пошуковиках.</span>
@@ -115,6 +147,7 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
           key={editorKey}
           value={fields.full_text}
           onChange={set('full_text')}
+          readOnly={saving}
           labelledBy="service-full-text-label"
         />
         <input type="hidden" name="full_text" value={fields.full_text} />
@@ -124,6 +157,31 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
         <button type="submit" aria-disabled={saving} className={`btn-primary btn ${saving ? 'loading' : ''}`}>
           Зберегти
         </button>
+        {/* Same classes as the public /services/<slug>/ page; built from the form, no request. */}
+        <PreviewButton>
+          {() => (
+            <div className="flex flex-col gap-8 rounded-2xl bg-white p-6">
+              <div className="flex flex-col items-center">
+                {fields.category_ua && (
+                  <span className="badge-secondary badge badge-lg mb-3">{fields.category_ua}</span>
+                )}
+                <h2 className="mb-2 max-w-2xl text-center text-2xl font-bold leading-tight sm:text-3xl md:text-4xl md:leading-tight">
+                  {fields.title}
+                </h2>
+              </div>
+              {imageUrl && (
+                // eslint-disable-next-line @next/next/no-img-element -- preview only, the page uses next/image
+                <img src={imageUrl} alt="" className="h-52 w-full rounded-2xl object-cover sm:h-64 md:h-[480px]" />
+              )}
+              <RichTextContent html={fields.full_text} className="mx-auto max-w-[840px] text-lg text-black/60" />
+              {fields.short_text && (
+                <p className="border-t border-black/10 pt-4 text-sm text-gray-500">
+                  Короткий опис (картки послуг і пошуковики): {fields.short_text}
+                </p>
+              )}
+            </div>
+          )}
+        </PreviewButton>
         <span
           role="status"
           aria-live="polite"

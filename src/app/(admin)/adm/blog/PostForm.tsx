@@ -3,7 +3,8 @@
 import { useState, useTransition, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 
-import { RichTextEditor } from '@/components/RichTextEditor'
+import Badge from '@/components/Badge'
+import { DraftNotice, PreviewButton, RichTextContent, RichTextEditor, useLocalDraft } from '@/components/RichTextEditor'
 import { slugify } from '@/lib/slug'
 import { POST_CATEGORIES, POST_LIMITS, validatePostInput, type PostInput } from '@/lib/validation/post'
 import { useUnsavedGuard } from '../components/useUnsavedGuard'
@@ -39,8 +40,11 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
   const [saving, startSaving] = useTransition()
   const dirty = (Object.keys(fields) as (keyof PostInput)[]).some((k) => fields[k] !== saved[k])
   useUnsavedGuard(dirty)
+  // Unsaved edits survive a closed tab or a crash: a copy in this browser, offered on the next visit.
+  const localDraft = useLocalDraft(`strahovka-cms:post:${id ?? 'new'}`, fields, saved)
 
   const set = <K extends keyof PostInput>(key: K, value: PostInput[K]) => {
+    if (saving) return // the response replaces `fields`: a change made meanwhile would be lost
     setFields((f) => ({
       ...f,
       [key]: value,
@@ -83,6 +87,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
         }
         setSaved(stored)
         setFields(stored)
+        localDraft.clear()
         if (stored.full_text !== fields.full_text) setEditorKey((k) => k + 1)
         setStatus({ kind: 'ok', text: 'Збережено' })
         router.refresh()
@@ -99,7 +104,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
     !!id && saved.status === 'published' && (fields.slug !== saved.slug || fields.category !== saved.category)
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6 p-4 lg:p-8">
-      <form onSubmit={submit} className="flex flex-col gap-6">
+      <form onSubmit={submit} aria-busy={saving} className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-lg font-bold">{id ? 'Редагування статті' : 'Нова стаття'}</h1>
           {id && saved.status === 'published' && (
@@ -109,6 +114,20 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
           )}
         </div>
 
+        {localDraft.draft && (
+          <DraftNotice
+            savedAt={localDraft.draft.savedAt}
+            onRestore={() => {
+              const value = localDraft.restore()
+              if (!value) return
+              setFields(value)
+              setEditorKey((k) => k + 1) // the editor takes `value` only on mount
+              setStatus(null)
+            }}
+            onDiscard={localDraft.discard}
+          />
+        )}
+
         <label className="flex flex-col gap-1">
           <span className="text-sm font-semibold">Заголовок</span>
           <input
@@ -116,6 +135,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             required
             maxLength={POST_LIMITS.title}
             value={fields.title}
+            readOnly={saving}
             onChange={(e) => set('title', e.target.value)}
           />
         </label>
@@ -126,6 +146,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             <select
               className="select-bordered select"
               value={fields.category}
+              aria-disabled={saving}
               onChange={(e) => set('category', e.target.value as PostInput['category'])}
             >
               {Object.entries(POST_CATEGORIES).map(([value, label]) => (
@@ -150,6 +171,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
                     name="status"
                     className="radio-primary radio"
                     checked={fields.status === value}
+                    aria-disabled={saving}
                     onChange={() => set('status', value)}
                   />
                   <span>{label}</span>
@@ -165,6 +187,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             className={`${input} font-mono text-sm`}
             maxLength={POST_LIMITS.slug}
             value={fields.slug}
+            readOnly={saving}
             onChange={(e) => {
               setSlugAuto(false)
               set('slug', e.target.value)
@@ -188,6 +211,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             rows={3}
             maxLength={POST_LIMITS.short_text}
             value={fields.short_text}
+            readOnly={saving}
             onChange={(e) => set('short_text', e.target.value)}
           />
           <span className="text-xs text-gray-500">Для пошуковиків і соцмереж.</span>
@@ -200,6 +224,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             maxLength={POST_LIMITS.image_url}
             placeholder="/photos/news/…"
             value={fields.image_url}
+            readOnly={saving}
             onChange={(e) => set('image_url', e.target.value)}
           />
         </label>
@@ -212,6 +237,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             key={editorKey}
             value={fields.full_text}
             onChange={(html) => set('full_text', html)}
+            readOnly={saving}
             labelledBy="post-full-text-label"
           />
           <input type="hidden" name="full_text" value={fields.full_text} />
@@ -221,6 +247,29 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
           <button type="submit" aria-disabled={saving} className={`btn-primary btn ${saving ? 'loading' : ''}`}>
             {id ? 'Зберегти' : 'Створити'}
           </button>
+          {/* Same classes as the public article page; built from the form, no request. */}
+          <PreviewButton>
+            {() => (
+              <div className="mx-auto flex max-w-[640px] flex-col overflow-hidden rounded-2xl bg-white">
+                <div className="px-5 py-4">
+                  <div className="mb-3">
+                    <Badge variant="primary">{POST_CATEGORIES[fields.category]}</Badge>
+                  </div>
+                  <h2 className="line-clamp-3 text-2xl font-medium">{fields.title}</h2>
+                </div>
+                {fields.image_url && (
+                  // eslint-disable-next-line @next/next/no-img-element -- preview only, the page uses next/image
+                  <img src={fields.image_url} alt="" className="h-[360px] w-full object-cover" />
+                )}
+                <RichTextContent html={fields.full_text} className="px-5 py-4" />
+                {fields.short_text && (
+                  <p className="border-t border-black/10 px-5 py-4 text-sm text-gray-500">
+                    Короткий опис (пошуковики й соцмережі): {fields.short_text}
+                  </p>
+                )}
+              </div>
+            )}
+          </PreviewButton>
           <span
             role="status"
             aria-live="polite"

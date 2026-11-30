@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { getPostBySlug } from '@/lib/_actions/blog'
 import { sanitizeRich, toPlainText } from '@/lib/sanitize'
-import { baseUrl } from '@/utils'
+import { commentThread, postPath } from '@/lib/blog-url'
 import BlurImage from '@/components/Blur-image'
 import LazyMount from '@/components/LazyMount'
 import DisqusComments from '@/components/DisqusCommentsClient'
@@ -19,7 +19,8 @@ interface Props {
 // A published post of this category, or 404 (missing, draft, or the URL's category is wrong).
 async function loadPost(params: Awaited<Props['params']>) {
   const data = await getPostBySlug(params.slug)
-  return data && data.category === params.category ? data : null
+  // `category` is nullable in the schema; here it equals the URL segment.
+  return data && data.category === params.category ? { ...data, category: params.category } : null
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -30,7 +31,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: `${toPlainText(data.title)} | Strahovka.lviv`,
     description,
     // Relative to metadataBase (site layout); trailing slash as in next.config.js `trailingSlash`.
-    alternates: { canonical: `/blog/${data.category}/${data.slug}/` },
+    alternates: { canonical: postPath(data.category, data.slug) },
   }
 }
 
@@ -70,7 +71,7 @@ export default async function NewPage(props: Props) {
         )}
 
         <div className="description px-5 py-4">
-          <div id="content" dangerouslySetInnerHTML={{ __html: sanitizeRich(data?.full_text) }} />
+          <div id="content" className="content" dangerouslySetInnerHTML={{ __html: sanitizeRich(data?.full_text) }} />
         </div>
 
         <FooterBlock id={data?.id} likes={data?.like_count} />
@@ -84,9 +85,8 @@ export default async function NewPage(props: Props) {
             placeholderClassName="min-h-[300px]"
             placeholder={<p className="text-sm text-gray-500">Коментарі завантажуються…</p>}
           >
-            <DisqusComments post={{ id: '1', title: data?.title }} path={`${baseUrl}/news/${params.slug}`} />
+            <DisqusComments thread={commentThread(data)} />
           </LazyMount>
-          <p>Comments Block: </p>
         </div>
       </div>
     </div>

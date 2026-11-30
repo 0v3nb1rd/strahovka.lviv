@@ -21,6 +21,7 @@ export default async function EditServicePage(props: Props) {
     <ServiceForm
       id={serviceCat.id}
       slug={serviceCat.slug}
+      imageUrl={serviceCat.image_url ?? ''}
       initial={{
         title: serviceCat.title,
         category_ua: serviceCat.category_ua ?? '',

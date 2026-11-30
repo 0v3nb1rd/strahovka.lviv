@@ -1,15 +1,17 @@
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 
 import RelatedPosts from '@/components/RelatedNews'
 import Aside from '@/components/NewsList/Aside'
 import LoadingNews from './components/LoadingNews'
 import LoadingTopNews from './components/LoadingTopNews'
 import FacebookPageFacade from '@/components/FacebookPageFacade'
+import { BLOG_META } from './meta'
 
-export const metadata = {
-  title: 'Новини | Strahovka.lviv',
-  description: 'A sample Next.js app showing dynamic routing with modals as a route.',
-  // metadataBase: new URL("https://nextgram.vercel.app"),
+// Fallback for blog pages without their own (the not-found page); /blog/ and categories set theirs.
+export const metadata: Metadata = {
+  title: BLOG_META.title,
+  description: BLOG_META.description,
 }
 
 const NewsLayout = async (props: any) => {
