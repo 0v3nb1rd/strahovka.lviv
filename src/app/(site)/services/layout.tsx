@@ -1,7 +1,10 @@
-export const metadata = {
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
   title: 'Страхові послуги | Strahovka.lviv',
   description:
-    "Послуги Страхування у Львові та Україні | Автострахування Страхування майна Страхування здоров'я Калькулятор розрахунку ціни тел. 0687678898; 0936555899",
+    "Страхування авто, майна, життя й здоров'я, туристів, бізнесу, відповідальності й домашніх тварин у Львові та по Україні. Страхове агентство Strahovka.lviv.",
+  alternates: { canonical: '/services/' },
 }
 
 export default function ServiceLayout({ children }: { children: React.ReactNode }) {
