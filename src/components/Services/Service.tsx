@@ -12,7 +12,8 @@ interface Props {
 export default function Service({ service, isAdm = false }: Props) {
   return (
     <Link
-      href={`/services/${service.slug}/`}
+      // The same card lists services on the site and in the admin, where it opens the editor.
+      href={isAdm ? `/adm/services/${service.slug}/` : `/services/${service.slug}/`}
       className="flex h-full flex-col gap-14 rounded-2xl bg-white px-8 py-10 shadow-md transition-all delay-75 duration-100 hover:shadow-xl motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
     >
       <div className="title mx-auto max-w-2xl">
