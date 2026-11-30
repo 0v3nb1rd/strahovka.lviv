@@ -18,6 +18,10 @@
 	"dependencies": {
 		"@hookform/resolvers": "^3.1.1",
 		"@neondatabase/serverless": "1.2.1",
+		"@tiptap/extension-image": "3.35.1",
+		"@tiptap/pm": "3.35.1",
+		"@tiptap/react": "3.35.1",
+		"@tiptap/starter-kit": "3.35.1",
 		"@types/bcrypt": "^5.0.0",
 		"bcrypt": "^5.1.0",
 		"better-auth": "1.7.29",
@@ -39,7 +43,6 @@
 		"yup-phone-lite": "^2.0.1"
 	},
 	"devDependencies": {
-		"@tinymce/tinymce-react": "^6.3.1",
 		"@types/node": "^20.3.1",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",

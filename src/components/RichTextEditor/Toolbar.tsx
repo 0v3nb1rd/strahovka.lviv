@@ -1,0 +1,283 @@
+'use client'
+
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { createPortal } from 'react-dom'
+import { useEditorState, type Editor } from '@tiptap/react'
+import {
+  LuBold,
+  LuHeading2,
+  LuHeading3,
+  LuImage,
+  LuItalic,
+  LuLink,
+  LuList,
+  LuListOrdered,
+  LuQuote,
+  LuRedo2,
+  LuUnderline,
+  LuUndo2,
+} from 'react-icons/lu'
+
+const LINK_URL = /^(https?:\/\/\S+|mailto:\S+|tel:[+\d][\d\s()-]*)$/i
+const IMAGE_URL = /^https?:\/\/\S+$/i
+
+type ButtonProps = {
+  label: string
+  icon: ReactNode
+  onClick: () => void
+  pressed?: boolean
+  disabled?: boolean
+  buttonRef?: RefObject<HTMLButtonElement | null>
+}
+
+// aria-disabled instead of `disabled` keeps the button focusable (same as the admin users page).
+const ToolButton = ({ label, icon, onClick, pressed, disabled, buttonRef }: ButtonProps) => (
+  <button
+    ref={buttonRef}
+    type="button"
+    aria-label={label}
+    title={label}
+    aria-pressed={pressed}
+    aria-disabled={disabled || undefined}
+    onClick={() => !disabled && onClick()}
+    className={`btn-ghost btn-square btn-sm btn text-lg normal-case ${pressed ? 'btn-active' : ''} ${
+      disabled ? 'opacity-40' : ''
+    }`}
+  >
+    <span aria-hidden="true">{icon}</span>
+  </button>
+)
+
+export function Toolbar({ editor }: { editor: Editor }) {
+  const state = useEditorState({
+    editor,
+    selector: ({ editor: e }) => ({
+      h2: e.isActive('heading', { level: 2 }),
+      h3: e.isActive('heading', { level: 3 }),
+      bold: e.isActive('bold'),
+      italic: e.isActive('italic'),
+      underline: e.isActive('underline'),
+      bullet: e.isActive('bulletList'),
+      ordered: e.isActive('orderedList'),
+      quote: e.isActive('blockquote'),
+      link: e.isActive('link'),
+      href: (e.getAttributes('link').href as string | undefined) ?? '',
+      canUndo: e.can().undo(),
+      canRedo: e.can().redo(),
+    }),
+  })
+  const linkButton = useRef<HTMLButtonElement>(null)
+  const imageButton = useRef<HTMLButtonElement>(null)
+  const [dialog, setDialog] = useState<'link' | 'image' | null>(null)
+
+  const run = (fn: (c: ReturnType<Editor['chain']>) => ReturnType<Editor['chain']>) => fn(editor.chain().focus()).run()
+
+  return (
+    <>
+      <div
+        role="toolbar"
+        aria-label="Форматування тексту"
+        className="flex flex-wrap gap-1 border-b border-black/10 p-1"
+      >
+        <ToolButton
+          label="Заголовок 2"
+          icon={<LuHeading2 />}
+          pressed={state.h2}
+          onClick={() => run((c) => c.toggleHeading({ level: 2 }))}
+        />
+        <ToolButton
+          label="Заголовок 3"
+          icon={<LuHeading3 />}
+          pressed={state.h3}
+          onClick={() => run((c) => c.toggleHeading({ level: 3 }))}
+        />
+        <ToolButton label="Жирний" icon={<LuBold />} pressed={state.bold} onClick={() => run((c) => c.toggleBold())} />
+        <ToolButton
+          label="Курсив"
+          icon={<LuItalic />}
+          pressed={state.italic}
+          onClick={() => run((c) => c.toggleItalic())}
+        />
+        <ToolButton
+          label="Підкреслений"
+          icon={<LuUnderline />}
+          pressed={state.underline}
+          onClick={() => run((c) => c.toggleUnderline())}
+        />
+        <ToolButton
+          label="Маркований список"
+          icon={<LuList />}
+          pressed={state.bullet}
+          onClick={() => run((c) => c.toggleBulletList())}
+        />
+        <ToolButton
+          label="Нумерований список"
+          icon={<LuListOrdered />}
+          pressed={state.ordered}
+          onClick={() => run((c) => c.toggleOrderedList())}
+        />
+        <ToolButton
+          label="Цитата"
+          icon={<LuQuote />}
+          pressed={state.quote}
+          onClick={() => run((c) => c.toggleBlockquote())}
+        />
+        <ToolButton
+          label="Посилання"
+          icon={<LuLink />}
+          pressed={state.link}
+          buttonRef={linkButton}
+          onClick={() => setDialog('link')}
+        />
+        <ToolButton label="Картинка" icon={<LuImage />} buttonRef={imageButton} onClick={() => setDialog('image')} />
+        <ToolButton
+          label="Скасувати"
+          icon={<LuUndo2 />}
+          disabled={!state.canUndo}
+          onClick={() => run((c) => c.undo())}
+        />
+        <ToolButton
+          label="Повторити"
+          icon={<LuRedo2 />}
+          disabled={!state.canRedo}
+          onClick={() => run((c) => c.redo())}
+        />
+      </div>
+
+      {dialog === 'link' && (
+        <UrlDialog
+          title="Посилання"
+          fields={[{ name: 'url', label: 'Адреса посилання', initial: state.href, placeholder: 'https://…' }]}
+          submitLabel="Застосувати"
+          returnFocus={linkButton}
+          onClose={() => setDialog(null)}
+          onSubmit={({ url }) => {
+            const chain = editor.chain().extendMarkRange('link')
+            if (!url) {
+              chain.unsetLink().run()
+              return null
+            }
+            if (!LINK_URL.test(url)) return 'Адреса має починатися з https://, http://, mailto: або tel:'
+            if (editor.state.selection.empty && !editor.isActive('link')) {
+              // Nothing selected: insert the address itself as the link text (setLink would only
+              // arm the mark for the next typed character).
+              editor
+                .chain()
+                .insertContent({ type: 'text', text: url, marks: [{ type: 'link', attrs: { href: url } }] })
+                .run()
+              return null
+            }
+            chain.setLink({ href: url }).run()
+            return null
+          }}
+        />
+      )}
+      {dialog === 'image' && (
+        <UrlDialog
+          title="Картинка"
+          fields={[
+            { name: 'src', label: 'Адреса картинки', initial: '', placeholder: 'https://…' },
+            { name: 'alt', label: 'Опис (alt)', initial: '', placeholder: 'Що зображено' },
+          ]}
+          submitLabel="Вставити"
+          returnFocus={imageButton}
+          onClose={() => setDialog(null)}
+          onSubmit={({ src, alt }) => {
+            if (!IMAGE_URL.test(src)) return 'Адреса картинки має починатися з https:// або http://'
+            if (!alt) return 'Опишіть, що на картинці: це прочитають незрячі користувачі й пошуковики'
+            editor.chain().setImage({ src, alt }).run()
+            return null
+          }}
+        />
+      )}
+    </>
+  )
+}
+
+type Field = { name: string; label: string; initial: string; placeholder: string }
+
+/**
+ * Modal form for a URL (link or image). `onSubmit` returns an error message to keep the dialog
+ * open, or null to close it. Focus goes back to the toolbar button that opened it.
+ * Rendered into <body>: the editor sits inside the page's own <form>, and a form inside a form is
+ * invalid (React then never sees this form's submit).
+ */
+function UrlDialog(props: {
+  title: string
+  fields: Field[]
+  submitLabel: string
+  returnFocus: RefObject<HTMLButtonElement | null>
+  onSubmit: (values: Record<string, string>) => string | null
+  onClose: () => void
+}) {
+  const [values, setValues] = useState(() => Object.fromEntries(props.fields.map((f) => [f.name, f.initial])))
+  const [error, setError] = useState<string | null>(null)
+
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  // Open once on mount. (A ref callback would run on every render and reopen a just-closed dialog.)
+  useEffect(() => {
+    dialogRef.current?.showModal()
+  }, [])
+
+  const close = () => {
+    props.onClose()
+    props.returnFocus.current?.focus()
+  }
+
+  return createPortal(
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="rte-dialog-title"
+      onClose={close}
+      className="w-full max-w-md rounded-2xl p-6 shadow-xl backdrop:bg-black/40"
+    >
+      <form
+        method="dialog"
+        onSubmit={(e) => {
+          e.preventDefault()
+          // React events bubble through portals: keep this submit away from the page form.
+          e.stopPropagation()
+          const trimmed = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, v.trim()]))
+          const message = props.onSubmit(trimmed)
+          if (message) setError(message)
+          else (e.currentTarget.closest('dialog') as HTMLDialogElement).close()
+        }}
+        className="flex flex-col gap-4"
+      >
+        <h2 id="rte-dialog-title" className="text-lg font-bold">
+          {props.title}
+        </h2>
+        {props.fields.map((f, i) => (
+          <label key={f.name} className="flex flex-col gap-1 text-sm">
+            <span>{f.label}</span>
+            <input
+              className="input-bordered input input-sm"
+              value={values[f.name]}
+              placeholder={f.placeholder}
+              autoFocus={i === 0}
+              onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
+            />
+          </label>
+        ))}
+        {error && (
+          <p role="alert" className="text-sm text-red-600">
+            {error}
+          </p>
+        )}
+        <div className="flex justify-end gap-2">
+          <button
+            type="button"
+            className="btn-ghost btn-sm btn"
+            onClick={(e) => e.currentTarget.closest('dialog')?.close()}
+          >
+            Скасувати
+          </button>
+          <button type="submit" className="btn-primary btn-sm btn">
+            {props.submitLabel}
+          </button>
+        </div>
+      </form>
+    </dialog>,
+    document.body
+  )
+}

@@ -1,8 +1,9 @@
 import { asc, eq } from 'drizzle-orm'
 
 import { db } from '@/lib/db'
-import { service, serviceCategory } from '@/db/schema'
-import { sanitizeInline } from '@/lib/sanitize'
+import { service, serviceCategory, type Service_category } from '@/db/schema'
+import { sanitizeRich } from '@/lib/sanitize'
+import type { ServiceUpdate } from '@/lib/validation/service'
 
 export async function getServiceCat() {
   try {
@@ -33,29 +34,26 @@ export async function getRelatedService(service_cat_id: number) {
   }
 }
 
-export async function updateServiceCat(id: number, data: { full_text?: string | null }) {
-  try {
-    const [updServiceCat] = await db
-      .update(serviceCategory)
-      .set({ full_text: data.full_text })
-      .where(eq(serviceCategory.id, id))
-      .returning()
-    if (!updServiceCat) throw new Error(`Service_category ${id} not found`)
-    return { updServiceCat }
-  } catch (error) {
-    return { error }
-  }
-}
-
-export async function updService({ id, data }: { id: number; data: { title: string } }) {
+/**
+ * Saves the four editable fields of a service category (the admin editor). Only these columns are
+ * written; `full_text` is cleaned with `sanitizeRich`, the plain-text fields are stored as given
+ * (validated by `validateServiceUpdate`). No row with this id → `{ notFound: true }`.
+ */
+export async function updateServiceCategory(
+  v: ServiceUpdate
+): Promise<{ serviceCat: Service_category } | { notFound: true } | { error: unknown }> {
   try {
     const [serviceCat] = await db
       .update(serviceCategory)
-      .set({ title: sanitizeInline(data.title) })
-      .where(eq(serviceCategory.id, id))
+      .set({
+        title: v.title,
+        category_ua: v.category_ua,
+        short_text: v.short_text,
+        full_text: sanitizeRich(v.full_text),
+      })
+      .where(eq(serviceCategory.id, v.id))
       .returning()
-    if (!serviceCat) throw new Error(`Service_category ${id} not found`)
-    return { serviceCat }
+    return serviceCat ? { serviceCat } : { notFound: true }
   } catch (error) {
     return { error }
   }
