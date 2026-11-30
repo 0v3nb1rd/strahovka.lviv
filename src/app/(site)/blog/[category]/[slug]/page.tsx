@@ -70,7 +70,7 @@ export default async function NewPage(props: Props) {
         )}
 
         <div className="description px-5 py-4">
-          <div id="content" dangerouslySetInnerHTML={{ __html: sanitizeRich(data?.full_text) }} />
+          <div id="content" className="content" dangerouslySetInnerHTML={{ __html: sanitizeRich(data?.full_text) }} />
         </div>
 
         <FooterBlock id={data?.id} likes={data?.like_count} />

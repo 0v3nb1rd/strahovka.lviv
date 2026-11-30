@@ -3,7 +3,8 @@
 import { useState, useTransition, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 
-import { DraftNotice, RichTextEditor, useLocalDraft } from '@/components/RichTextEditor'
+import Badge from '@/components/Badge'
+import { DraftNotice, PreviewButton, RichTextContent, RichTextEditor, useLocalDraft } from '@/components/RichTextEditor'
 import { slugify } from '@/lib/slug'
 import { POST_CATEGORIES, POST_LIMITS, validatePostInput, type PostInput } from '@/lib/validation/post'
 import { useUnsavedGuard } from '../components/useUnsavedGuard'
@@ -238,6 +239,29 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
           <button type="submit" aria-disabled={saving} className={`btn-primary btn ${saving ? 'loading' : ''}`}>
             {id ? 'Зберегти' : 'Створити'}
           </button>
+          {/* Same classes as the public article page; built from the form, no request. */}
+          <PreviewButton>
+            {() => (
+              <div className="mx-auto flex max-w-[640px] flex-col overflow-hidden rounded-2xl bg-white">
+                <div className="px-5 py-4">
+                  <div className="mb-3">
+                    <Badge variant="primary">{POST_CATEGORIES[fields.category]}</Badge>
+                  </div>
+                  <h2 className="line-clamp-3 text-2xl font-medium">{fields.title}</h2>
+                </div>
+                {fields.image_url && (
+                  // eslint-disable-next-line @next/next/no-img-element -- preview only, the page uses next/image
+                  <img src={fields.image_url} alt="" className="h-[360px] w-full object-cover" />
+                )}
+                <RichTextContent html={fields.full_text} className="px-5 py-4" />
+                {fields.short_text && (
+                  <p className="border-t border-black/10 px-5 py-4 text-sm text-gray-500">
+                    Короткий опис (пошуковики й соцмережі): {fields.short_text}
+                  </p>
+                )}
+              </div>
+            )}
+          </PreviewButton>
           <span
             role="status"
             aria-live="polite"
