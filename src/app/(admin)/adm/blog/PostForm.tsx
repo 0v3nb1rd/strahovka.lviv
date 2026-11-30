@@ -3,7 +3,7 @@
 import { useState, useTransition, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 
-import { RichTextEditor } from '@/components/RichTextEditor'
+import { DraftNotice, RichTextEditor, useLocalDraft } from '@/components/RichTextEditor'
 import { slugify } from '@/lib/slug'
 import { POST_CATEGORIES, POST_LIMITS, validatePostInput, type PostInput } from '@/lib/validation/post'
 import { useUnsavedGuard } from '../components/useUnsavedGuard'
@@ -39,6 +39,8 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
   const [saving, startSaving] = useTransition()
   const dirty = (Object.keys(fields) as (keyof PostInput)[]).some((k) => fields[k] !== saved[k])
   useUnsavedGuard(dirty)
+  // Unsaved edits survive a closed tab or a crash: a copy in this browser, offered on the next visit.
+  const localDraft = useLocalDraft(`strahovka-cms:post:${id ?? 'new'}`, fields, saved)
 
   const set = <K extends keyof PostInput>(key: K, value: PostInput[K]) => {
     setFields((f) => ({
@@ -83,6 +85,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
         }
         setSaved(stored)
         setFields(stored)
+        localDraft.clear()
         if (stored.full_text !== fields.full_text) setEditorKey((k) => k + 1)
         setStatus({ kind: 'ok', text: 'Збережено' })
         router.refresh()
@@ -108,6 +111,20 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             </a>
           )}
         </div>
+
+        {localDraft.draft && (
+          <DraftNotice
+            savedAt={localDraft.draft.savedAt}
+            onRestore={() => {
+              const value = localDraft.restore()
+              if (!value) return
+              setFields(value)
+              setEditorKey((k) => k + 1) // the editor takes `value` only on mount
+              setStatus(null)
+            }}
+            onDiscard={localDraft.discard}
+          />
+        )}
 
         <label className="flex flex-col gap-1">
           <span className="text-sm font-semibold">Заголовок</span>

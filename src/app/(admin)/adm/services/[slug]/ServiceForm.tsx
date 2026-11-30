@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type FormEvent } from 'react'
 
-import { RichTextEditor } from '@/components/RichTextEditor'
+import { DraftNotice, RichTextEditor, useLocalDraft } from '@/components/RichTextEditor'
 import { useUnsavedGuard } from '../../components/useUnsavedGuard'
 import { SERVICE_LIMITS, validateServiceUpdate } from '@/lib/validation/service'
 
@@ -25,6 +25,8 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
   const dirty = (Object.keys(fields) as (keyof Fields)[]).some((k) => fields[k] !== saved[k])
 
   useUnsavedGuard(dirty)
+  // Unsaved edits survive a closed tab or a crash: a copy in this browser, offered on the next visit.
+  const localDraft = useLocalDraft(`strahovka-cms:service:${id}`, fields, saved)
 
   const set = (key: keyof Fields) => (value: string) => {
     setFields((f) => ({ ...f, [key]: value }))
@@ -58,6 +60,7 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
         }
         setSaved(stored)
         setFields(stored)
+        localDraft.clear()
         if (stored.full_text !== fields.full_text) setEditorKey((k) => k + 1)
         setStatus({ kind: 'ok', text: 'Збережено' })
       } catch {
@@ -75,6 +78,20 @@ export function ServiceForm({ id, slug, initial }: { id: number; slug: string; i
           Відкрити на сайті
         </a>
       </div>
+
+      {localDraft.draft && (
+        <DraftNotice
+          savedAt={localDraft.draft.savedAt}
+          onRestore={() => {
+            const value = localDraft.restore()
+            if (!value) return
+            setFields(value)
+            setEditorKey((k) => k + 1) // the editor takes `value` only on mount
+            setStatus(null)
+          }}
+          onDiscard={localDraft.discard}
+        />
+      )}
 
       <label className="flex flex-col gap-1">
         <span className="text-sm font-semibold">Заголовок</span>
