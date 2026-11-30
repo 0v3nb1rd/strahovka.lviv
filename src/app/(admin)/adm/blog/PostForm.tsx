@@ -44,6 +44,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
   const localDraft = useLocalDraft(`strahovka-cms:post:${id ?? 'new'}`, fields, saved)
 
   const set = <K extends keyof PostInput>(key: K, value: PostInput[K]) => {
+    if (saving) return // the response replaces `fields`: a change made meanwhile would be lost
     setFields((f) => ({
       ...f,
       [key]: value,
@@ -103,7 +104,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
     !!id && saved.status === 'published' && (fields.slug !== saved.slug || fields.category !== saved.category)
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6 p-4 lg:p-8">
-      <form onSubmit={submit} className="flex flex-col gap-6">
+      <form onSubmit={submit} aria-busy={saving} className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-lg font-bold">{id ? 'Редагування статті' : 'Нова стаття'}</h1>
           {id && saved.status === 'published' && (
@@ -134,6 +135,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             required
             maxLength={POST_LIMITS.title}
             value={fields.title}
+            readOnly={saving}
             onChange={(e) => set('title', e.target.value)}
           />
         </label>
@@ -144,6 +146,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             <select
               className="select-bordered select"
               value={fields.category}
+              aria-disabled={saving}
               onChange={(e) => set('category', e.target.value as PostInput['category'])}
             >
               {Object.entries(POST_CATEGORIES).map(([value, label]) => (
@@ -168,6 +171,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
                     name="status"
                     className="radio-primary radio"
                     checked={fields.status === value}
+                    aria-disabled={saving}
                     onChange={() => set('status', value)}
                   />
                   <span>{label}</span>
@@ -183,6 +187,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             className={`${input} font-mono text-sm`}
             maxLength={POST_LIMITS.slug}
             value={fields.slug}
+            readOnly={saving}
             onChange={(e) => {
               setSlugAuto(false)
               set('slug', e.target.value)
@@ -206,6 +211,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             rows={3}
             maxLength={POST_LIMITS.short_text}
             value={fields.short_text}
+            readOnly={saving}
             onChange={(e) => set('short_text', e.target.value)}
           />
           <span className="text-xs text-gray-500">Для пошуковиків і соцмереж.</span>
@@ -218,6 +224,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             maxLength={POST_LIMITS.image_url}
             placeholder="/photos/news/…"
             value={fields.image_url}
+            readOnly={saving}
             onChange={(e) => set('image_url', e.target.value)}
           />
         </label>
@@ -230,6 +237,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
             key={editorKey}
             value={fields.full_text}
             onChange={(html) => set('full_text', html)}
+            readOnly={saving}
             labelledBy="post-full-text-label"
           />
           <input type="hidden" name="full_text" value={fields.full_text} />

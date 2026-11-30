@@ -40,6 +40,7 @@ export function ServiceForm({
   const localDraft = useLocalDraft(`strahovka-cms:service:${id}`, fields, saved)
 
   const set = (key: keyof Fields) => (value: string) => {
+    if (saving) return // the response replaces `fields`: a change typed meanwhile would be lost
     setFields((f) => ({ ...f, [key]: value }))
     setStatus(null) // an old «Збережено» or error no longer describes the form
   }
@@ -82,7 +83,7 @@ export function ServiceForm({
 
   const input = 'input-bordered input w-full'
   return (
-    <form onSubmit={submit} className="mx-auto flex max-w-4xl flex-col gap-6 p-4 lg:p-8">
+    <form onSubmit={submit} aria-busy={saving} className="mx-auto flex max-w-4xl flex-col gap-6 p-4 lg:p-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-lg font-bold">Редагування послуги</h1>
         <a href={`/services/${slug}/`} target="_blank" rel="noopener noreferrer" className="link text-sm">
@@ -111,6 +112,7 @@ export function ServiceForm({
           required
           maxLength={SERVICE_LIMITS.title}
           value={fields.title}
+          readOnly={saving}
           onChange={(e) => set('title')(e.target.value)}
         />
       </label>
@@ -120,6 +122,7 @@ export function ServiceForm({
           className={input}
           maxLength={SERVICE_LIMITS.category_ua}
           value={fields.category_ua}
+          readOnly={saving}
           onChange={(e) => set('category_ua')(e.target.value)}
         />
       </label>
@@ -130,6 +133,7 @@ export function ServiceForm({
           rows={3}
           maxLength={SERVICE_LIMITS.short_text}
           value={fields.short_text}
+          readOnly={saving}
           onChange={(e) => set('short_text')(e.target.value)}
         />
         <span className="text-xs text-gray-500">Показується в картці послуги й у пошуковиках.</span>
@@ -143,6 +147,7 @@ export function ServiceForm({
           key={editorKey}
           value={fields.full_text}
           onChange={set('full_text')}
+          readOnly={saving}
           labelledBy="service-full-text-label"
         />
         <input type="hidden" name="full_text" value={fields.full_text} />

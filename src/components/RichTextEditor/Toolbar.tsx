@@ -18,8 +18,7 @@ import {
   LuUndo2,
 } from 'react-icons/lu'
 
-const LINK_URL = /^(https?:\/\/\S+|mailto:\S+|tel:[+\d][\d\s()-]*)$/i
-const IMAGE_URL = /^https?:\/\/\S+$/i
+import { isImageUrl, isLinkUrl } from './urls'
 
 type ButtonProps = {
   label: string
@@ -48,7 +47,7 @@ const ToolButton = ({ label, icon, onClick, pressed, disabled, buttonRef }: Butt
   </button>
 )
 
-export function Toolbar({ editor }: { editor: Editor }) {
+export function Toolbar({ editor, disabled = false }: { editor: Editor; disabled?: boolean }) {
   const state = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
@@ -80,66 +79,86 @@ export function Toolbar({ editor }: { editor: Editor }) {
         className="flex flex-wrap gap-1 border-b border-black/10 p-1"
       >
         <ToolButton
+          disabled={disabled}
           label="Заголовок 2"
           icon={<LuHeading2 />}
           pressed={state.h2}
           onClick={() => run((c) => c.toggleHeading({ level: 2 }))}
         />
         <ToolButton
+          disabled={disabled}
           label="Заголовок 3"
           icon={<LuHeading3 />}
           pressed={state.h3}
           onClick={() => run((c) => c.toggleHeading({ level: 3 }))}
         />
-        <ToolButton label="Жирний" icon={<LuBold />} pressed={state.bold} onClick={() => run((c) => c.toggleBold())} />
         <ToolButton
+          disabled={disabled}
+          label="Жирний"
+          icon={<LuBold />}
+          pressed={state.bold}
+          onClick={() => run((c) => c.toggleBold())}
+        />
+        <ToolButton
+          disabled={disabled}
           label="Курсив"
           icon={<LuItalic />}
           pressed={state.italic}
           onClick={() => run((c) => c.toggleItalic())}
         />
         <ToolButton
+          disabled={disabled}
           label="Підкреслений"
           icon={<LuUnderline />}
           pressed={state.underline}
           onClick={() => run((c) => c.toggleUnderline())}
         />
         <ToolButton
+          disabled={disabled}
           label="Маркований список"
           icon={<LuList />}
           pressed={state.bullet}
           onClick={() => run((c) => c.toggleBulletList())}
         />
         <ToolButton
+          disabled={disabled}
           label="Нумерований список"
           icon={<LuListOrdered />}
           pressed={state.ordered}
           onClick={() => run((c) => c.toggleOrderedList())}
         />
         <ToolButton
+          disabled={disabled}
           label="Цитата"
           icon={<LuQuote />}
           pressed={state.quote}
           onClick={() => run((c) => c.toggleBlockquote())}
         />
         <ToolButton
+          disabled={disabled}
           label="Посилання"
           icon={<LuLink />}
           pressed={state.link}
           buttonRef={linkButton}
           onClick={() => setDialog('link')}
         />
-        <ToolButton label="Картинка" icon={<LuImage />} buttonRef={imageButton} onClick={() => setDialog('image')} />
+        <ToolButton
+          disabled={disabled}
+          label="Картинка"
+          icon={<LuImage />}
+          buttonRef={imageButton}
+          onClick={() => setDialog('image')}
+        />
         <ToolButton
           label="Скасувати"
           icon={<LuUndo2 />}
-          disabled={!state.canUndo}
+          disabled={disabled || !state.canUndo}
           onClick={() => run((c) => c.undo())}
         />
         <ToolButton
           label="Повторити"
           icon={<LuRedo2 />}
-          disabled={!state.canRedo}
+          disabled={disabled || !state.canRedo}
           onClick={() => run((c) => c.redo())}
         />
       </div>
@@ -147,7 +166,9 @@ export function Toolbar({ editor }: { editor: Editor }) {
       {dialog === 'link' && (
         <UrlDialog
           title="Посилання"
-          fields={[{ name: 'url', label: 'Адреса посилання', initial: state.href, placeholder: 'https://…' }]}
+          fields={[
+            { name: 'url', label: 'Адреса посилання', initial: state.href, placeholder: 'https://… або /contacts/' },
+          ]}
           submitLabel="Застосувати"
           returnFocus={linkButton}
           onClose={() => setDialog(null)}
@@ -157,7 +178,8 @@ export function Toolbar({ editor }: { editor: Editor }) {
               chain.unsetLink().run()
               return null
             }
-            if (!LINK_URL.test(url)) return 'Адреса має починатися з https://, http://, mailto: або tel:'
+            if (!isLinkUrl(url))
+              return 'Адреса має починатися з https://, http://, mailto:, tel: або / (сторінка цього сайту)'
             if (editor.state.selection.empty && !editor.isActive('link')) {
               // Nothing selected: insert the address itself as the link text (setLink would only
               // arm the mark for the next typed character).
@@ -176,14 +198,15 @@ export function Toolbar({ editor }: { editor: Editor }) {
         <UrlDialog
           title="Картинка"
           fields={[
-            { name: 'src', label: 'Адреса картинки', initial: '', placeholder: 'https://…' },
+            { name: 'src', label: 'Адреса картинки', initial: '', placeholder: 'https://… або /photos/…' },
             { name: 'alt', label: 'Опис (alt)', initial: '', placeholder: 'Що зображено' },
           ]}
           submitLabel="Вставити"
           returnFocus={imageButton}
           onClose={() => setDialog(null)}
           onSubmit={({ src, alt }) => {
-            if (!IMAGE_URL.test(src)) return 'Адреса картинки має починатися з https:// або http://'
+            if (!isImageUrl(src))
+              return 'Адреса картинки має починатися з https://, http:// або /photos/… (файл цього сайту)'
             if (!alt) return 'Опишіть, що на картинці: це прочитають незрячі користувачі й пошуковики'
             editor.chain().setImage({ src, alt }).run()
             return null

@@ -39,11 +39,26 @@ const RICH: sanitizeHtml.IOptions = {
   allowedAttributes: {
     a: ['href', 'title', 'target', 'rel'],
     img: ['src', 'alt', 'width', 'height', 'loading'],
+    // A list that continues numbering (Tiptap keeps `start`), or a Word list numbered a, b, c / i, ii.
+    ol: ['start', 'type'],
   },
   allowedSchemes: SCHEMES,
   allowedSchemesByTag: { img: ['http', 'https'] },
   allowProtocolRelative: false,
+  // An image whose src was dropped (file:// from Word, data:, //host) would be an empty frame.
+  exclusiveFilter: (frame) => frame.tag === 'img' && !frame.attribs.src,
   transformTags: {
+    // `start` only as a number, `type` only as a list marker (sanitize-html's `values` leaves `type=""`).
+    ol: (tagName, attribs) => {
+      const { start, type } = attribs
+      return {
+        tagName,
+        attribs: {
+          ...(start && /^-?\d{1,6}$/.test(start) ? { start } : {}),
+          ...(type && /^[1aAiI]$/.test(type) ? { type } : {}),
+        },
+      }
+    },
     // A new tab must not get `window.opener` access to this page; existing rel tokens (nofollow) are kept.
     a: (tagName, attribs) => {
       if (attribs.target !== '_blank') return { tagName, attribs }
