@@ -1,8 +1,9 @@
 import { BiPhoneCall, BiEnvelope, BiMap } from 'react-icons/bi'
 import PhoneList from '@/components/PhoneList'
 
-import Faq from '@/components/Faq'
 import { Team } from '@/components'
+import type { Metadata } from 'next'
+
 import ContactForm from '@/components/Forms/ContactForm'
 import siteConfig from '@/config/site'
 import { phoneMask } from '@/helpers'
@@ -10,6 +11,13 @@ import { phoneMask } from '@/helpers'
 // import { AuthRequiredError } from '@/lib/exceptions'
 
 // const session = null
+
+export const metadata: Metadata = {
+  title: 'Контакти | Strahovka.lviv',
+  description:
+    'Телефони, email і адреса страхового агентства Strahovka.lviv (Пустомити, Львівська область). Зателефонуйте або напишіть нам через форму.',
+  alternates: { canonical: '/contacts/' },
+}
 
 export default function ContactsPage() {
   // if (!session) throw new AuthRequiredError()
@@ -89,9 +97,7 @@ export default function ContactsPage() {
           </div>
         </section>
 
-        <section className="mb-14">
-          <Faq />
-        </section>
+        {/* FAQ (components/Faq.tsx) is hidden until it has real questions and answers: it was Lorem ipsum. */}
 
         <div className="container mx-auto flex justify-center ">
           <div className="flex flex-col items-center">

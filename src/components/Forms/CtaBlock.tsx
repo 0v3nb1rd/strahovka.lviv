@@ -74,8 +74,11 @@ export default function CtaBlock() {
         >
           <input
             {...register('email')}
+            type="email"
+            autoComplete="email"
+            aria-label="Ваш email"
             className="grow rounded border-2 border-gray-300 px-3 py-3 focus:border-neutral focus:outline-none sm:rounded-l-2xl sm:rounded-r-none sm:border-r-0"
-            placeholder="Email Address"
+            placeholder="Ваш email"
           />
 
           <Button

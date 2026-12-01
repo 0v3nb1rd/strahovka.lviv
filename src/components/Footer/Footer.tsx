@@ -125,7 +125,7 @@ const Footer = () => {
         <p className="mt-8 flex items-center text-xs text-gray-800">
           {siteConfig.copyright}
           <a
-            className="text-red-500 transition-all hover:scale-105 hover:text-red-700"
+            className="text-red-500 transition-all hover:text-red-700 motion-safe:hover:scale-105"
             href="https://ovbi.dev"
             target="_blank"
             rel="noreferrer"

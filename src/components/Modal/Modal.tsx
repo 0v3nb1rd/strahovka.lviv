@@ -139,6 +139,9 @@ const Modal = (props: Props) => {
         checked={checked}
         id="modal-service"
         readOnly
+        // State only (daisyUI shows the modal from it); the card buttons open it, Tab skips this.
+        tabIndex={-1}
+        aria-hidden="true"
         className={`modal-toggle ${className ? className : ''}`}
       />
       <div

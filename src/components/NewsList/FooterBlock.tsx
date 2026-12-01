@@ -37,20 +37,30 @@ export default function HeaderBlock({ id, likes }: Props) {
 
   return (
     <div className="flex gap-10 px-5 py-4">
-      <button className="group flex items-center gap-2 transition">
-        <BiMessageAltDetail fontSize={22} className="transition group-hover:scale-110" />
+      <button type="button" aria-label="Коментарі" className="group flex items-center gap-2 transition">
+        <BiMessageAltDetail fontSize={22} aria-hidden="true" className="transition motion-safe:group-hover:scale-110" />
         <span className="countdown w-5 text-base">
           <span style={{ '--value': 0 } as React.CSSProperties}></span>
         </span>
       </button>
-      <button className="group">
-        <BiBookmark fontSize={22} className="transition group-hover:scale-110" />
+      <button type="button" aria-label="Зберегти статтю" className="group">
+        <BiBookmark fontSize={22} aria-hidden="true" className="transition motion-safe:group-hover:scale-110" />
       </button>
-      <button className="group">
-        <BiShare fontSize={22} className="transition group-hover:scale-110" />
+      <button type="button" aria-label="Поділитися" className="group">
+        <BiShare fontSize={22} aria-hidden="true" className="transition motion-safe:group-hover:scale-110" />
       </button>
-      <button onClick={handleLikes} className="group z-20 ml-auto flex items-center gap-2">
-        <BiLike fontSize={22} className={`transition group-hover:scale-110 ${isLiked ? 'text-red-500' : ''}`} />
+      <button
+        type="button"
+        onClick={handleLikes}
+        aria-label="Подобається"
+        aria-pressed={isLiked}
+        className="group z-20 ml-auto flex items-center gap-2"
+      >
+        <BiLike
+          fontSize={22}
+          aria-hidden="true"
+          className={`transition motion-safe:group-hover:scale-110 ${isLiked ? 'text-red-500' : ''}`}
+        />
         <span className="countdown w-5 text-base">
           <span style={{ '--value': likesCount } as React.CSSProperties}></span>
         </span>

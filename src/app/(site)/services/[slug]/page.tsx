@@ -32,7 +32,8 @@ export default async function NewPage(props: Props) {
     <section className="relative rounded-2xl bg-white p-14 pb-20 shadow-md md:mx-10">
       <div className="tooltip absolute right-4 top-4 md:tooltip-right" data-tip="назад">
         <Link
-          href="/services"
+          href="/services/"
+          aria-label="Назад до всіх послуг"
           className="btn-outline btn-circle btn text-primary hover:border-transparent hover:bg-primary"
         >
           <svg
@@ -41,6 +42,7 @@ export default async function NewPage(props: Props) {
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
+            aria-hidden="true"
           >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
           </svg>

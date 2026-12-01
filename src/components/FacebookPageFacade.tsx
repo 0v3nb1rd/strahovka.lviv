@@ -26,7 +26,7 @@ function FacebookPlaceholder() {
         rel="noopener noreferrer"
         className="btn-primary btn-sm btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        Відкрити сторінку
+        Відкрити сторінку<span className="sr-only"> у Facebook (у новій вкладці)</span>
       </a>
     </div>
   )

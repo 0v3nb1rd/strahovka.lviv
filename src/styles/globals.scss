@@ -75,6 +75,10 @@ html {
   .modal .modal-box {
     transition: none;
   }
+  // The mobile menu slides in from the left: appear at once instead.
+  .drawer-side > *:not(.drawer-overlay) {
+    transition: none;
+  }
 }
 
 .banner {
