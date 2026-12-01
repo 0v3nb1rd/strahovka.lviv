@@ -24,10 +24,13 @@ export const leadRequestSchemas = {
     fullName: text(100).required(),
     message: text(2000).optional(),
   }),
+  // A phone, an email or both; at least one (the phone rule in contactSchema looks at the email).
   form_contacts: contactSchema.shape({
     ...envelope,
     fullName: text(100).required(),
-    email: text(254).email().required(),
+    email: text(254)
+      .transform((v) => (v === '' ? undefined : v))
+      .email('некоректний email'),
     message: text(2000).required(),
   }),
   form_subscribe: subscribeSchema.shape({

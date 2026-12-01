@@ -5,12 +5,11 @@ import { TeamElement } from './TeamElement'
 const Team = () => {
   return (
     <div>
-      <div className="w-full px-4 sm:px-10 pt-10">
+      <div className="w-full px-4 pt-10 sm:px-10">
         <div className="container mx-auto">
           <ul
-            role="list"
-            aria-label="Behind the scenes People "
-            className="flex-wrap items-center sm:flex sm:justify-around md:flex md:justify-around lg:flex lg:justify-around xl:justify-between"
+            aria-label="Команда агентства"
+            className="flex-wrap items-stretch sm:flex sm:justify-around xl:justify-between xl:gap-6"
           >
             {siteConfig.ourTeam.map((itm) => (
               <TeamElement key={itm.name} {...itm} />

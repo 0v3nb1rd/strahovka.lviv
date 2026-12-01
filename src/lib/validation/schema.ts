@@ -12,19 +12,24 @@ export const orderSchema = yup
       .min(10, 'закороткий номер телефону')
       .phone('UA', 'Некоректний номер телефону')
       .required("Обов'язкове поле"),
-    message: yup.string()
+    message: yup.string(),
   })
   .required()
 
+// '' (a cleared field) counts as not given, so format checks apply only to what was typed.
+const emptyToUndefined = (v: unknown) => (v === '' ? undefined : v)
+
+/** Contact form: a phone, an email or both; at least one. The error goes on the phone field. */
 export const contactSchema = yup
   .object({
     fullName: yup.string().required("Обов'язкове поле"),
     phone: yup
       .string()
+      .transform(emptyToUndefined)
+      .when('email', { is: (email?: string) => !email, then: (s) => s.required('Вкажіть телефон або email') })
       .min(10, 'закороткий номер телефону')
-      .phone('UA', 'Некоректний номер телефону')
-      .required("Обов'язкове поле"),
-    email: yup.string().email('некоректний email').required("Обов'язкове поле"),
+      .phone('UA', 'Некоректний номер телефону'),
+    email: yup.string().transform(emptyToUndefined).email('некоректний email'),
     message: yup.string().required("Обов'язкове поле"),
   })
   .required()

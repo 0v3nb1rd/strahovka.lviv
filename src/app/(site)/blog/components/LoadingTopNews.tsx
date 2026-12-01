@@ -3,6 +3,8 @@ import ContentLoader from 'react-content-loader'
 export default function LoadingTopNews({ ...rest }) {
   return (
     <ContentLoader
+      className="skeleton"
+      title="Завантаження…"
       speed={2}
       width={280}
       height={220}

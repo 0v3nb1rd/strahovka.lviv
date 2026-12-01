@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getPosts } from '@/lib/_actions/blog'
 
@@ -15,6 +16,13 @@ const loader = `<div className="loader">
     <div className="spinner"></div>
   </div>`
 
+export const metadata: Metadata = {
+  title: 'Страхування у Львові: автоцивілка, Зелена карта, КАСКО | Strahovka.lviv',
+  description:
+    "Страхове агентство Strahovka.lviv: автоцивілка (ОСЦПВ), Зелена карта, КАСКО, страхування майна, життя й здоров'я. Львів, Пустомити й вся Україна.",
+  alternates: { canonical: '/' },
+}
+
 export default async function HomePage() {
   const lastPosts = await getPosts({ limit: 3 })
 
@@ -22,6 +30,8 @@ export default async function HomePage() {
     <main className="main pt-32">
       <section>
         <div className="container">
+          {/* The page heading for screen readers and search engines; the banner is a picture. */}
+          <h1 className="sr-only">Страхування у Львові: автоцивілка, Зелена карта, КАСКО</h1>
           <Banner />
 
           <div className="-mt-24">
@@ -36,7 +46,7 @@ export default async function HomePage() {
         <div className="container">
           <div className="md:px-12">
             <div className="mx-auto w-full rounded-2xl ">
-              <img src="/icons/info-yellow.svg" className="m-auto mb-8 h-10 w-10" alt="info-yellow" />
+              <img src="/icons/info-yellow.svg" className="m-auto mb-8 h-10 w-10" alt="" />
               <p className="m-auto w-full text-center text-lg text-gray-600 md:w-2/3 md:text-3xl">
                 <span className="text-4xl font-bold text-neutral">“</span>
                 Поліс <strong>ОСАЦВ</strong> не захищає Ваш автомобіль. Він захищає інших учасників дорожнього руху,
@@ -62,7 +72,7 @@ export default async function HomePage() {
       <section className="my-20">
         <div className="container">
           <div className="divider ">
-            <img src="/icons/green-card.svg" className="h-10 w-10 " alt="green-card" />
+            <img src="/icons/green-card.svg" className="h-10 w-10 " alt="" />
           </div>
           <div className="md:p-12">
             <div className="mx-auto w-full rounded-2xl ">
@@ -113,7 +123,7 @@ export default async function HomePage() {
       <section className="my-20">
         <div className="container">
           <div className="divider ">
-            <img src="/icons/safety.svg" className="h-10 w-10 " alt="safety" />
+            <img src="/icons/safety.svg" className="h-10 w-10 " alt="" />
           </div>
           <div className="md:p-12">
             <div className="mx-auto w-full rounded-2xl ">

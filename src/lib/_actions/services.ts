@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { and, asc, eq, notInArray } from 'drizzle-orm'
+import { and, asc, eq, notInArray, sql } from 'drizzle-orm'
 
 import { db } from '@/lib/db'
 import { service, serviceCategory, type ServiceCard, type Service_category } from '@/db/schema'
@@ -41,11 +41,14 @@ export async function getRelatedService(service_cat_id: number) {
   }
 }
 
-/** Slugs of the service pages, for sitemap.xml (no change date is stored). */
-export async function getServiceSitemapSlugs() {
+/** Service pages for sitemap.xml: slug and the date of the last edit in the admin. */
+export async function getServiceSitemapEntries() {
   try {
-    const rows = await db.select({ slug: serviceCategory.slug }).from(serviceCategory).orderBy(asc(serviceCategory.id))
-    return { slugs: rows.map((r) => r.slug) }
+    const entries = await db
+      .select({ slug: serviceCategory.slug, updated_at: serviceCategory.updated_at })
+      .from(serviceCategory)
+      .orderBy(asc(serviceCategory.id))
+    return { entries }
   } catch (error) {
     return { error }
   }
@@ -91,6 +94,8 @@ export async function updateServiceCategory(
         category_ua: v.category_ua,
         short_text: v.short_text,
         full_text: sanitizeRich(v.full_text),
+        // Also when only the cards changed: they are part of the page.
+        updated_at: sql`CURRENT_TIMESTAMP`,
       })
       .where(eq(serviceCategory.id, v.id))
       .returning()

@@ -27,13 +27,15 @@ export default function CtaBlock() {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm<SubscribeValues>({
-    mode: 'onChange',
+    // Check a field when it is left, then as it is corrected; a submit with errors focuses the first one.
+    mode: 'onTouched',
     resolver: yupResolver(subscribeSchema),
   })
 
   const onSubmit = async (data: SubscribeValues) => {
+    if (loading) return
     if (!captcha) {
       setResult({ ok: false, message: 'Підтвердіть, що ви не робот.' })
       return
@@ -74,12 +76,15 @@ export default function CtaBlock() {
         >
           <input
             {...register('email')}
+            type="email"
+            autoComplete="email"
+            aria-label="Ваш email"
             className="grow rounded border-2 border-gray-300 px-3 py-3 focus:border-neutral focus:outline-none sm:rounded-l-2xl sm:rounded-r-none sm:border-r-0"
-            placeholder="Email Address"
+            placeholder="Ваш email"
           />
 
           <Button
-            disabled={!isValid || loading}
+            disabled={loading}
             className={`min-h-[3.3rem] rounded bg-neutral px-5 py-4 font-bold text-white sm:rounded-l-none sm:rounded-r-2xl ${
               loading ? 'loading' : ''
             }`}

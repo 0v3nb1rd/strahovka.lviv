@@ -34,13 +34,15 @@ export default function ContactForm({ className, ...rest }: { className?: string
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm<FormValues>({
-    mode: 'onChange',
+    // Check a field when it is left, then as it is corrected; a submit with errors focuses the first one.
+    mode: 'onTouched',
     resolver: yupResolver<FormValues>(contactSchema),
   })
 
   const onSubmit = async (data: FormValues) => {
+    if (loading) return
     if (!captcha) {
       setResult({ ok: false, message: 'Підтвердіть, що ви не робот.' })
       return
@@ -68,8 +70,12 @@ export default function ContactForm({ className, ...rest }: { className?: string
     <Form onSubmit={(event) => handleSubmit(onSubmit)(event)} className={className}>
       <div className="flex flex-col gap-6">
         <Filed register={register} errors={errors?.fullName} fieldName="fullName" label="Ваше ім'я" required />
-        <Filed register={register} errors={errors?.phone} fieldName="phone" label="Телефон" required />
-        <Filed register={register} inputType="email" errors={errors?.email} fieldName="email" label="Email" required />
+        {/* A phone, an email or both: one is enough (contactSchema). */}
+        <Filed register={register} errors={errors?.phone} fieldName="phone" label="Телефон" />
+        <Filed register={register} inputType="email" errors={errors?.email} fieldName="email" label="Email" />
+        <p className="-mt-3 mb-4 px-2 text-xs text-gray-500">
+          Достатньо телефону або email — залиште те, що вам зручніше, можна обидва.
+        </p>
         <Filed
           register={register}
           errors={errors?.message}
@@ -89,8 +95,8 @@ export default function ContactForm({ className, ...rest }: { className?: string
         ref={recaptchaRef}
       />
 
-      <Button disabled={!isValid || loading} className={`btn-secondary btn-wide mt-8 ${loading ? 'loading' : ''}`}>
-        Відправити
+      <Button disabled={loading} className={`btn-secondary btn-wide mt-8 ${loading ? 'loading' : ''}`}>
+        Надіслати звернення
       </Button>
       <FormStatus result={result} className="mt-4" />
     </Form>

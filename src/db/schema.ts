@@ -42,6 +42,8 @@ export const serviceCategory = pgTable(
     thumbnail_url: text(),
     image_url: text(),
     created_at: timestamp(ts).default(sql`CURRENT_TIMESTAMP`),
+    // Last edit in the admin (page fields or its order cards); sitemap lastmod. Migration 0006.
+    updated_at: timestamp(ts).default(sql`CURRENT_TIMESTAMP`),
   },
   (table) => [uniqueIndex('service_categories_slug_key').using('btree', table.slug.asc().nullsLast().op('text_ops'))]
 )
@@ -208,6 +210,8 @@ export const post = pgTable(
     like_count: integer().notNull(),
     views: integer().notNull(),
     created_at: timestamp(ts).default(sql`CURRENT_TIMESTAMP`),
+    // Last edit of the content in the admin (not likes or views); sitemap lastmod. Migration 0006.
+    updated_at: timestamp(ts).default(sql`CURRENT_TIMESTAMP`),
     author_id: integer().notNull(),
     status: text().$type<PostStatus>().default('published').notNull(),
   },

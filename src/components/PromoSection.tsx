@@ -14,7 +14,7 @@ const PromoSection = () => {
         </Link>
       </div>
       <div className="pic">
-        <Image src="https://picsum.photos/600/300" width={520} height={300} alt="promo image" />
+        <Image src="https://picsum.photos/600/300" width={520} height={300} alt="" />
       </div>
     </div>
   )

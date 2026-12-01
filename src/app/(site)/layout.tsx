@@ -32,7 +32,9 @@ export default function RootLayout(props: propType) {
             id="drawer-menu"
             type="checkbox"
             className="drawer-toggle"
-            aria-label="Відкрити або закрити меню навігації"
+            // State only: the burger button (aria-expanded) is the control; keep this out of Tab order.
+            tabIndex={-1}
+            aria-hidden="true"
           />
           <div className="drawer-content">
             <Header />
