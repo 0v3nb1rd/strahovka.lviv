@@ -73,7 +73,12 @@ export default async function NewPage(props: Props) {
           <div id="content" className="content" dangerouslySetInnerHTML={{ __html: sanitizeRich(data?.full_text) }} />
         </div>
 
-        <FooterBlock id={data?.id} likes={data?.like_count} />
+        <FooterBlock
+          id={data?.id}
+          likes={data?.like_count}
+          path={postPath(data.category, data.slug)}
+          title={toPlainText(data.title)}
+        />
       </div>
 
       {/* Instead of comments: a reader's question becomes a lead (Telegram + email, with this page's

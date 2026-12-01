@@ -6,6 +6,7 @@ import BlurImage from '../Blur-image'
 
 import HeaderBlock from './HeaderBlock'
 import FooterBlock from './FooterBlock'
+import { postPath } from '@/lib/blog-url'
 
 interface Props {
   data: Post
@@ -43,7 +44,14 @@ export default function NewsCard({ data, maxLength }: Props) {
         </figure>
       )}
 
-      {maxLength === undefined && <FooterBlock id={data?.id} likes={data?.like_count} />}
+      {maxLength === undefined && (
+        <FooterBlock
+          id={data?.id}
+          likes={data?.like_count}
+          path={postPath(data.category ?? '', data.slug)}
+          title={data.title}
+        />
+      )}
     </Link>
   )
 }

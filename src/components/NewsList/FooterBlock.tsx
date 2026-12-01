@@ -2,16 +2,51 @@
 
 import { useEffect, useState } from 'react'
 
-import { BiLike, BiShare, BiMessageAltDetail, BiBookmark } from 'react-icons/bi'
+import { BiLike, BiShare } from 'react-icons/bi'
 
 interface Props {
   id?: number
   likes?: number
+  /** The article's address on this site (`/blog/<category>/<slug>/`) and title, for «Поділитися». */
+  path: string
+  title: string
 }
 
-export default function HeaderBlock({ id, likes }: Props) {
+type ShareNote = 'copied' | 'failed' | null
+
+export default function FooterBlock({ id, likes, path, title }: Props) {
   const [likesCount, setLikesCount] = useState(likes || 0)
   const [isLiked, setIsLiked] = useState(false)
+  const [shareNote, setShareNote] = useState<ShareNote>(null)
+
+  // The note disappears after a few seconds (it was already announced by the status region).
+  useEffect(() => {
+    if (!shareNote) return
+    const timer = setTimeout(() => setShareNote(null), 3000)
+    return () => clearTimeout(timer)
+  }, [shareNote])
+
+  // System share sheet where there is one (phones, some desktops), otherwise copy the link.
+  // In a news card these buttons sit inside the card's link: keep the click from opening the article.
+  const handleShare = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault()
+    e.stopPropagation()
+    const url = new URL(path, window.location.origin).href
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url })
+      } catch {
+        // Closed by the user, or blocked: nothing to report.
+      }
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      setShareNote('copied')
+    } catch {
+      setShareNote('failed')
+    }
+  }
 
   const handleLikes = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault()
@@ -37,18 +72,16 @@ export default function HeaderBlock({ id, likes }: Props) {
 
   return (
     <div className="flex gap-10 px-5 py-4">
-      <button type="button" aria-label="Коментарі" className="group flex items-center gap-2 transition">
-        <BiMessageAltDetail fontSize={22} aria-hidden="true" className="transition motion-safe:group-hover:scale-110" />
-        <span className="countdown w-5 text-base">
-          <span style={{ '--value': 0 } as React.CSSProperties}></span>
+      {/* «Коментарі» and «Зберегти» were removed (01.12.2026): they did nothing; see the plan. */}
+      <div className="flex items-center gap-3">
+        <button type="button" onClick={handleShare} aria-label="Поділитися статтею" className="group">
+          <BiShare fontSize={22} aria-hidden="true" className="transition motion-safe:group-hover:scale-110" />
+        </button>
+        <span role="status" className="text-sm text-gray-500">
+          {shareNote === 'copied' && 'Посилання скопійовано'}
+          {shareNote === 'failed' && 'Не вдалося скопіювати посилання'}
         </span>
-      </button>
-      <button type="button" aria-label="Зберегти статтю" className="group">
-        <BiBookmark fontSize={22} aria-hidden="true" className="transition motion-safe:group-hover:scale-110" />
-      </button>
-      <button type="button" aria-label="Поділитися" className="group">
-        <BiShare fontSize={22} aria-hidden="true" className="transition motion-safe:group-hover:scale-110" />
-      </button>
+      </div>
       <button
         type="button"
         onClick={handleLikes}
