@@ -13,18 +13,28 @@ interface Props {
   maxLength?: number
 }
 
+/**
+ * A card of the article list. The title is the link; its ::after covers the whole card, so a click
+ * anywhere opens the article, while the like and share buttons sit above it (a button inside a
+ * link is invalid HTML and confuses keyboards and screen readers).
+ */
 export default function NewsCard({ data, maxLength }: Props) {
+  const href = postPath(data.category ?? '', data.slug)
   return (
-    <Link
-      href={`/blog/${data?.category}/${data?.slug}`}
-      className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow transition-all delay-75 duration-100 hover:shadow-xl"
-    >
+    <article className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow transition-shadow delay-75 duration-100 focus-within:shadow-xl hover:shadow-xl">
       <div className="px-5 py-4">
         {maxLength === undefined && (
           <HeaderBlock date={data?.created_at} category={data?.category_ua} id={data?.id} views={data?.views} />
         )}
 
-        <h2 className={`line-clamp-3 font-medium ${maxLength === 3 ? 'text-xl' : 'text-2xl'}`}>{data?.title}</h2>
+        <h2 className={`line-clamp-3 font-medium ${maxLength === 3 ? 'text-xl' : 'text-2xl'}`}>
+          <Link
+            href={href}
+            className="after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary"
+          >
+            {data?.title}
+          </Link>
+        </h2>
       </div>
 
       {data?.image_url && (
@@ -36,7 +46,8 @@ export default function NewsCard({ data, maxLength }: Props) {
         >
           <BlurImage
             src={`${data?.image_url}`}
-            alt={data?.title}
+            // Decorative here: the title right above names the article.
+            alt=""
             fill
             className="object-cover"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -44,14 +55,7 @@ export default function NewsCard({ data, maxLength }: Props) {
         </figure>
       )}
 
-      {maxLength === undefined && (
-        <FooterBlock
-          id={data?.id}
-          likes={data?.like_count}
-          path={postPath(data.category ?? '', data.slug)}
-          title={data.title}
-        />
-      )}
-    </Link>
+      {maxLength === undefined && <FooterBlock id={data?.id} likes={data?.like_count} path={href} title={data.title} />}
+    </article>
   )
 }

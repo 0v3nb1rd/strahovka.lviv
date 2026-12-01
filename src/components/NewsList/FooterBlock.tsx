@@ -27,7 +27,7 @@ export default function FooterBlock({ id, likes, path, title }: Props) {
   }, [shareNote])
 
   // System share sheet where there is one (phones, some desktops), otherwise copy the link.
-  // In a news card these buttons sit inside the card's link: keep the click from opening the article.
+  // Not the card's link: in a news card the click must not also open the article.
   const handleShare = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault()
     e.stopPropagation()
@@ -71,7 +71,8 @@ export default function FooterBlock({ id, likes, path, title }: Props) {
   }
 
   return (
-    <div className="flex gap-10 px-5 py-4">
+    // Above the card's stretched title link (NewsCard), so the buttons stay clickable.
+    <div className="relative z-20 flex gap-10 px-5 py-4">
       {/* «Коментарі» and «Зберегти» were removed (01.12.2026): they did nothing; see the plan. */}
       <div className="flex items-center gap-3">
         <button type="button" onClick={handleShare} aria-label="Поділитися статтею" className="group">
