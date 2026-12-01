@@ -1,5 +1,7 @@
 import { BiChevronDown } from 'react-icons/bi'
 
+import { JsonLd } from './JsonLd'
+
 const questions = [
   {
     question: 'Що написати, щоб дізнатися вартість автоцивілки?',
@@ -32,9 +34,21 @@ const questions = [
  * Questions on /contacts/, each opens and closes on its own. Native <details>/<summary>: works
  * without JS, by keyboard (Enter/Space) and with screen readers (announced as expandable).
  */
+// FAQPage: exactly the questions and answers shown below.
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+}
+
 export default function Faq() {
   return (
     <section aria-labelledby="contacts-faq-title" className="mb-14 rounded-2xl bg-white p-6 shadow-md sm:p-14 md:mx-10">
+      <JsonLd data={faqJsonLd} />
       <div className="mx-auto max-w-3xl">
         <div className="mb-8 flex flex-col items-center">
           <span className="badge-secondary badge badge-lg mb-3">Питання</span>
