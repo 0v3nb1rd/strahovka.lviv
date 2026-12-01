@@ -4,9 +4,14 @@ import { useState, useTransition, type FormEvent } from 'react'
 
 import { DraftNotice, PreviewButton, RichTextContent, RichTextEditor, useLocalDraft } from '@/components/RichTextEditor'
 import { useUnsavedGuard } from '../../components/useUnsavedGuard'
-import { SERVICE_LIMITS, validateServiceUpdate } from '@/lib/validation/service'
+import { SERVICE_LIMITS, validateServiceUpdate, type CardInput } from '@/lib/validation/service'
+import { CardsEditor, fromDraft, toDraft, type CardDraft } from './CardsEditor'
 
-type Fields = { title: string; category_ua: string; short_text: string; full_text: string }
+type TextFields = { title: string; category_ua: string; short_text: string; full_text: string }
+type Fields = TextFields & { cards: CardDraft[] }
+type Initial = TextFields & { cards: CardInput[] }
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 type Status = { kind: 'ok' | 'error'; text: string } | null
 
 const ERROR_BY_STATUS: Record<number, string> = {
@@ -14,7 +19,7 @@ const ERROR_BY_STATUS: Record<number, string> = {
   403: 'Немає прав на редагування',
 }
 
-/** Service category editor: title, badge, short text, page text; one save for all four. */
+/** Service category editor: title, badge, short text, page text and order cards; one save for all. */
 export function ServiceForm({
   id,
   slug,
@@ -25,30 +30,32 @@ export function ServiceForm({
   slug: string
   /** Page picture, shown in the preview (not editable here). */
   imageUrl: string
-  initial: Fields
+  initial: Initial
 }) {
-  const [saved, setSaved] = useState(initial)
-  const [fields, setFields] = useState(initial)
+  const [saved, setSaved] = useState<Fields>(() => ({ ...initial, cards: initial.cards.map(toDraft) }))
+  const [fields, setFields] = useState(saved)
   // Remounts the editor with the HTML the server stored (sanitizeRich may have removed something).
   const [editorKey, setEditorKey] = useState(0)
   const [status, setStatus] = useState<Status>(null)
   const [saving, startSaving] = useTransition()
-  const dirty = (Object.keys(fields) as (keyof Fields)[]).some((k) => fields[k] !== saved[k])
+  const dirty = !same(fields, saved)
 
   useUnsavedGuard(dirty)
   // Unsaved edits survive a closed tab or a crash: a copy in this browser, offered on the next visit.
   const localDraft = useLocalDraft(`strahovka-cms:service:${id}`, fields, saved)
 
-  const set = (key: keyof Fields) => (value: string) => {
-    if (saving) return // the response replaces `fields`: a change typed meanwhile would be lost
-    setFields((f) => ({ ...f, [key]: value }))
-    setStatus(null) // an old «Збережено» or error no longer describes the form
-  }
+  const set =
+    <K extends keyof Fields>(key: K) =>
+    (value: Fields[K]) => {
+      if (saving) return // the response replaces `fields`: a change typed meanwhile would be lost
+      setFields((f) => ({ ...f, [key]: value }))
+      setStatus(null) // an old «Збережено» or error no longer describes the form
+    }
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (saving) return
-    const body = { id, data: fields }
+    const body = { id, data: { ...fields, cards: fields.cards.map(fromDraft) } }
     const local = validateServiceUpdate(body)
     if (!local.ok) return setStatus({ kind: 'error', text: local.error })
     setStatus(null)
@@ -69,6 +76,13 @@ export function ServiceForm({
           category_ua: json.category_ua ?? '',
           short_text: json.short_text ?? '',
           full_text: json.full_text ?? '',
+          cards: (json.cards as CardInput[]).map((c) => ({
+            id: c.id,
+            title_ua: c.title_ua ?? '',
+            short_text: c.short_text ?? '',
+            icon_url: c.icon_url ?? '',
+            key: `c${c.id}`,
+          })),
         }
         setSaved(stored)
         setFields(stored)
@@ -97,7 +111,8 @@ export function ServiceForm({
           onRestore={() => {
             const value = localDraft.restore()
             if (!value) return
-            setFields(value)
+            // A copy saved before cards were editable has no `cards`: keep the current ones.
+            setFields({ ...value, cards: value.cards ?? fields.cards })
             setEditorKey((k) => k + 1) // the editor takes `value` only on mount
             setStatus(null)
           }}
@@ -153,6 +168,8 @@ export function ServiceForm({
         <input type="hidden" name="full_text" value={fields.full_text} />
       </div>
 
+      <CardsEditor cards={fields.cards} onChange={set('cards')} readOnly={saving} />
+
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" aria-disabled={saving} className={`btn-primary btn ${saving ? 'loading' : ''}`}>
           Зберегти
@@ -174,6 +191,24 @@ export function ServiceForm({
                 <img src={imageUrl} alt="" className="h-52 w-full rounded-2xl object-cover sm:h-64 md:h-[480px]" />
               )}
               <RichTextContent html={fields.full_text} className="mx-auto max-w-[840px] text-lg text-black/60" />
+              {fields.cards.length > 0 && (
+                <div className="flex flex-col gap-4">
+                  <h3 className="text-center text-2xl font-bold text-gray-600">{fields.title} замовити:</h3>
+                  <ul className="flex flex-wrap justify-center gap-4">
+                    {fields.cards.map((c) => (
+                      <li key={c.key} className="flex w-72 flex-col rounded-2xl border bg-white/40 px-6 py-8 shadow">
+                        <div className="flex items-center gap-4">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- preview of a local svg */}
+                          <img src={c.icon_url} alt="" width={48} height={48} />
+                          <span className="text-xl font-semibold text-gray-700">{c.title_ua}</span>
+                        </div>
+                        <p className="mt-5 font-light leading-5 text-gray-700">{c.short_text}</p>
+                        <span className="mt-4 self-end text-sm text-gray-700">Замовити &gt;</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {fields.short_text && (
                 <p className="border-t border-black/10 pt-4 text-sm text-gray-500">
                   Короткий опис (картки послуг і пошуковики): {fields.short_text}

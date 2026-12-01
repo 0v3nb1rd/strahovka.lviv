@@ -1,8 +1,10 @@
-import { asc, eq } from 'drizzle-orm'
+import { randomUUID } from 'node:crypto'
+import { and, asc, eq, notInArray } from 'drizzle-orm'
 
 import { db } from '@/lib/db'
 import { service, serviceCategory, type ServiceCard, type Service_category } from '@/db/schema'
 import { sanitizeRich } from '@/lib/sanitize'
+import { slugify } from '@/lib/slug'
 import type { ServiceUpdate } from '@/lib/validation/service'
 
 export async function getServiceCat() {
@@ -49,16 +51,40 @@ export async function getServiceSitemapSlugs() {
   }
 }
 
+/** Cards of a service page in display order (same order as getRelatedService). */
+const cardsOf = (categoryId: number) =>
+  db
+    .select({ id: service.id, title_ua: service.title_ua, short_text: service.short_text, icon_url: service.icon_url })
+    .from(service)
+    .where(eq(service.services_category_id, categoryId))
+    .orderBy(asc(service.id))
+
 /**
- * Saves the four editable fields of a service category (the admin editor). Only these columns are
- * written; `full_text` is cleaned with `sanitizeRich`, the plain-text fields are stored as given
- * (validated by `validateServiceUpdate`). No row with this id → `{ notFound: true }`.
+ * Saves the four editable fields of a service category and, when `cards` is given, its order cards
+ * (the admin editor): cards with an id are updated, new ones inserted, this page's cards missing
+ * from the list deleted — in one `db.batch`, all or nothing. Only these columns are written;
+ * `full_text` is cleaned with `sanitizeRich`, plain-text fields are stored as given (validated by
+ * `validateServiceUpdate`). No such category → `{ notFound }`; a card id of another page →
+ * `{ foreignCard }`.
  */
 export async function updateServiceCategory(
   v: ServiceUpdate
-): Promise<{ serviceCat: Service_category } | { notFound: true } | { error: unknown }> {
+): Promise<
+  | { serviceCat: Service_category; cards: ServiceCard[] }
+  | { notFound: true }
+  | { foreignCard: true }
+  | { error: unknown }
+> {
   try {
-    const [serviceCat] = await db
+    const [[exists], current] = await db.batch([
+      db.select({ id: serviceCategory.id }).from(serviceCategory).where(eq(serviceCategory.id, v.id)),
+      cardsOf(v.id),
+    ])
+    if (!exists) return { notFound: true }
+    const own = new Set(current.map((c) => c.id))
+    if (v.cards?.some((c) => c.id !== undefined && !own.has(c.id))) return { foreignCard: true }
+
+    const updateCategory = db
       .update(serviceCategory)
       .set({
         title: v.title,
@@ -68,7 +94,41 @@ export async function updateServiceCategory(
       })
       .where(eq(serviceCategory.id, v.id))
       .returning()
-    return serviceCat ? { serviceCat } : { notFound: true }
+
+    const cardWrites = []
+    if (v.cards) {
+      const kept = v.cards.flatMap((c) => (c.id ? [c.id] : []))
+      cardWrites.push(
+        db
+          .delete(service)
+          .where(
+            kept.length
+              ? and(eq(service.services_category_id, v.id), notInArray(service.id, kept))
+              : eq(service.services_category_id, v.id)
+          )
+      )
+      for (const c of v.cards) {
+        const fields = { title_ua: c.title_ua, short_text: c.short_text, icon_url: c.icon_url }
+        cardWrites.push(
+          c.id
+            ? db
+                .update(service)
+                .set(fields)
+                .where(and(eq(service.id, c.id), eq(service.services_category_id, v.id)))
+            : db.insert(service).values({
+                ...fields,
+                // `title` and `slug` are required and unique-slugged but shown nowhere: derive them.
+                title: c.title_ua,
+                slug: `${slugify(c.title_ua) || 'card'}-${randomUUID().slice(0, 8)}`,
+                services_category_id: v.id,
+              })
+        )
+      }
+    }
+
+    const [[serviceCat], ...rest] = await db.batch([updateCategory, ...cardWrites, cardsOf(v.id)])
+    const cards = rest[rest.length - 1] as ServiceCard[]
+    return serviceCat ? { serviceCat, cards } : { notFound: true }
   } catch (error) {
     return { error }
   }
