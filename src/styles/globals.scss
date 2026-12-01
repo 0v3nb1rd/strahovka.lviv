@@ -75,6 +75,11 @@ html {
   .modal .modal-box {
     transition: none;
   }
+  // react-content-loader skeletons: the shimmer is an SVG <animate> (CSS cannot pause it), so paint
+  // the shimmer layer in the base colour (backgroundColor of the loaders): the placeholder stands still.
+  .skeleton rect[clip-path] {
+    fill: #cfe8f7 !important;
+  }
   // The mobile menu slides in from the left: appear at once instead.
   .drawer-side > *:not(.drawer-overlay) {
     transition: none;

@@ -3,7 +3,8 @@ import ContentLoader from 'react-content-loader'
 export default function LoadingNews({ ...rest }) {
   return (
     <ContentLoader
-      className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-white"
+      className="skeleton relative flex h-full flex-col overflow-hidden rounded-2xl bg-white"
+      title="Завантаження…"
       speed={2}
       width={640}
       height={546}
