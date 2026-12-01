@@ -56,6 +56,19 @@ const siteConfig: ISiteConfig = {
   copyright: '© 2025 strahovka.lviv.ua',
   ourTeam: [
     {
+      name: 'Мар’яна',
+      img: person2,
+      position: 'Керівниця дизайн-напряму',
+      description: 'Продумує, як люди користуються сервісами агентства і як зробити ці сервіси зручнішими.',
+      socialLinks: {
+        facebook: 'https://www.facebook.com/profile.php?id=100015554864818',
+        instagram: 'https://www.instagram.com/strannica21/',
+        twitter: 'https://twitter.com/home',
+        youtube: '',
+        github: '',
+      },
+    },
+    {
       name: 'Володимир',
       img: person1,
       position: 'Директор агентства',
@@ -63,19 +76,6 @@ const siteConfig: ISiteConfig = {
       socialLinks: {
         facebook: 'https://www.facebook.com/offroadfwd',
         instagram: 'https://www.instagram.com/offroadfwd/',
-        twitter: 'https://twitter.com/home',
-        youtube: '',
-        github: '',
-      },
-    },
-    {
-      name: 'Мар’яна',
-      img: person2,
-      position: 'Керівниця напряму продуктового дизайну',
-      description: 'Продумує, як люди користуються сервісами агентства і як зробити ці сервіси зручнішими.',
-      socialLinks: {
-        facebook: 'https://www.facebook.com/profile.php?id=100015554864818',
-        instagram: 'https://www.instagram.com/strannica21/',
         twitter: 'https://twitter.com/home',
         youtube: '',
         github: '',

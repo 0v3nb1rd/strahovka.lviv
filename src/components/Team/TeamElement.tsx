@@ -76,41 +76,31 @@ const SOCIALS: { key: SocialKey; label: string; icon: React.ReactNode }[] = [
 
 export const TeamElement = ({ ...props }: TTeam) => {
   return (
-    <li
-      role="listitem"
-      className="mb-18 relative mb-14 mt-16 sm:w-3/4 md:mb-16 md:w-2/5 lg:mb-32 lg:w-2/5 lg:max-w-xs xl:w-1/3 2xl:max-w-sm"
-    >
-      <div className="overflow-hidden rounded-2xl bg-white shadow-md">
-        <div className="absolute -mt-20 flex w-full justify-center">
-          <div className="relative h-32 w-32 overflow-hidden rounded-full shadow-sm">
-            <Image
-              src={props.img}
-              className="object-cover"
-              alt=""
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
-          </div>
+    // The list item stretches to the tallest card in its row; the card fills it.
+    <li className="relative mb-14 mt-20 flex sm:w-3/4 md:w-2/5 lg:max-w-xs xl:w-1/3 2xl:max-w-sm">
+      <div className="flex w-full flex-col items-center rounded-2xl bg-white px-6 pb-6 pt-16 text-center shadow-md">
+        {/* Photo half above the card; decorative, the name is right under it. */}
+        <div className="absolute -top-16 left-1/2 h-32 w-32 -translate-x-1/2 overflow-hidden rounded-full shadow-sm">
+          <Image src={props.img} className="object-cover" alt="" fill sizes="128px" />
         </div>
-        <div className="mt-16 px-6">
-          <h3 className="mb-1 text-center text-3xl font-bold">{props.name}</h3>
-          <p className="text-center text-sm text-gray-800">{props.position}</p>
-          <p className="pt-3 text-center text-base font-normal text-gray-600">{props.description}</p>
-          <div className="flex w-full justify-center pb-5 pt-5">
-            {/* Only the profiles a person has: an empty link would just reload this page. */}
-            {SOCIALS.filter(({ key }) => props.socialLinks[key]).map(({ key, label, icon }) => (
-              <a
-                key={key}
-                href={props.socialLinks[key]}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${label}: ${props.name} (у новій вкладці)`}
-                className="mx-5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                {icon}
-              </a>
-            ))}
-          </div>
+        <h3 className="text-2xl font-bold sm:text-3xl">{props.name}</h3>
+        <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-gray-500">{props.position}</p>
+        <p className="mt-3 text-base leading-snug text-gray-600">{props.description}</p>
+        {/* Pushed to the bottom: the icons line up across cards of different text length. */}
+        <div className="mt-auto flex justify-center gap-10 pt-5">
+          {/* Only the profiles a person has: an empty link would just reload this page. */}
+          {SOCIALS.filter(({ key }) => props.socialLinks[key]).map(({ key, label, icon }) => (
+            <a
+              key={key}
+              href={props.socialLinks[key]}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${label}: ${props.name} (у новій вкладці)`}
+              className="rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {icon}
+            </a>
+          ))}
         </div>
       </div>
     </li>

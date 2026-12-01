@@ -52,9 +52,10 @@ const Modal = (props: Props) => {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm<ServiceFormValues>({
-    mode: 'onChange',
+    // Check a field when it is left, then as it is corrected; a submit with errors focuses the first one.
+    mode: 'onTouched',
     resolver: yupResolver<ServiceFormValues>(orderSchema),
   })
 
@@ -92,6 +93,7 @@ const Modal = (props: Props) => {
   }, [checked])
 
   const onSubmit = async (data: ServiceFormValues) => {
+    if (loading) return
     if (!captcha) {
       setResult({ ok: false, message: 'Підтвердіть, що ви не робот.' })
       return
@@ -213,7 +215,7 @@ const Modal = (props: Props) => {
                 />
 
                 <Button
-                  disabled={!isValid || loading}
+                  disabled={loading}
                   className={`btn-secondary btn-block mt-8 ${loading ? 'loading' : ''}`}
                 >
                   Замовити

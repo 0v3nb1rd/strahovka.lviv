@@ -34,13 +34,15 @@ export default function ContactForm({ className, ...rest }: { className?: string
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm<FormValues>({
-    mode: 'onChange',
+    // Check a field when it is left, then as it is corrected; a submit with errors focuses the first one.
+    mode: 'onTouched',
     resolver: yupResolver<FormValues>(contactSchema),
   })
 
   const onSubmit = async (data: FormValues) => {
+    if (loading) return
     if (!captcha) {
       setResult({ ok: false, message: 'Підтвердіть, що ви не робот.' })
       return
@@ -89,8 +91,8 @@ export default function ContactForm({ className, ...rest }: { className?: string
         ref={recaptchaRef}
       />
 
-      <Button disabled={!isValid || loading} className={`btn-secondary btn-wide mt-8 ${loading ? 'loading' : ''}`}>
-        Відправити
+      <Button disabled={loading} className={`btn-secondary btn-wide mt-8 ${loading ? 'loading' : ''}`}>
+        Надіслати звернення
       </Button>
       <FormStatus result={result} className="mt-4" />
     </Form>

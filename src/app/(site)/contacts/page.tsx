@@ -91,10 +91,7 @@ export default function ContactsPage() {
 
         <div className="container mx-auto flex justify-center ">
           <div className="flex flex-col items-center">
-            <span className="badge-secondary badge badge-lg mb-3">Наша Команда</span>
-            <h2 className="w-5/6 pb-6 text-center text-3xl font-extrabold text-gray-800 sm:w-4/6 xl:text-4xl">
-              Талановиті люди за лаштунками організації
-            </h2>
+            <h2 className="pb-6 text-center text-3xl font-extrabold text-gray-800 xl:text-4xl">Хто вам допоможе</h2>
           </div>
         </div>
 

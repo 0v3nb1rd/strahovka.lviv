@@ -37,7 +37,10 @@ export default function Filed({
   const id = useId()
   // The label stays; the error goes under the field and is read with it (aria-describedby).
   const errorId = `${id}-error`
-  const a11y = { id, 'aria-invalid': errors ? true : undefined, 'aria-describedby': errors ? errorId : undefined }
+  // Phone keypad on mobile and autofill of the person's own details.
+  const autoComplete = { fullName: 'name', phone: 'tel', email: 'email', message: 'off' }[fieldName]
+  const type = fieldName === 'phone' ? 'tel' : inputType
+  const a11y = { id, autoComplete, 'aria-invalid': errors ? true : undefined, 'aria-describedby': errors ? errorId : undefined }
   return (
     <div className="relative z-0">
       {textarea ? (
@@ -51,7 +54,7 @@ export default function Filed({
         ></textarea>
       ) : (
         <input
-          type={inputType}
+          type={type}
           className={`peer block w-full appearance-none border-0 border-b border-gray-400 bg-transparent px-2 py-2.5 text-gray-900 transition-colors focus:outline-none focus:ring-0
 						${errors ? 'border-error' : 'focus:border-accent'}
 					`}
