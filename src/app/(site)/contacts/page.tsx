@@ -91,7 +91,7 @@ export default function ContactsPage() {
 
         <div className="container mx-auto flex justify-center ">
           <div className="flex flex-col items-center">
-            <h2 className="pb-6 text-center text-3xl font-extrabold text-gray-800 xl:text-4xl">Хто вам допоможе</h2>
+            <h2 className="pb-6 text-center text-3xl font-extrabold text-gray-800 xl:text-4xl">Наша команда</h2>
           </div>
         </div>
 
