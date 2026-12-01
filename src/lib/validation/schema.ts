@@ -16,28 +16,20 @@ export const orderSchema = yup
   })
   .required()
 
-/** How the contact form asks to be answered; only that contact is required. */
-export const REPLY_OPTIONS = ['phone', 'email'] as const
-export type Reply = (typeof REPLY_OPTIONS)[number]
-
-// '' (a cleared or hidden field) counts as not given, so format checks apply only to what was typed.
+// '' (a cleared field) counts as not given, so format checks apply only to what was typed.
 const emptyToUndefined = (v: unknown) => (v === '' ? undefined : v)
 
+/** Contact form: a phone, an email or both; at least one. The error goes on the phone field. */
 export const contactSchema = yup
   .object({
     fullName: yup.string().required("Обов'язкове поле"),
-    reply: yup.string().oneOf(REPLY_OPTIONS, 'Оберіть, як вам відповісти').required('Оберіть, як вам відповісти'),
     phone: yup
       .string()
       .transform(emptyToUndefined)
-      .when('reply', { is: 'phone', then: (s) => s.required("Обов'язкове поле") })
+      .when('email', { is: (email?: string) => !email, then: (s) => s.required('Вкажіть телефон або email') })
       .min(10, 'закороткий номер телефону')
       .phone('UA', 'Некоректний номер телефону'),
-    email: yup
-      .string()
-      .transform(emptyToUndefined)
-      .when('reply', { is: 'email', then: (s) => s.required("Обов'язкове поле") })
-      .email('некоректний email'),
+    email: yup.string().transform(emptyToUndefined).email('некоректний email'),
     message: yup.string().required("Обов'язкове поле"),
   })
   .required()

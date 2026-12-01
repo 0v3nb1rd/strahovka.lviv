@@ -1,7 +1,7 @@
 import * as yup from 'yup'
 import 'yup-phone-lite'
 
-import { contactSchema, orderSchema, REPLY_OPTIONS, subscribeSchema } from './schema'
+import { contactSchema, orderSchema, subscribeSchema } from './schema'
 
 // Server-side schema of POST /api/mailer. Field rules come from the same schemas the forms use;
 // here they get length limits and the request envelope (form type, anti-duplicate key, captcha).
@@ -24,16 +24,13 @@ export const leadRequestSchemas = {
     fullName: text(100).required(),
     message: text(2000).optional(),
   }),
-  // Phone or email, whichever `reply` names, is required (rules in contactSchema). A request
-  // without `reply` (a page loaded before this field existed, sending both) means «call me».
+  // A phone, an email or both; at least one (the phone rule in contactSchema looks at the email).
   form_contacts: contactSchema.shape({
     ...envelope,
     fullName: text(100).required(),
-    reply: yup.string().oneOf(REPLY_OPTIONS).default('phone'),
     email: text(254)
       .transform((v) => (v === '' ? undefined : v))
-      .when('reply', { is: 'email', then: (s) => s.required() })
-      .email(),
+      .email('некоректний email'),
     message: text(2000).required(),
   }),
   form_subscribe: subscribeSchema.shape({

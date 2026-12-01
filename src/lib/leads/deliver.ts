@@ -16,15 +16,12 @@ const LABELS: Record<Lead['type'], string> = {
 
 type Row = [label: string, value: string | undefined, href?: string]
 
-const REPLY_LABEL: Record<string, string> = { phone: 'зателефонувати', email: 'поштою' }
-
 // `source` is the page the form was sent from (the client sends location.pathname): for a question
 // under an article it says which one.
 function rows(p: LeadPayload, source: string | null): Row[] {
   const list: Row[] = [
     ['послуга', p.title],
     ["ім'я", p.fullName],
-    ['відповісти', REPLY_LABEL[p.reply ?? '']],
     ['тел', p.phone, p.phone ? `tel:${p.phone}` : undefined],
     ['email', p.email, p.email ? `mailto:${p.email}` : undefined],
     ['текст', p.message],
