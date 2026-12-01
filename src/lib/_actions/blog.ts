@@ -78,7 +78,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 /** Slugs and dates for sitemap.xml. */
 export async function getPostSitemapEntries(category: string) {
   return db
-    .select({ slug: post.slug, created_at: post.created_at })
+    .select({ slug: post.slug, created_at: post.created_at, updated_at: post.updated_at })
     .from(post)
     .where(and(published(), eq(post.category, category)))
     .orderBy(desc(post.created_at))
@@ -145,7 +145,12 @@ export async function createPost(v: PostInput, authorId: number): Promise<WriteR
 
 export async function updatePost(id: number, v: PostInput): Promise<WriteResult> {
   try {
-    const [row] = await db.update(post).set(editableColumns(v)).where(eq(post.id, id)).returning()
+    // An edit of the content (likes and views are counted elsewhere and do not touch updated_at).
+    const [row] = await db
+      .update(post)
+      .set({ ...editableColumns(v), updated_at: sql`CURRENT_TIMESTAMP` })
+      .where(eq(post.id, id))
+      .returning()
     return row ? { post: row } : { notFound: true }
   } catch (error) {
     return isUniqueViolation(error) ? { conflict: true } : { error }
