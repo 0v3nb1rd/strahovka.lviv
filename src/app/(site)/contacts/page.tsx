@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 
 import ContactForm from '@/components/Forms/ContactForm'
 import siteConfig from '@/config/site'
-import { phoneMask } from '@/helpers'
+import Faq from '@/components/Faq'
 
 // import { AuthRequiredError } from '@/lib/exceptions'
 
@@ -34,13 +34,13 @@ export default function ContactsPage() {
                   Зв’яжіться з нами
                 </h1>
                 <p className="text-center text-lg font-semibold text-black/60">
-                  Ми готові допомогти вам з автомобільним страхуванням. Зв’яжіться з нами за телефоном, електронною
-                  поштою або через форму на сайті.
+                  Потрібно підібрати поліс, продовжити страхування чи уточнити умови чинного договору? Зателефонуйте або
+                  напишіть нам.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col-reverse justify-around xl:flex-row">
+            <div className="flex flex-col justify-around gap-12 xl:flex-row xl:gap-0">
               <ul className="title flex w-full flex-col gap-6 md:gap-12 xl:w-[40%]">
                 <li>
                   <div className="flex items-center gap-6">
@@ -48,14 +48,7 @@ export default function ContactsPage() {
                       <BiPhoneCall fontSize={34} />
                     </div>
                     <span className="flex flex-col">
-                      <span className="font-medium text-black/40">Телефон:</span>
-
-                      {/* <a className="font-bold leading-6" href={`tel:${siteConfig.contacts.phones[0]}`}>
-                        +38 {phoneMask(siteConfig.contacts.phones[0])}
-                      </a>
-                      <a className="font-bold leading-6" href={`tel:${siteConfig.contacts.phones[1]}`}>
-                        +38(093)655 58 99
-                      </a> */}
+                      <span className="font-medium text-black/60">Телефон:</span>
 
                       <PhoneList />
                     </span>
@@ -68,7 +61,7 @@ export default function ContactsPage() {
                       <BiEnvelope fontSize={34} />
                     </div>
                     <span className="flex flex-col">
-                      <span className="font-medium text-black/40">Email:</span>
+                      <span className="font-medium text-black/60">Електронна пошта:</span>
                       <a className="font-bold leading-6" href={`mailto:${siteConfig.contacts.email}`}>
                         {siteConfig.contacts.email}
                       </a>
@@ -82,22 +75,19 @@ export default function ContactsPage() {
                       <BiMap fontSize={34} />
                     </div>
                     <span className="flex flex-col">
-                      <span className="text-lg font-medium text-black/40">Адрес:</span>
-                      <span
-                        className="font-bold leading-6"
-                        dangerouslySetInnerHTML={{ __html: siteConfig.contacts.address.replace(/\n/g, '<br />') }}
-                      ></span>
+                      <span className="text-lg font-medium text-black/60">Адреса:</span>
+                      <span className="whitespace-pre-line font-bold leading-6">{siteConfig.contacts.address}</span>
                     </span>
                   </div>
                 </li>
               </ul>
 
-              <ContactForm className="mb-16 w-full xl:mb-0 xl:w-[40%]" />
+              <ContactForm className="w-full xl:w-[40%]" />
             </div>
           </div>
         </section>
 
-        {/* FAQ (components/Faq.tsx) is hidden until it has real questions and answers: it was Lorem ipsum. */}
+        <Faq />
 
         <div className="container mx-auto flex justify-center ">
           <div className="flex flex-col items-center">

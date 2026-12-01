@@ -9,7 +9,7 @@ const Team = () => {
         <div className="container mx-auto">
           <ul
             role="list"
-            aria-label="Behind the scenes People "
+            aria-label="Команда агентства"
             className="flex-wrap items-center sm:flex sm:justify-around md:flex md:justify-around lg:flex lg:justify-around xl:justify-between"
           >
             {siteConfig.ourTeam.map((itm) => (

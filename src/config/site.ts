@@ -58,9 +58,8 @@ const siteConfig: ISiteConfig = {
     {
       name: 'Володимир',
       img: person1,
-      position: 'Chief Executive Officer',
-      description:
-        "The CEO's role in raising a company's corporate IQ is to establish an atmosphere that promotes knowledge sharing and collaboration.",
+      position: 'Директор агентства',
+      description: 'Організовує роботу команди та визначає напрям розвитку агентства.',
       socialLinks: {
         facebook: 'https://www.facebook.com/offroadfwd',
         instagram: 'https://www.instagram.com/offroadfwd/',
@@ -70,11 +69,10 @@ const siteConfig: ISiteConfig = {
       },
     },
     {
-      name: "Мар'яна",
+      name: 'Мар’яна',
       img: person2,
-      position: 'Product Design Head',
-      description:
-        'The emphasis on innovation and technology in our companies has resulted in a few of them establishing global benchmarks in product design and development.',
+      position: 'Керівниця напряму продуктового дизайну',
+      description: 'Продумує, як люди користуються сервісами агентства і як зробити ці сервіси зручнішими.',
       socialLinks: {
         facebook: 'https://www.facebook.com/profile.php?id=100015554864818',
         instagram: 'https://www.instagram.com/strannica21/',
@@ -86,9 +84,8 @@ const siteConfig: ISiteConfig = {
     {
       name: 'Назар',
       img: person3,
-      position: 'Full-stack Development',
-      description:
-        'Our services encompass the assessment and repair of property damage caused by water, fire, smoke, or mold. We can also be a part of the restoration.',
+      position: 'Веброзробник',
+      description: 'Розробляє інтерфейс і серверну частину сайту.',
       socialLinks: {
         facebook: 'https://www.facebook.com/0v3nb1rd',
         instagram: 'https://www.instagram.com/0v3nb1rd/',
