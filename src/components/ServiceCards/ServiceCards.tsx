@@ -57,9 +57,9 @@ export default function ServiceCards({ service }: { service?: ServiceCard[] }) {
   if (service) {
     return (
       <div>
-        <ul className="flex flex-wrap items-center justify-center gap-4">
+        <ul className="flex flex-wrap items-stretch justify-center gap-4">
           {service.map((card) => (
-            <li key={card.id}>
+            <li key={card.id} className="flex">
               {/* Under the page's «… замовити:» heading (h2). */}
               <Card {...card} heading="h3" onClick={(obj: any) => handleClick(obj)} />
             </li>
@@ -77,9 +77,10 @@ export default function ServiceCards({ service }: { service?: ServiceCard[] }) {
   }
   return (
     <div>
-      <ul className="flex-wrap max-lg:flex-col flex lg:items-center justify-center gap-2 lg:gap-4">
+      {/* Cards stretch to the tallest one in the row (equal height). */}
+      <ul className="flex flex-wrap justify-center gap-2 max-lg:flex-col lg:items-stretch lg:gap-4">
         {serviceData.top.map((card) => (
-          <li key={card.id}>
+          <li key={card.id} className="flex">
             <Card {...card} onClick={(obj: any) => handleClick(obj)} />
           </li>
         ))}
