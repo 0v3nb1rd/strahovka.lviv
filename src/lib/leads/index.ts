@@ -8,6 +8,8 @@ export type LeadPayload = {
   fullName?: string
   phone?: string
   email?: string
+  /** Contact form: answer by phone or by email. */
+  reply?: 'phone' | 'email'
   message?: string
 }
 
