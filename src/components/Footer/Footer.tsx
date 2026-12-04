@@ -1,7 +1,36 @@
+import Link from 'next/link'
 import { DiCode } from 'react-icons/di'
 
 import { Logo } from '../Logo'
 import siteConfig from '@/config/site'
+
+// Every link leads to a real page or section (they all pointed at "./" before).
+const FOOTER_LINKS = [
+  {
+    title: 'Статті',
+    links: [
+      { href: '/blog/', label: 'Усі статті' },
+      { href: '/blog/news/', label: 'Новини' },
+      { href: '/blog/tips/', label: 'Поради' },
+    ],
+  },
+  {
+    title: 'Послуги',
+    links: [
+      { href: '/services/car-insurance/', label: 'Автоцивілка, Зелена карта, КАСКО' },
+      { href: '/services/', label: 'Усі послуги' },
+    ],
+  },
+  { title: 'Співпраця', links: [{ href: '/cooperation/', label: 'Стати страховим агентом' }] },
+  {
+    title: 'Контакти',
+    links: [
+      { href: '/contacts/#contact-form', label: 'Написати нам' },
+      { href: '/contacts/#faq', label: 'Часті запитання' },
+      { href: '/contacts/#team', label: 'Наша команда' },
+    ],
+  },
+]
 
 const Footer = () => {
   return (
@@ -59,71 +88,22 @@ const Footer = () => {
             </div>
           </div>
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-4">
-            <div>
-              <p className="font-medium">Статті</p>
-              <nav className="mt-4 flex flex-col space-y-2 text-sm text-gray-500">
-                <a className="hover:opacity-75" href="./">
-                  Новини
-                </a>
-                <a className="hover:opacity-75" href="./">
-                  Поради
-                </a>
-                <a className="hover:opacity-75" href="./">
-                  Варто Знати
-                </a>
-                <a className="hover:opacity-75" href="./">
-                  інше
-                </a>
-              </nav>
-            </div>
-
-            <div>
-              <p className="font-medium">Послуги</p>
-              <nav className="mt-4 flex flex-col space-y-2 text-sm leading-tight text-gray-500">
-                <a className="hover:opacity-75" href="/contacts">
-                  Авто цивілка
-                </a>
-                <a className="hover:opacity-75" href="/contacts">
-                  Зелена карта
-                </a>
-                <a className="hover:opacity-75" href="/contacts">
-                  КАСКО
-                </a>
-              </nav>
-            </div>
-
-            <div>
-              <p className="font-medium">Співпраця</p>
-              <nav className="mt-4 flex flex-col space-y-2 text-sm text-gray-500">
-                <a className="hover:opacity-75" href="/cooperation">
-                  Співпраця
-                </a>
-                <a className="hover:opacity-75" href="/cooperation">
-                  Вакансії
-                </a>
-                <a className="hover:opacity-75" href="/cooperation">
-                  інше
-                </a>
-              </nav>
-            </div>
-            <div>
-              <p className="font-medium">Контакти</p>
-              <nav className="mt-4 flex flex-col space-y-2 text-sm text-gray-500">
-                <a className="hover:opacity-75" href="./">
-                  Контактна форма
-                </a>
-                <a className="hover:opacity-75" href="./">
-                  FAQ
-                </a>
-                <a className="hover:opacity-75" href="./">
-                  Команда
-                </a>
-              </nav>
-            </div>
+            {FOOTER_LINKS.map((col) => (
+              <div key={col.title}>
+                <p className="font-medium">{col.title}</p>
+                <nav aria-label={col.title} className="mt-4 flex flex-col space-y-2 text-sm text-gray-500">
+                  {col.links.map(({ href, label }) => (
+                    <Link key={href} className="hover:opacity-75" href={href}>
+                      {label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            ))}
           </div>
         </div>
         <p className="mt-8 flex items-center text-xs text-gray-800">
-          {siteConfig.copyright}
+          {`© ${new Date().getFullYear()} strahovka.lviv.ua`}
           <a
             className="text-red-500 transition-all hover:text-red-700 motion-safe:hover:scale-105"
             href="https://ovbi.dev"

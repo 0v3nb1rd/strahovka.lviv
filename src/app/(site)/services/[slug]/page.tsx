@@ -9,6 +9,7 @@ import Link from 'next/link'
 import BlurImage from '@/components/Blur-image'
 import ServiceCards from '@/components/ServiceCards/ServiceCards'
 import { Suspense } from 'react'
+import Spinner from '@/components/Spinner'
 import Badge from '@/components/Badge'
 import UpdatedDate from '@/components/UpdatedDate'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -17,11 +18,6 @@ import { JsonLd } from '@/components/JsonLd'
 interface Props {
   params: Promise<{ slug: string }>
 }
-
-const loader = `
-	<div className="loader">
-    <div className="spinner"></div>
-  </div>`
 
 export default async function NewPage(props: Props) {
   const params = await props.params
@@ -111,7 +107,7 @@ export default async function NewPage(props: Props) {
         {serviceCat.updated_at && <UpdatedDate date={serviceCat.updated_at} className="mx-auto w-full max-w-[840px]" />}
 
         {Boolean(service?.length) && (
-          <Suspense fallback={loader}>
+          <Suspense fallback={<Spinner />}>
             <div className="divider">
               <img src="/icons/service.svg" alt="" className="h-10 w-10 " />
             </div>

@@ -11,10 +11,7 @@ import Badge from '@/components/Badge'
 import NewsList from '@/components/NewsList/NewsList'
 
 import { Suspense } from 'react'
-
-const loader = `<div className="loader">
-    <div className="spinner"></div>
-  </div>`
+import Spinner from '@/components/Spinner'
 
 export const metadata: Metadata = {
   title: 'Страхування у Львові: автоцивілка, Зелена карта, КАСКО | Strahovka.lviv',
@@ -113,7 +110,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-16">
-            <Suspense fallback={loader}>
+            <Suspense fallback={<Spinner />}>
               <NewsList maxLength={3} newsData={lastPosts} />
             </Suspense>
           </div>

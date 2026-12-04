@@ -26,7 +26,6 @@ export interface ISiteConfig {
     twitter: string
     youtube: string
   }
-  copyright: string
 	ourTeam: TTeam[]
 	contacts: {
 		phones: string[]
@@ -53,7 +52,6 @@ const siteConfig: ISiteConfig = {
     instagram: 'https://www.instagram.com/offroadfwd/',
     youtube: 'https://www.youtube.com/channel/UCVvMfGGYlCFiP9gDvOiESEw',
   },
-  copyright: '© 2025 strahovka.lviv.ua',
   ourTeam: [
     {
       name: 'Мар’яна',
