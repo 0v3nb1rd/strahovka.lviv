@@ -5,8 +5,10 @@ import { getPostBySlug } from '@/lib/_actions/blog'
 import { sanitizeRich, toPlainText } from '@/lib/sanitize'
 import { postPath } from '@/lib/blog-url'
 import { absoluteUrl, organization } from '@/lib/jsonld'
+import { isoDay } from '@/lib/dates'
 import { blogRoute } from '@/routes'
 import BlurImage from '@/components/Blur-image'
+import UpdatedDate from '@/components/UpdatedDate'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { JsonLd } from '@/components/JsonLd'
 import ContactForm from '@/components/Forms/ContactForm'
@@ -94,6 +96,10 @@ export default async function NewPage(props: Props) {
 
           {/* The page heading; same classes as the former <h2>, so it looks the same. */}
           <h1 className="line-clamp-3 text-2xl font-medium">{data.title}</h1>
+          {/* Only after a real edit: the publication date is already in the header above. */}
+          {data.updated_at && (!data.created_at || isoDay(data.updated_at) !== isoDay(data.created_at)) && (
+            <UpdatedDate date={data.updated_at} className="mt-2" />
+          )}
         </div>
 
         {data.image_url && (

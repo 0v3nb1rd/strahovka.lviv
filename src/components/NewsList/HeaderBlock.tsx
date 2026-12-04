@@ -4,6 +4,8 @@ import { BiShow, BiTimeFive } from 'react-icons/bi'
 import Badge from '../Badge'
 import { useEffect, useState } from 'react'
 
+import { isoDay, shortDay } from '@/lib/dates'
+
 // import { useEffect } from 'react'
 
 interface Props {
@@ -40,10 +42,13 @@ export default function HeaderBlock({ id, date, views, category, isFullPage }: P
         </div>
       </li>
       <li className="flex items-center gap-2">
-        <BiTimeFive />
-        <span className="countdown text-base">
-          {date?.toLocaleString('uk-UA', { year: 'numeric', month: '2-digit', day: '2-digit' })}
-        </span>
+        <BiTimeFive aria-hidden="true" />
+        {/* Kyiv day on both server and browser (a local time zone would differ near midnight). */}
+        {date && (
+          <time dateTime={isoDay(date)} className="text-base">
+            {shortDay(date)}
+          </time>
+        )}
       </li>
       <li className="ml-auto flex items-center gap-2">
         <BiShow fontSize={22} />

@@ -10,6 +10,7 @@ import BlurImage from '@/components/Blur-image'
 import ServiceCards from '@/components/ServiceCards/ServiceCards'
 import { Suspense } from 'react'
 import Badge from '@/components/Badge'
+import UpdatedDate from '@/components/UpdatedDate'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { JsonLd } from '@/components/JsonLd'
 
@@ -107,6 +108,7 @@ export default async function NewPage(props: Props) {
           className="content mx-auto max-w-[840px] text-lg text-black/60"
           dangerouslySetInnerHTML={{ __html: sanitizeRich(serviceCat?.full_text) }}
         />
+        {serviceCat.updated_at && <UpdatedDate date={serviceCat.updated_at} className="mx-auto w-full max-w-[840px]" />}
 
         {Boolean(service?.length) && (
           <Suspense fallback={loader}>
