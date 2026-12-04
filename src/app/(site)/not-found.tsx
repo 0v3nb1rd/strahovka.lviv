@@ -1,17 +1,18 @@
-'use client'
-import Image from 'next/image'
+import Link from 'next/link'
 
-import errorMascot from '@/assets/icons/error.png'
+import ErrorScreen, { NOT_FOUND_TEXT, NOT_FOUND_TITLE } from '@/components/ErrorScreen'
 
-export default function Error({ error }: { error: Error }) {
+// notFound() in the site's pages: a missing service, article or blog category.
+// URLs that match no route at all get app/global-not-found.tsx.
+export default function NotFound() {
   return (
-    <div className="flex h-screen flex-col items-center justify-center bg-gray-200">
-      <Image src={errorMascot} alt="" className="mb-8 w-56" />
-      <div className="rounded-2xl bg-white px-9 py-14 shadow-md">
-        <h3 className="text-3xl font-bold">Well this is embarrassing </h3>
-        <p className="text-reg font-bold">We couldn’t find this service</p>
-        <p className="mt-6 text-sm font-light">Error code: 404</p>
-      </div>
-    </div>
+    <ErrorScreen title={NOT_FOUND_TITLE} text={NOT_FOUND_TEXT}>
+      <Link href="/" className="btn-secondary btn">
+        На головну
+      </Link>
+      <Link href="/contacts/" className="btn-outline btn">
+        Контакти
+      </Link>
+    </ErrorScreen>
   )
 }

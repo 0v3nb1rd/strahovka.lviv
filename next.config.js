@@ -3,6 +3,8 @@ const nextConfig = {
   reactStrictMode: true,
   // Do not let `next dev` generate AGENTS.md in the project root.
   agentRules: false,
+  // app/global-not-found.tsx: Ukrainian 404 for URLs outside any route (two root layouts, no shared one).
+  experimental: { globalNotFound: true },
   // sanitize-html (CJS) requires ESM-only htmlparser2 & co. Pages API routes load node_modules
   // at runtime with require(), which fails with ERR_REQUIRE_ESM on Node < 22.12 (Vercel
   // functions). transpilePackages bundles them into the route. (Next 14 also needed
