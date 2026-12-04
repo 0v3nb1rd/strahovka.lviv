@@ -51,9 +51,11 @@ export default function HeaderBlock({ id, date, views, category, isFullPage }: P
         )}
       </li>
       <li className="ml-auto flex items-center gap-2">
-        <BiShow fontSize={22} />
-        <span className="countdown w-5 text-base">
-          <span style={{ '--value': viewsCount } as React.CSSProperties}></span>
+        <BiShow fontSize={22} aria-hidden="true" />
+        {/* Plain text: daisyUI `countdown` drew only 00–99 (a post with 107 views showed nothing). */}
+        <span className="text-base tabular-nums">
+          <span className="sr-only">Переглядів: </span>
+          {viewsCount.toLocaleString('uk-UA')}
         </span>
       </li>
     </ul>
