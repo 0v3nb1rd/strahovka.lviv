@@ -100,8 +100,12 @@ export default async function NewPage(props: Props) {
           <figure className="relative mt-auto h-[360px] w-full">
             <BlurImage
               src={`${data?.image_url}`}
-              alt="image news page"
+              // Illustration only: the article title is the <h1> right above it.
+              alt=""
               fill
+              // The page's LCP image (Next 16: `priority` is deprecated).
+              loading="eager"
+              fetchPriority="high"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover"
             />
