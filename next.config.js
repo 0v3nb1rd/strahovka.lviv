@@ -3,6 +3,8 @@ const nextConfig = {
   reactStrictMode: true,
   // Do not let `next dev` generate AGENTS.md in the project root.
   agentRules: false,
+  // app/global-not-found.tsx: Ukrainian 404 for URLs outside any route (two root layouts, no shared one).
+  experimental: { globalNotFound: true },
   // sanitize-html (CJS) requires ESM-only htmlparser2 & co. Pages API routes load node_modules
   // at runtime with require(), which fails with ERR_REQUIRE_ESM on Node < 22.12 (Vercel
   // functions). transpilePackages bundles them into the route. (Next 14 also needed
@@ -117,6 +119,12 @@ const nextConfig = {
       {
         source: '/category/news',
         destination: '/blog',
+        permanent: true,
+      },
+      // Article #2: the 2016 news about russia was replaced with a how-to in «Поради» (04.12.2026).
+      {
+        source: '/blog/news/avtomobilistam-rosiyi-dovedetsya-zaminiti-vsi-polisi-osatsv-z-1-lipnya-2016-roku',
+        destination: '/blog/tips/yak-pereviryty-polis-avtotsyvilky-za-kilka-khvylyn/',
         permanent: true,
       },
       //!-------------------  Cooperation 	--------------------------//

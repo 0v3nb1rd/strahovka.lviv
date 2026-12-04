@@ -16,12 +16,12 @@ export default function FeaturesSection() {
         <div className="mt-16 grid divide-x divide-y overflow-hidden rounded-2xl border sm:grid-cols-2 lg:divide-y-0 xl:grid-cols-4">
           <div className="group relative bg-white transition hover:z-[1] hover:shadow-2xl">
             <div className="relative space-y-8 p-8">
-              <Image src="/icons/security.svg" className="w-10" width="512" height="512" alt="burger illustration" />
+              <Image src="/icons/security.svg" className="w-10" width="512" height="512" alt="" />
 
               <div className="space-y-2">
-                <h2 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">
+                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">
                   Безпечність
-                </h2>
+                </h3>
                 <p className="text-sm text-gray-600">
                   Надаємо страхові поліси, що захищають від нещасних випадків на дорозі, включаючи матеріальні та
                   медичні витрати.
@@ -38,16 +38,10 @@ export default function FeaturesSection() {
 
           <div className="group relative bg-white transition hover:z-[1] hover:shadow-2xl">
             <div className="relative space-y-8 p-8">
-              <Image
-                src="/icons/flexibility.svg"
-                className="w-10"
-                width="512"
-                height="512"
-                alt="flexibility illustration"
-              />
+              <Image src="/icons/flexibility.svg" className="w-10" width="512" height="512" alt="" />
 
               <div className="space-y-2">
-                <h5 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">Гнучкість</h5>
+                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">Гнучкість</h3>
                 <p className="text-sm text-gray-600">
                   Індивідуальний підхід до кожного клієнта з урахуванням його потреб та умов експлуатації авто.
                 </p>
@@ -64,10 +58,10 @@ export default function FeaturesSection() {
 
           <div className="group relative bg-white transition hover:z-[1] hover:shadow-2xl">
             <div className="relative space-y-8 p-8">
-              <Image src="/icons/thumb.svg" className="w-10" width="512" height="512" alt="flexibility illustration" />
+              <Image src="/icons/thumb.svg" className="w-10" width="512" height="512" alt="" />
 
               <div className="space-y-2">
-                <h5 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">Простота</h5>
+                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">Простота</h3>
                 <p className="text-sm text-gray-600">
                   Швидке та зручне оформлення онлайн або в офісі, просте та зрозуміле пояснення страхових термінів та
                   умов.
@@ -84,10 +78,10 @@ export default function FeaturesSection() {
 
           <div className="group relative bg-white transition hover:z-[1] hover:shadow-2xl">
             <div className="relative space-y-8 p-8">
-              <Image src="/icons/save.svg" className="w-10" width="512" height="512" alt="flexibility illustration" />
+              <Image src="/icons/save.svg" className="w-10" width="512" height="512" alt="" />
 
               <div className="space-y-2">
-                <h5 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">Економія</h5>
+                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">Економія</h3>
                 <p className="text-sm text-gray-600">
                   Доступні та конкурентоспроможні ціни на страхові поліси забезпечують економію вашого бюджету.
                 </p>

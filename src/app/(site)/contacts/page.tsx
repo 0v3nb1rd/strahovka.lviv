@@ -82,7 +82,9 @@ export default function ContactsPage() {
                 </li>
               </ul>
 
-              <ContactForm className="w-full xl:w-[40%]" />
+              <div id="contact-form" className="w-full scroll-mt-32 xl:w-[40%]">
+                <ContactForm className="w-full" />
+              </div>
             </div>
           </div>
         </section>
@@ -91,7 +93,9 @@ export default function ContactsPage() {
 
         <div className="container mx-auto flex justify-center ">
           <div className="flex flex-col items-center">
-            <h2 className="pb-6 text-center text-3xl font-extrabold text-gray-800 xl:text-4xl">Наша команда</h2>
+            <h2 id="team" className="scroll-mt-32 pb-6 text-center text-3xl font-extrabold text-gray-800 xl:text-4xl">
+              Наша команда
+            </h2>
           </div>
         </div>
 

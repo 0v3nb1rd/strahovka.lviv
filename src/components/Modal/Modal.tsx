@@ -32,6 +32,10 @@ interface Props {
   onClose?: () => void
 }
 
+// Candidates for Tab; those with tabindex=-1 (the honeypot) or not rendered are filtered out below.
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+
 const Modal = (props: Props) => {
   const { className, title, icon_url, variant, children, checked = false, onClose } = props
 
@@ -131,6 +135,28 @@ const Modal = (props: Props) => {
   const handleBackdropKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Escape') {
       handleClose()
+      return
+    }
+    if (e.key === 'Tab') keepFocusInside(e)
+  }
+
+  // Tab and Shift+Tab cycle through the modal's controls instead of leaving for the page behind it.
+  // The list is read on every key press: the reCAPTCHA frame appears later, the button may be disabled.
+  const keepFocusInside = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []).filter(
+      (el) => el.tabIndex >= 0 && el.getClientRects().length > 0
+    )
+    if (focusable.length === 0) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    const active = document.activeElement
+    // Focus on the dialog itself (right after opening) counts as before the first control.
+    if (e.shiftKey && (active === first || active === dialogRef.current)) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && (active === last || active === dialogRef.current)) {
+      e.preventDefault()
+      first.focus()
     }
   }
 
@@ -185,7 +211,7 @@ const Modal = (props: Props) => {
             <>
               <div className="mb-6 text-center">
                 <div className="my-2 flex h-12 justify-center">
-                  {icon_url && <Image src={`${icon_url}`} alt="hello" width="48" height="48" />}
+                  {icon_url && <Image src={`${icon_url}`} alt="" width="48" height="48" />}
                 </div>
                 <p id={titleId} className="mt-1 text-3xl font-semibold text-gray-600">
                   {title}
@@ -214,10 +240,7 @@ const Modal = (props: Props) => {
                   ref={recaptchaRef}
                 />
 
-                <Button
-                  disabled={loading}
-                  className={`btn-secondary btn-block mt-8 ${loading ? 'loading' : ''}`}
-                >
+                <Button disabled={loading} className={`btn-secondary btn-block mt-8 ${loading ? 'loading' : ''}`}>
                   Замовити
                 </Button>
                 <FormStatus result={result} className="mt-4 text-center" />

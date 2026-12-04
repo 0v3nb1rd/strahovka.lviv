@@ -86,7 +86,8 @@ export default function FooterBlock({ id, likes, path, title }: Props) {
       <button
         type="button"
         onClick={handleLikes}
-        aria-label="Подобається"
+        // The name includes the count: the visible number alone is not announced inside a labelled button.
+        aria-label={`Подобається: ${likesCount}`}
         aria-pressed={isLiked}
         className="group z-20 ml-auto flex items-center gap-2"
       >
@@ -95,9 +96,8 @@ export default function FooterBlock({ id, likes, path, title }: Props) {
           aria-hidden="true"
           className={`transition motion-safe:group-hover:scale-110 ${isLiked ? 'text-red-500' : ''}`}
         />
-        <span className="countdown w-5 text-base">
-          <span style={{ '--value': likesCount } as React.CSSProperties}></span>
-        </span>
+        {/* Plain text, not daisyUI `countdown` (00–99 only). */}
+        <span className="text-base tabular-nums">{likesCount.toLocaleString('uk-UA')}</span>
       </button>
     </div>
   )

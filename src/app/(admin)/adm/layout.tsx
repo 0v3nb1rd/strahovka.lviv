@@ -18,7 +18,7 @@ export default async function RootLayout(props: propType) {
 
   return (
     // Browser extensions add attributes to <html> before hydration; this only silences that element.
-    <html lang="uk" suppressHydrationWarning>
+    <html lang="uk" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <div className="drawer-mobile drawer">
           <input id="drawer-adm" type="checkbox" className="drawer-toggle" />

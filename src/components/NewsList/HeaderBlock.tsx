@@ -4,6 +4,8 @@ import { BiShow, BiTimeFive } from 'react-icons/bi'
 import Badge from '../Badge'
 import { useEffect, useState } from 'react'
 
+import { isoDay, shortDay } from '@/lib/dates'
+
 // import { useEffect } from 'react'
 
 interface Props {
@@ -40,15 +42,20 @@ export default function HeaderBlock({ id, date, views, category, isFullPage }: P
         </div>
       </li>
       <li className="flex items-center gap-2">
-        <BiTimeFive />
-        <span className="countdown text-base">
-          {date?.toLocaleString('uk-UA', { year: 'numeric', month: '2-digit', day: '2-digit' })}
-        </span>
+        <BiTimeFive aria-hidden="true" />
+        {/* Kyiv day on both server and browser (a local time zone would differ near midnight). */}
+        {date && (
+          <time dateTime={isoDay(date)} className="text-base">
+            {shortDay(date)}
+          </time>
+        )}
       </li>
       <li className="ml-auto flex items-center gap-2">
-        <BiShow fontSize={22} />
-        <span className="countdown w-5 text-base">
-          <span style={{ '--value': viewsCount } as React.CSSProperties}></span>
+        <BiShow fontSize={22} aria-hidden="true" />
+        {/* Plain text: daisyUI `countdown` drew only 00–99 (a post with 107 views showed nothing). */}
+        <span className="text-base tabular-nums">
+          <span className="sr-only">Переглядів: </span>
+          {viewsCount.toLocaleString('uk-UA')}
         </span>
       </li>
     </ul>

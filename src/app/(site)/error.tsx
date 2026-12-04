@@ -1,28 +1,22 @@
 'use client'
-import Image from 'next/image'
 import Link from 'next/link'
 
-import errorMascot from '@/assets/icons/error.png'
+import ErrorScreen from '@/components/ErrorScreen'
 
-export default function Error({ error, reset }: { error: Error; reset: () => void }) {
+// An unexpected error while rendering a page of the site. The error's own message is not shown:
+// in production it is a generic English text, the details are in the server log (error.digest).
+export default function Error({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
   return (
-    <div className="flex h-screen flex-col items-center justify-center bg-gray-200">
-      <Image src={errorMascot} alt="" className="mb-12 w-56" />
-      <div className="rounded-2xl bg-white px-9 py-10 shadow-md">
-        <h3 className="mb-4 text-3xl font-bold">Well this is embarrassing: </h3>
-        <p className="text-reg text-xl font-bold text-red-400"> -- {error.message || 'Something went wrong'}</p>
-        <p className="mt-4 text-sm font-light">
-          Error code: <b>400</b>
-        </p>
-        <div className="mt-6 flex justify-around">
-          <button onClick={reset} className=" btn">
-            Try again
-          </button>
-          <Link href="/" className="btn-secondary btn">
-            Go back home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <ErrorScreen
+      title="Щось пішло не так"
+      text="Сторінка не завантажилась. Спробуйте ще раз або поверніться на головну."
+    >
+      <button type="button" onClick={() => retry()} className="btn-secondary btn">
+        Спробувати ще раз
+      </button>
+      <Link href="/" className="btn-outline btn">
+        На головну
+      </Link>
+    </ErrorScreen>
   )
 }

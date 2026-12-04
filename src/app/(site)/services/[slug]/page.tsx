@@ -2,22 +2,22 @@ import { notFound } from 'next/navigation'
 
 import { getRelatedService, getServiceCatBySlug } from '@/lib/_actions/services'
 import { sanitizeInline, sanitizeRich, toPlainText } from '@/lib/sanitize'
+import { absoluteUrl, organization } from '@/lib/jsonld'
 
 import Image from 'next/image'
 import Link from 'next/link'
 import BlurImage from '@/components/Blur-image'
 import ServiceCards from '@/components/ServiceCards/ServiceCards'
 import { Suspense } from 'react'
+import Spinner from '@/components/Spinner'
 import Badge from '@/components/Badge'
+import UpdatedDate from '@/components/UpdatedDate'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import { JsonLd } from '@/components/JsonLd'
 
 interface Props {
   params: Promise<{ slug: string }>
 }
-
-const loader = `
-	<div className="loader">
-    <div className="spinner"></div>
-  </div>`
 
 export default async function NewPage(props: Props) {
   const params = await props.params
@@ -28,8 +28,32 @@ export default async function NewPage(props: Props) {
   if (!serviceCat) notFound()
   const { service } = await getRelatedService(serviceCat.id)
 
+  const title = toPlainText(serviceCat.title)
+  const path = `/services/${serviceCat.slug}/`
+  // Service markup from what the page shows; description = the meta description (layout.tsx).
+  const serviceJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: title,
+    description: toPlainText(serviceCat.short_text) || undefined,
+    serviceType: toPlainText(serviceCat.category_ua) || undefined,
+    image: serviceCat.image_url ? absoluteUrl(serviceCat.image_url) : undefined,
+    url: absoluteUrl(path),
+    provider: organization,
+  }
+
   return (
     <section className="relative rounded-2xl bg-white p-14 pb-20 shadow-md md:mx-10">
+      <JsonLd data={serviceJsonLd} />
+      {/* Clear of the close button in the top right corner. */}
+      <Breadcrumbs
+        className="mb-8 pr-12"
+        items={[
+          { name: 'Головна', path: '/' },
+          { name: 'Послуги', path: '/services/' },
+          { name: title, path },
+        ]}
+      />
       <div className="tooltip absolute right-4 top-4 md:tooltip-right" data-tip="назад">
         <Link
           href="/services/"
@@ -69,7 +93,9 @@ export default async function NewPage(props: Props) {
             className="object-cover"
             alt={toPlainText(serviceCat.title)}
             fill
-            priority
+            // The page's LCP image (Next 16: `priority` is deprecated).
+            loading="eager"
+            fetchPriority="high"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
@@ -78,9 +104,10 @@ export default async function NewPage(props: Props) {
           className="content mx-auto max-w-[840px] text-lg text-black/60"
           dangerouslySetInnerHTML={{ __html: sanitizeRich(serviceCat?.full_text) }}
         />
+        {serviceCat.updated_at && <UpdatedDate date={serviceCat.updated_at} className="mx-auto w-full max-w-[840px]" />}
 
         {Boolean(service?.length) && (
-          <Suspense fallback={loader}>
+          <Suspense fallback={<Spinner />}>
             <div className="divider">
               <img src="/icons/service.svg" alt="" className="h-10 w-10 " />
             </div>
