@@ -121,6 +121,12 @@ const nextConfig = {
         destination: '/blog',
         permanent: true,
       },
+      // Article #2: the 2016 news about russia was replaced with a how-to in «Поради» (04.12.2026).
+      {
+        source: '/blog/news/avtomobilistam-rosiyi-dovedetsya-zaminiti-vsi-polisi-osatsv-z-1-lipnya-2016-roku',
+        destination: '/blog/tips/yak-pereviryty-polis-avtotsyvilky-za-kilka-khvylyn/',
+        permanent: true,
+      },
       //!-------------------  Cooperation 	--------------------------//
       {
         source: '/spivpratsya',
