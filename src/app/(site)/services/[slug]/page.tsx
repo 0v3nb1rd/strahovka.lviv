@@ -69,7 +69,9 @@ export default async function NewPage(props: Props) {
             className="object-cover"
             alt={toPlainText(serviceCat.title)}
             fill
-            priority
+            // The page's LCP image (Next 16: `priority` is deprecated).
+            loading="eager"
+            fetchPriority="high"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
