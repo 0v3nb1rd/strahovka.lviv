@@ -14,9 +14,12 @@
   --padding-card: 14px;
 }
 
-html {
-  --scroll-behavior: smooth !important;
-  scroll-behavior: smooth !important;
+// Smooth in-page scrolling only when the visitor has not asked for reduced motion. On route changes
+// Next.js switches it off itself: <html data-scroll-behavior="smooth"> in both root layouts.
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 // Rich text from the admin editor (service and article bodies). The same class wraps the editing
