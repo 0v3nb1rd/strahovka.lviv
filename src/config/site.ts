@@ -44,7 +44,7 @@ const siteConfig: ISiteConfig = {
 	contacts: {
     phones: ['+380687678898', '+380637441289'],
 		email: 'strahovka.lviv.ua@gmail.com',
-		address: 'м.Пустомити, 79100 \n Львівська обл.',
+		address: 'м. Пустомити, 79100\nЛьвівська обл.',
 	},
   socialLinks: {
     facebook: 'https://www.facebook.com/offroadfwd',
