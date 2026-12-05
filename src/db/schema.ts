@@ -93,9 +93,6 @@ export const user = pgTable(
     id: serial().primaryKey().notNull(),
     email: text().notNull(),
     name: text().notNull(),
-    // Legacy bcrypt hash from NextAuth. Copied to accounts (provider_id 'credential') by migration
-    // 0001; Better Auth does not read it. Drop the column once password sign-in is verified.
-    password: text(),
     role: text().$type<Role>().default('user').notNull(),
     emailVerified: boolean('email_verified').default(false).notNull(),
     image: text(),

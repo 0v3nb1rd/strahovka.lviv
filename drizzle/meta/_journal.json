@@ -50,6 +50,13 @@
       "when": 1796143969118,
       "tag": "0006_updated_at",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796462324551,
+      "tag": "0007_drop_users_password",
+      "breakpoints": true
     }
   ]
 }
