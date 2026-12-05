@@ -1,8 +1,10 @@
 import * as yup from 'yup'
-import 'yup-phone-lite'
 
-const phoneRegExp =
-  /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/
+// The forms run these schemas in the browser, so the phone check here is light: a Ukrainian number
+// as 0XXXXXXXXX or +380XXXXXXXXX, spaces, brackets and dashes allowed. libphonenumber (34 KB
+// compressed) stays on the server: lib/validation/lead.ts checks the same field with it.
+export const PHONE_MESSAGE = 'Некоректний номер телефону'
+export const looksLikeUaPhone = (value?: string) => !value || /^(?:\+?38)?0\d{9}$/.test(value.replace(/[\s()-]/g, ''))
 
 export const orderSchema = yup
   .object({
@@ -10,7 +12,7 @@ export const orderSchema = yup
     phone: yup
       .string()
       .min(10, 'закороткий номер телефону')
-      .phone('UA', 'Некоректний номер телефону')
+      .test('ua-phone', PHONE_MESSAGE, looksLikeUaPhone)
       .required("Обов'язкове поле"),
     message: yup.string(),
   })
@@ -28,7 +30,7 @@ export const contactSchema = yup
       .transform(emptyToUndefined)
       .when('email', { is: (email?: string) => !email, then: (s) => s.required('Вкажіть телефон або email') })
       .min(10, 'закороткий номер телефону')
-      .phone('UA', 'Некоректний номер телефону'),
+      .test('ua-phone', PHONE_MESSAGE, looksLikeUaPhone),
     email: yup.string().transform(emptyToUndefined).email('некоректний email'),
     message: yup.string().required("Обов'язкове поле"),
   })

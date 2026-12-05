@@ -3,6 +3,7 @@ import { and, desc, eq, gt, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { post, type Post } from '@/db/schema'
 import { sanitizeRich } from '@/lib/sanitize'
+import { updatedAtIfChanged } from './updated-at'
 import { POST_CATEGORIES, type PostInput } from '@/lib/validation/post'
 
 export type LikeAction = 'increment' | 'decrement'
@@ -145,10 +146,12 @@ export async function createPost(v: PostInput, authorId: number): Promise<WriteR
 
 export async function updatePost(id: number, v: PostInput): Promise<WriteResult> {
   try {
-    // An edit of the content (likes and views are counted elsewhere and do not touch updated_at).
+    // updated_at moves only when a field really changed; likes and views never touch it.
+    const columns = editableColumns(v)
+    const changed = (Object.keys(columns) as (keyof typeof columns)[]).map((k) => [post[k], columns[k]] as const)
     const [row] = await db
       .update(post)
-      .set({ ...editableColumns(v), updated_at: sql`CURRENT_TIMESTAMP` })
+      .set({ ...columns, updated_at: updatedAtIfChanged(changed, post.updated_at) })
       .where(eq(post.id, id))
       .returning()
     return row ? { post: row } : { notFound: true }

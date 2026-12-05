@@ -1,12 +1,16 @@
 import * as yup from 'yup'
 import 'yup-phone-lite'
 
-import { contactSchema, orderSchema, subscribeSchema } from './schema'
+import { contactSchema, orderSchema, PHONE_MESSAGE, subscribeSchema } from './schema'
 
 // Server-side schema of POST /api/mailer. Field rules come from the same schemas the forms use;
 // here they get length limits and the request envelope (form type, anti-duplicate key, captcha).
 
 const text = (max: number) => yup.string().trim().max(max)
+
+// The forms' phone rule plus the full libphonenumber check (server only; the browser has a light one).
+// Extending the field keeps its other rules, e.g. «phone or email» in contactSchema.
+const strictPhone = (field: unknown) => (field as yup.StringSchema).phone('UA', PHONE_MESSAGE)
 
 const envelope = {
   idempotencyKey: yup.string().strict().min(8).max(100).required(),
@@ -22,12 +26,14 @@ export const leadRequestSchemas = {
     ...envelope,
     title: text(200).required(),
     fullName: text(100).required(),
+    phone: strictPhone(orderSchema.fields.phone),
     message: text(2000).optional(),
   }),
   // A phone, an email or both; at least one (the phone rule in contactSchema looks at the email).
   form_contacts: contactSchema.shape({
     ...envelope,
     fullName: text(100).required(),
+    phone: strictPhone(contactSchema.fields.phone),
     email: text(254)
       .transform((v) => (v === '' ? undefined : v))
       .email('некоректний email'),

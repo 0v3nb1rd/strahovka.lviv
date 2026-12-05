@@ -5,7 +5,8 @@ import { db } from '@/lib/db'
 import { service, serviceCategory, type ServiceCard, type Service_category } from '@/db/schema'
 import { sanitizeRich } from '@/lib/sanitize'
 import { slugify } from '@/lib/slug'
-import type { ServiceUpdate } from '@/lib/validation/service'
+import type { CardInput, ServiceUpdate } from '@/lib/validation/service'
+import { updatedAtIfChanged } from './updated-at'
 
 export async function getServiceCat() {
   try {
@@ -62,6 +63,18 @@ const cardsOf = (categoryId: number) =>
     .where(eq(service.services_category_id, categoryId))
     .orderBy(asc(service.id))
 
+// The submitted card list differs from the stored one (added, removed or edited cards; the order is
+// not stored). Absent list = cards untouched.
+function cardsChanged(current: ServiceCard[], next: CardInput[] | undefined) {
+  if (!next) return false
+  if (next.length !== current.length) return true
+  const byId = new Map(current.map((c) => [c.id, c]))
+  return next.some((c) => {
+    const old = c.id === undefined ? undefined : byId.get(c.id)
+    return !old || old.title_ua !== c.title_ua || (old.short_text ?? '') !== c.short_text || old.icon_url !== c.icon_url
+  })
+}
+
 /**
  * Saves the four editable fields of a service category and, when `cards` is given, its order cards
  * (the admin editor): cards with an id are updated, new ones inserted, this page's cards missing
@@ -87,15 +100,22 @@ export async function updateServiceCategory(
     const own = new Set(current.map((c) => c.id))
     if (v.cards?.some((c) => c.id !== undefined && !own.has(c.id))) return { foreignCard: true }
 
+    const fields = {
+      title: v.title,
+      category_ua: v.category_ua,
+      short_text: v.short_text,
+      full_text: sanitizeRich(v.full_text),
+    }
     const updateCategory = db
       .update(serviceCategory)
       .set({
-        title: v.title,
-        category_ua: v.category_ua,
-        short_text: v.short_text,
-        full_text: sanitizeRich(v.full_text),
-        // Also when only the cards changed: they are part of the page.
-        updated_at: sql`CURRENT_TIMESTAMP`,
+        ...fields,
+        // Moves only on a real change of the fields or of the cards (they are part of the page).
+        updated_at: updatedAtIfChanged(
+          (Object.keys(fields) as (keyof typeof fields)[]).map((k) => [serviceCategory[k], fields[k]]),
+          serviceCategory.updated_at,
+          cardsChanged(current, v.cards)
+        ),
       })
       .where(eq(serviceCategory.id, v.id))
       .returning()
