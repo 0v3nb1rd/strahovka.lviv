@@ -1,6 +1,8 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import * as yup from 'yup'
 
+import { allowRequest, clientIp } from '@/lib/rate-limit'
+
 import { incrementPostViews } from '@/lib/_actions/blog'
 
 // Public endpoint (view counter in `NewsList/HeaderBlock`): only +1 to `views`.
@@ -13,6 +15,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ error: 'Method Not Allowed' })
   }
+
+  // A counter, not a vote: past the limit the request is refused, the page ignores the answer.
+  if (!(await allowRequest('view', clientIp(req)))) return res.status(429).json({ error: 'Too many requests' })
 
   let body: yup.InferType<typeof bodySchema>
   try {

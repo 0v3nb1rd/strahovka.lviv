@@ -3,6 +3,7 @@ import type { LeadType } from '@/db/schema'
 
 import { saveLead } from '@/lib/leads'
 import { deliverLead } from '@/lib/leads/deliver'
+import { allowRequest, clientIp } from '@/lib/rate-limit'
 import { verifyRecaptcha } from '@/lib/recaptcha'
 import { isLeadAction, LeadAction, leadRequestSchemas } from '@/lib/validation/lead'
 
@@ -15,9 +16,6 @@ const TYPE_BY_ACTION: Record<LeadAction, LeadType> = {
   form_contacts: 'contacts',
   form_subscribe: 'subscribe',
 }
-
-const clientIp = (req: NextApiRequest) =>
-  (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0]?.trim() || req.socket.remoteAddress
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
@@ -37,6 +35,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   } catch {
     return res.status(400).json({ error: 'Invalid input' })
   }
+
+  // Before the captcha call: a flood of valid-looking requests does not reach Google. The form then
+  // shows «Не вдалося надіслати заявку. Зателефонуйте нам» with the phone (lib/api.ts).
+  if (!(await allowRequest('lead', clientIp(req)))) return res.status(429).json({ error: 'Too many requests' })
 
   try {
     if (!(await verifyRecaptcha(data.captcha, clientIp(req)))) {
