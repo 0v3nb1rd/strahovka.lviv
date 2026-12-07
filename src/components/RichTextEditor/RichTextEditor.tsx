@@ -53,7 +53,7 @@ export function RichTextEditor({ value, onChange, labelledBy, readOnly = false }
     content: value,
     editorProps: {
       attributes: {
-        class: 'content min-h-[16rem] px-4 py-3 text-lg text-black/60 focus:outline-none',
+        class: 'content min-h-64 px-4 py-3 text-lg text-black/60 focus:outline-hidden',
         role: 'textbox',
         'aria-multiline': 'true',
         'aria-labelledby': labelledBy,

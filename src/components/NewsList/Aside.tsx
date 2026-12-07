@@ -11,7 +11,7 @@ export default function Aside({ className, ...rest }: { className?: string }) {
   const pathname = usePathname()
 
   return (
-    <aside className={`sticky top-[5.5rem] h-full ${className}`}>
+    <aside className={`sticky top-22 h-full ${className}`}>
       <ul className="mb-6 flex flex-wrap gap-2 lg:flex-col">
         <li>
           <Link

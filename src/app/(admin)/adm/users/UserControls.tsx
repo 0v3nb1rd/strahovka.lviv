@@ -43,7 +43,7 @@ const StatusLine = ({ status }: { status: Status }) => (
   <span
     role="status"
     aria-live="polite"
-    className={`block max-w-[12rem] text-xs ${status?.kind === 'error' ? 'text-red-600' : 'text-gray-500'}`}
+    className={`block max-w-48 text-xs ${status?.kind === 'error' ? 'text-red-600' : 'text-gray-500'}`}
   >
     {status?.text}
   </span>

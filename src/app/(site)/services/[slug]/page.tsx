@@ -74,7 +74,7 @@ export default async function NewPage(props: Props) {
       </div>
 
       <div className="flex flex-col gap-8">
-        <div className="title mx-auto w-[42rem] max-w-full">
+        <div className="title mx-auto w-2xl max-w-full">
           <div className="flex flex-col items-center">
             <span
               className="badge badge-secondary badge-lg mb-3"

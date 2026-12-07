@@ -28,7 +28,7 @@ export default function Breadcrumbs({ items, className = '' }: { items: Crumb[];
                 ) : (
                   <Link
                     href={crumb.path}
-                    className="rounded hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="rounded-sm hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {crumb.name}
                   </Link>

@@ -2,7 +2,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { Header, Footer, Drawer } from '@/components'
 
-import '@/styles/globals.scss'
+import '@/styles/site.css'
 
 type propType = {
   children: React.ReactNode

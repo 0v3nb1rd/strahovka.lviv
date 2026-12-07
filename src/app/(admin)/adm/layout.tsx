@@ -1,6 +1,6 @@
 import { DrawerAdm } from './components'
 import { getSession } from '@/lib/auth/session'
-import '@/styles/globals.scss'
+import '@/styles/admin.css'
 
 type propType = {
   children: React.ReactNode

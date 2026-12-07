@@ -14,7 +14,7 @@ export default function FeaturesSection() {
         </div>
 
         <div className="mt-16 grid divide-x divide-y overflow-hidden rounded-2xl border sm:grid-cols-2 lg:divide-y-0 xl:grid-cols-4">
-          <div className="group relative bg-white transition hover:z-[1] hover:shadow-2xl">
+          <div className="group relative bg-white transition hover:z-1 hover:shadow-2xl">
             <div className="relative space-y-8 p-8">
               <Image src="/icons/security.svg" className="w-10" width="512" height="512" alt="" />
 
@@ -36,7 +36,7 @@ export default function FeaturesSection() {
             </div>
           </div>
 
-          <div className="group relative bg-white transition hover:z-[1] hover:shadow-2xl">
+          <div className="group relative bg-white transition hover:z-1 hover:shadow-2xl">
             <div className="relative space-y-8 p-8">
               <Image src="/icons/flexibility.svg" className="w-10" width="512" height="512" alt="" />
 
@@ -56,7 +56,7 @@ export default function FeaturesSection() {
             </div>
           </div>
 
-          <div className="group relative bg-white transition hover:z-[1] hover:shadow-2xl">
+          <div className="group relative bg-white transition hover:z-1 hover:shadow-2xl">
             <div className="relative space-y-8 p-8">
               <Image src="/icons/thumb.svg" className="w-10" width="512" height="512" alt="" />
 
@@ -76,7 +76,7 @@ export default function FeaturesSection() {
             </div>
           </div>
 
-          <div className="group relative bg-white transition hover:z-[1] hover:shadow-2xl">
+          <div className="group relative bg-white transition hover:z-1 hover:shadow-2xl">
             <div className="relative space-y-8 p-8">
               <Image src="/icons/save.svg" className="w-10" width="512" height="512" alt="" />
 

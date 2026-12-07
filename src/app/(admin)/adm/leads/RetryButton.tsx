@@ -38,7 +38,7 @@ export default function RetryButton({ id }: { id: number }) {
       >
         Повторити
       </button>
-      <span role="status" aria-live="polite" className="max-w-[12rem] text-xs text-red-600">
+      <span role="status" aria-live="polite" className="max-w-48 text-xs text-red-600">
         {error}
       </span>
     </div>

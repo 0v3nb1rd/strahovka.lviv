@@ -45,7 +45,7 @@ export default function Filed({
     <div className="relative z-0">
       {textarea ? (
         <textarea
-          className={`peer block h-24 w-full resize-none appearance-none border-0 border-b border-gray-400 bg-transparent px-2 py-2.5 text-gray-900  focus:outline-none focus:ring-0
+          className={`peer block h-24 w-full resize-none appearance-none border-0 border-b border-gray-400 bg-transparent px-2 py-2.5 text-gray-900  focus:outline-hidden focus:ring-0
 						${errors ? 'border-error' : 'focus:border-accent'}
 					`}
           {...a11y}
@@ -55,7 +55,7 @@ export default function Filed({
       ) : (
         <input
           type={type}
-          className={`peer block w-full appearance-none border-0 border-b border-gray-400 bg-transparent px-2 py-2.5 text-gray-900 transition-colors focus:outline-none focus:ring-0
+          className={`peer block w-full appearance-none border-0 border-b border-gray-400 bg-transparent px-2 py-2.5 text-gray-900 transition-colors focus:outline-hidden focus:ring-0
 						${errors ? 'border-error' : 'focus:border-accent'}
 					`}
           {...a11y}
@@ -68,7 +68,7 @@ export default function Filed({
         // The label moves and shrinks when the field gets focus or text; with reduced motion it jumps.
         <label
           htmlFor={id}
-          className="absolute top-3 -z-10 origin-[0] -translate-y-8 scale-75 transform pl-2 text-gray-500 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-8 peer-focus:scale-75 motion-reduce:transition-none"
+          className="absolute top-3 -z-10 origin-left -translate-y-8 scale-75 transform pl-2 text-gray-500 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-8 peer-focus:scale-75 motion-reduce:transition-none"
         >
           {label}
           {required && '*'}

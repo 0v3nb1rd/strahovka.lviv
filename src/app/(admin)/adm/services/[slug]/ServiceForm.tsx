@@ -196,7 +196,7 @@ export function ServiceForm({
                   <h3 className="text-center text-2xl font-bold text-gray-600">{fields.title} замовити:</h3>
                   <ul className="flex flex-wrap justify-center gap-4">
                     {fields.cards.map((c) => (
-                      <li key={c.key} className="flex w-72 flex-col rounded-2xl border bg-white/40 px-6 py-8 shadow">
+                      <li key={c.key} className="flex w-72 flex-col rounded-2xl border bg-white/40 px-6 py-8 shadow-sm">
                         <div className="flex items-center gap-4">
                           {/* eslint-disable-next-line @next/next/no-img-element -- preview of a local svg */}
                           <img src={c.icon_url} alt="" width={48} height={48} />

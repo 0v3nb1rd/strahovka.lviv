@@ -6,7 +6,7 @@ import type ReCAPTCHA from 'react-google-recaptcha'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 
-import { Form, Button } from '../UI'
+import { Form, Button } from '../legacy-ui'
 import Filed from './Filed'
 import { contactSchema } from '@/lib/validation/schema'
 import { newIdempotencyKey, sendContactForm, SendResult } from '@/lib/api'

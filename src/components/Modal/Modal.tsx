@@ -6,10 +6,10 @@ import type ReCAPTCHA from 'react-google-recaptcha'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 
-import { Form } from '../UI'
+import { Form } from '../legacy-ui'
 import Badge from '@/components/Badge'
 import Image from 'next/image'
-import Button from '../UI/Button'
+import Button from '../legacy-ui/Button'
 import Filed from '../Forms/Filed'
 import { newIdempotencyKey, sendContactForm, SendResult } from '@/lib/api'
 import { FormStatus, Honeypot } from '../Forms/LeadFormParts'
@@ -180,14 +180,14 @@ const Modal = (props: Props) => {
         tabIndex={-1}
         onClick={handleBackdropClick}
         onKeyDown={handleBackdropKeyDown}
-        className="modal cursor-pointer focus:outline-none"
+        className="modal cursor-pointer focus:outline-hidden"
       >
         <div className={`modal-box relative ${variant === 'sm' ? 'w-screen max-w-sm shadow-md' : ''}`}>
           <button
             type="button"
             onClick={handleClose}
             aria-label="Закрити вікно"
-            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-300"
+            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-hidden focus:ring-2 focus:ring-gray-300"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

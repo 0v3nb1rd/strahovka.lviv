@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 import ErrorScreen, { NOT_FOUND_TEXT, NOT_FOUND_TITLE } from '@/components/ErrorScreen'
 
-import '@/styles/globals.scss'
+import '@/styles/site.css'
 
 export const metadata: Metadata = {
   title: `${NOT_FOUND_TITLE} | Strahovka.lviv`,
