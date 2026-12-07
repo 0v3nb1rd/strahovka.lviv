@@ -58,7 +58,7 @@ export function RoleSelect({ user, assignableRoles }: { user: Target; assignable
     <div className="flex flex-col gap-1">
       <select
         aria-label={`Роль користувача ${user.email}`}
-        className="select-bordered select select-sm"
+        className="select select-sm w-full"
         value={role}
         aria-disabled={busy}
         onChange={(e) => {
@@ -89,7 +89,8 @@ export function BanButton({ user }: { user: Target }) {
       <button
         type="button"
         aria-disabled={busy}
-        className={`btn-outline btn-xs btn ${user.banned ? '' : 'btn-error'} ${busy ? 'loading' : ''}`}
+        aria-busy={busy}
+        className={`btn btn-outline btn-xs ${user.banned ? '' : 'btn-error'}`}
         aria-label={`${user.banned ? 'Розблокувати' : 'Заблокувати'} ${user.email}`}
         onClick={() =>
           user.banned
@@ -97,6 +98,7 @@ export function BanButton({ user }: { user: Target }) {
             : run(() => authClient.admin.banUser({ userId }), 'Заблоковано')
         }
       >
+        {busy && <span className="loading loading-xs loading-spinner" aria-hidden="true" />}
         {user.banned ? 'Розблокувати' : 'Заблокувати'}
       </button>
       <StatusLine status={status} />

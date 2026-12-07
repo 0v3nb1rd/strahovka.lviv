@@ -1,6 +1,6 @@
-import { ServiceList } from '@/components/Services'
 import { getServiceCat } from '@/lib/_actions/services'
 import { requirePagePermission } from '@/lib/auth/session'
+import { ServiceAdminList } from './ServiceAdminList'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,7 +18,7 @@ export default async function ServicePage() {
         <div className="flex w-full flex-col">
           <div className="divider"></div>
         </div>
-        <ServiceList isAdm serviceCat={serviceCat} />
+        <ServiceAdminList serviceCat={serviceCat} />
       </div>
     </section>
   )

@@ -4,19 +4,19 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'rea
 import { createPortal } from 'react-dom'
 import { useEditorState, type Editor } from '@tiptap/react'
 import {
-  LuBold,
-  LuHeading2,
-  LuHeading3,
-  LuImage,
-  LuItalic,
-  LuLink,
-  LuList,
-  LuListOrdered,
-  LuQuote,
-  LuRedo2,
-  LuUnderline,
-  LuUndo2,
-} from 'react-icons/lu'
+  BoldIcon,
+  Heading2Icon,
+  Heading3Icon,
+  ImageIcon,
+  ItalicIcon,
+  LinkIcon,
+  ListIcon,
+  ListOrderedIcon,
+  QuoteIcon,
+  Redo2Icon,
+  UnderlineIcon,
+  Undo2Icon,
+} from 'lucide-react'
 
 import { isImageUrl, isLinkUrl } from './urls'
 
@@ -39,9 +39,7 @@ const ToolButton = ({ label, icon, onClick, pressed, disabled, buttonRef }: Butt
     aria-pressed={pressed}
     aria-disabled={disabled || undefined}
     onClick={() => !disabled && onClick()}
-    className={`btn-ghost btn-square btn-sm btn text-lg normal-case ${pressed ? 'btn-active' : ''} ${
-      disabled ? 'opacity-40' : ''
-    }`}
+    className={`btn btn-square btn-ghost btn-sm text-lg ${pressed ? 'btn-active' : ''} ${disabled ? 'opacity-40' : ''}`}
   >
     <span aria-hidden="true">{icon}</span>
   </button>
@@ -81,63 +79,63 @@ export function Toolbar({ editor, disabled = false }: { editor: Editor; disabled
         <ToolButton
           disabled={disabled}
           label="Заголовок 2"
-          icon={<LuHeading2 />}
+          icon={<Heading2Icon />}
           pressed={state.h2}
           onClick={() => run((c) => c.toggleHeading({ level: 2 }))}
         />
         <ToolButton
           disabled={disabled}
           label="Заголовок 3"
-          icon={<LuHeading3 />}
+          icon={<Heading3Icon />}
           pressed={state.h3}
           onClick={() => run((c) => c.toggleHeading({ level: 3 }))}
         />
         <ToolButton
           disabled={disabled}
           label="Жирний"
-          icon={<LuBold />}
+          icon={<BoldIcon />}
           pressed={state.bold}
           onClick={() => run((c) => c.toggleBold())}
         />
         <ToolButton
           disabled={disabled}
           label="Курсив"
-          icon={<LuItalic />}
+          icon={<ItalicIcon />}
           pressed={state.italic}
           onClick={() => run((c) => c.toggleItalic())}
         />
         <ToolButton
           disabled={disabled}
           label="Підкреслений"
-          icon={<LuUnderline />}
+          icon={<UnderlineIcon />}
           pressed={state.underline}
           onClick={() => run((c) => c.toggleUnderline())}
         />
         <ToolButton
           disabled={disabled}
           label="Маркований список"
-          icon={<LuList />}
+          icon={<ListIcon />}
           pressed={state.bullet}
           onClick={() => run((c) => c.toggleBulletList())}
         />
         <ToolButton
           disabled={disabled}
           label="Нумерований список"
-          icon={<LuListOrdered />}
+          icon={<ListOrderedIcon />}
           pressed={state.ordered}
           onClick={() => run((c) => c.toggleOrderedList())}
         />
         <ToolButton
           disabled={disabled}
           label="Цитата"
-          icon={<LuQuote />}
+          icon={<QuoteIcon />}
           pressed={state.quote}
           onClick={() => run((c) => c.toggleBlockquote())}
         />
         <ToolButton
           disabled={disabled}
           label="Посилання"
-          icon={<LuLink />}
+          icon={<LinkIcon />}
           pressed={state.link}
           buttonRef={linkButton}
           onClick={() => setDialog('link')}
@@ -145,19 +143,19 @@ export function Toolbar({ editor, disabled = false }: { editor: Editor; disabled
         <ToolButton
           disabled={disabled}
           label="Картинка"
-          icon={<LuImage />}
+          icon={<ImageIcon />}
           buttonRef={imageButton}
           onClick={() => setDialog('image')}
         />
         <ToolButton
           label="Скасувати"
-          icon={<LuUndo2 />}
+          icon={<Undo2Icon />}
           disabled={disabled || !state.canUndo}
           onClick={() => run((c) => c.undo())}
         />
         <ToolButton
           label="Повторити"
-          icon={<LuRedo2 />}
+          icon={<Redo2Icon />}
           disabled={disabled || !state.canRedo}
           onClick={() => run((c) => c.redo())}
         />
@@ -274,7 +272,7 @@ function UrlDialog(props: {
           <label key={f.name} className="flex flex-col gap-1 text-sm">
             <span>{f.label}</span>
             <input
-              className="input-bordered input input-sm"
+              className="input input-sm w-full"
               value={values[f.name]}
               placeholder={f.placeholder}
               autoFocus={i === 0}

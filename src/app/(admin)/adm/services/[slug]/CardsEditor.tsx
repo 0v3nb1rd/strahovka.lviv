@@ -23,7 +23,7 @@ export function CardsEditor({
 }) {
   const update = (key: string, patch: Partial<CardInput>) =>
     onChange(cards.map((c) => (c.key === key ? { ...c, ...patch } : c)))
-  const input = 'input-bordered input input-sm w-full'
+  const input = 'input input-sm w-full'
 
   return (
     <fieldset className="flex flex-col gap-3">
@@ -39,7 +39,7 @@ export function CardsEditor({
             <label className="flex w-full flex-col gap-1 text-xs">
               <span>Іконка</span>
               <select
-                className="select-bordered select select-sm w-full"
+                className="select select-sm w-full"
                 value={card.icon_url}
                 aria-disabled={readOnly}
                 onChange={(e) => !readOnly && update(card.key, { icon_url: e.target.value })}

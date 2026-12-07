@@ -73,7 +73,7 @@ export default async function LeadsPage(props: { searchParams: Promise<SearchPar
           <p className="text-gray-500">Заявок немає.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="table-compact table w-full">
+            <table className="table-sm table w-full">
               <thead>
                 <tr>
                   <th scope="col">#</th>
@@ -97,9 +97,7 @@ export default async function LeadsPage(props: { searchParams: Promise<SearchPar
                       </td>
                       <td>
                         {TYPE_LABEL[lead.type]}
-                        {p.title && (
-                          <div className="max-w-48 whitespace-normal text-xs text-gray-500">{p.title}</div>
-                        )}
+                        {p.title && <div className="max-w-48 text-xs whitespace-normal text-gray-500">{p.title}</div>}
                         {lead.source && <div className="text-xs text-gray-400">{lead.source}</div>}
                       </td>
                       <td className="whitespace-normal">
@@ -117,7 +115,7 @@ export default async function LeadsPage(props: { searchParams: Promise<SearchPar
                           </div>
                         )}
                       </td>
-                      <td className="max-w-xs whitespace-pre-wrap wrap-break-word">{p.message}</td>
+                      <td className="max-w-xs wrap-break-word whitespace-pre-wrap">{p.message}</td>
                       <td className="whitespace-normal">
                         <span className={`badge ${STATUS_CLASS[lead.status]}`}>{STATUS_LABEL[lead.status]}</span>
                         <div className="text-xs">

@@ -24,7 +24,7 @@ export default async function UsersPage() {
         <h1 className="text-lg font-bold">Користувачі</h1>
 
         <div className="mt-4 overflow-x-auto">
-          <table className="table-compact table w-full">
+          <table className="table-sm table w-full">
             <thead>
               <tr>
                 <th scope="col">#</th>
@@ -58,7 +58,7 @@ export default async function UsersPage() {
                       )}
                     </td>
                     <td>{u.providers.map((p) => PROVIDER_LABEL[p] ?? p).join(', ') || '—'}</td>
-                    <td>{u.lastLoginMethod ? LAST_METHOD_LABEL[u.lastLoginMethod] ?? u.lastLoginMethod : '—'}</td>
+                    <td>{u.lastLoginMethod ? (LAST_METHOD_LABEL[u.lastLoginMethod] ?? u.lastLoginMethod) : '—'}</td>
                     <td className="whitespace-nowrap">{formatDate(u.createdAt)}</td>
                     <td>{editable && <BanButton user={u} />}</td>
                   </tr>

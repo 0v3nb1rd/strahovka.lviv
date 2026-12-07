@@ -19,7 +19,7 @@ export default function SignButton({ name }: { name: string }) {
   return (
     <div className="mx-auto flex items-center gap-4">
       <p className="text-sky-600">{name}</p>
-      <button type="button" onClick={signOut} disabled={pending} className="btn-secondary btn">
+      <button type="button" onClick={signOut} disabled={pending} className="btn btn-secondary">
         Вийти
       </button>
     </div>

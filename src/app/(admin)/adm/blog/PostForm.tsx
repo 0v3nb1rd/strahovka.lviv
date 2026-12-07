@@ -3,7 +3,6 @@
 import { useState, useTransition, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 
-import Badge from '@/components/Badge'
 import { DraftNotice, PreviewButton, RichTextContent, RichTextEditor, useLocalDraft } from '@/components/RichTextEditor'
 import { slugify } from '@/lib/slug'
 import { POST_CATEGORIES, POST_LIMITS, validatePostInput, type PostInput } from '@/lib/validation/post'
@@ -97,7 +96,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
     })
   }
 
-  const input = 'input-bordered input w-full'
+  const input = 'input w-full'
   const publicUrl = `/blog/${saved.category}/${saved.slug}/`
   // The public URL is /blog/<category>/<slug>/: changing either breaks links to a published article.
   const changesPublishedUrl =
@@ -144,7 +143,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
           <label className="flex flex-col gap-1">
             <span className="text-sm font-semibold">Категорія</span>
             <select
-              className="select-bordered select"
+              className="select w-full"
               value={fields.category}
               aria-disabled={saving}
               onChange={(e) => set('category', e.target.value as PostInput['category'])}
@@ -207,7 +206,7 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
         <label className="flex flex-col gap-1">
           <span className="text-sm font-semibold">Короткий опис</span>
           <textarea
-            className="textarea-bordered textarea w-full text-base"
+            className="textarea w-full text-base"
             rows={3}
             maxLength={POST_LIMITS.short_text}
             value={fields.short_text}
@@ -244,7 +243,8 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <button type="submit" aria-disabled={saving} className={`btn-primary btn ${saving ? 'loading' : ''}`}>
+          <button type="submit" aria-disabled={saving} aria-busy={saving} className="btn btn-primary">
+            {saving && <span className="loading loading-xs loading-spinner" aria-hidden="true" />}
             {id ? 'Зберегти' : 'Створити'}
           </button>
           {/* Same classes as the public article page; built from the form, no request. */}
@@ -253,7 +253,8 @@ export function PostForm({ id, initial = EMPTY }: { id?: number; initial?: PostI
               <div className="mx-auto flex max-w-[640px] flex-col overflow-hidden rounded-2xl bg-white">
                 <div className="px-5 py-4">
                   <div className="mb-3">
-                    <Badge variant="primary">{POST_CATEGORIES[fields.category]}</Badge>
+                    {/* The article page's category badge, in the admin's own classes. */}
+                    <span className="badge text-primary-content bg-primary">{POST_CATEGORIES[fields.category]}</span>
                   </div>
                   <h2 className="line-clamp-3 text-2xl font-medium">{fields.title}</h2>
                 </div>
