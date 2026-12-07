@@ -10,10 +10,14 @@ import BlurImage from '@/components/Blur-image'
 import ServiceCards from '@/components/ServiceCards/ServiceCards'
 import { Suspense } from 'react'
 import Spinner from '@/components/Spinner'
-import Badge from '@/components/Badge'
+import Badge, { badgeClassName } from '@/components/Badge'
 import UpdatedDate from '@/components/UpdatedDate'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { JsonLd } from '@/components/JsonLd'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { buttonVariants } from '@/components/ui/button'
+import SectionDivider from '@/components/SectionDivider'
+import { cn } from '@/lib/utils'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -54,11 +58,19 @@ export default async function NewPage(props: Props) {
           { name: title, path },
         ]}
       />
-      <div className="tooltip absolute right-4 top-4 md:tooltip-right" data-tip="назад">
-        <Link
-          href="/services/"
-          aria-label="Назад до всіх послуг"
-          className="btn-outline btn-circle btn text-primary hover:border-transparent hover:bg-primary"
+      {/* Back to the list; the tooltip repeats the name for mouse users (the link is labelled). */}
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Link
+              href="/services/"
+              aria-label="Назад до всіх послуг"
+              className={cn(
+                buttonVariants({ variant: 'outline', size: 'icon-lg' }),
+                'absolute top-4 right-4 size-12 rounded-full text-primary hover:border-transparent hover:bg-primary hover:text-primary-foreground'
+              )}
+            />
+          }
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -70,14 +82,15 @@ export default async function NewPage(props: Props) {
           >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
-        </Link>
-      </div>
+        </TooltipTrigger>
+        <TooltipContent side="left">Назад до всіх послуг</TooltipContent>
+      </Tooltip>
 
       <div className="flex flex-col gap-8">
-        <div className="title mx-auto w-[42rem] max-w-full">
+        <div className="title mx-auto w-2xl max-w-full">
           <div className="flex flex-col items-center">
             <span
-              className="badge badge-secondary badge-lg mb-3"
+              className={badgeClassName({ variant: 'secondary', className: 'mb-3' })}
               dangerouslySetInnerHTML={{ __html: sanitizeInline(serviceCat?.category_ua) }}
             />
             <h1
@@ -108,9 +121,9 @@ export default async function NewPage(props: Props) {
 
         {Boolean(service?.length) && (
           <Suspense fallback={<Spinner />}>
-            <div className="divider">
-              <img src="/icons/service.svg" alt="" className="h-10 w-10 " />
-            </div>
+            <SectionDivider>
+              <img src="/icons/service.svg" alt="" className="h-10 w-10" />
+            </SectionDivider>
             <div id="service">
               <h2 className="text-center text-2xl font-bold text-gray-600 md:text-3xl">
                 {serviceCat?.title} замовити:

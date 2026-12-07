@@ -86,12 +86,8 @@ function ConfirmDialog(props: { id: number; title: string; onCancel: () => void;
         <button type="button" autoFocus className="btn-ghost btn-sm btn" onClick={() => ref.current?.close()}>
           Скасувати
         </button>
-        <button
-          type="button"
-          aria-disabled={busy}
-          className={`btn-error btn-sm btn ${busy ? 'loading' : ''}`}
-          onClick={remove}
-        >
+        <button type="button" aria-disabled={busy} aria-busy={busy} className="btn btn-sm btn-error" onClick={remove}>
+          {busy && <span className="loading loading-xs loading-spinner" aria-hidden="true" />}
           Видалити
         </button>
       </div>

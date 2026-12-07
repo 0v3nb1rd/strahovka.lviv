@@ -30,15 +30,11 @@ export default function RetryButton({ id }: { id: number }) {
 
   return (
     <div className="flex flex-col gap-1">
-      <button
-        type="button"
-        onClick={retry}
-        disabled={busy}
-        className={`btn-outline btn-xs btn ${busy ? 'loading' : ''}`}
-      >
+      <button type="button" onClick={retry} disabled={busy} aria-busy={busy} className="btn btn-outline btn-xs">
+        {busy && <span className="loading loading-xs loading-spinner" aria-hidden="true" />}
         Повторити
       </button>
-      <span role="status" aria-live="polite" className="max-w-[12rem] text-xs text-red-600">
+      <span role="status" aria-live="polite" className="max-w-48 text-xs text-red-600">
         {error}
       </span>
     </div>

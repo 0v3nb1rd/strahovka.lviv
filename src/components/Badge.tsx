@@ -1,36 +1,28 @@
-'use client'
+import { badgeVariants } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
 
-import cn from 'classnames'
-
-type typeVariant = 'primary' | 'secondary'
 interface BadgeProps {
-  variant: typeVariant
-  linked?: boolean
-  size?: 'sm' | 'md' | 'lg' | 'lg'
+  variant?: 'primary' | 'secondary'
+  size?: 'md' | 'lg'
+  className?: string
   children: React.ReactNode
 }
 
-export default function Badge({ variant = 'primary', size = 'lg', linked, children }: BadgeProps) {
-  return (
-    <span
-      className={cn(
-        'badge',
-        {
-          'badge-md': size === 'md',
-          'badge-lg': size === 'lg',
-        },
-        {
-          'badge-primary text-yellow-300': variant === 'primary',
-          'badge-secondary text-yellow-800': variant === 'secondary',
-        }
-        // {
-        //   // ['link']
-        //   // 'hover:scale-110 hover:shadow-inner': link === true,
-        //   // 'hover:scale-110 hover:shadow-inner': link,
-        // }
-      )}
-    >
-      {children}
-    </span>
+/** The badge's classes, for an element that is not a plain span (e.g. HTML from the database). */
+export function badgeClassName({ variant = 'primary', size = 'lg', className }: Omit<BadgeProps, 'children'> = {}) {
+  return cn(
+    badgeVariants({ variant: variant === 'primary' ? 'default' : 'secondary' }),
+    'font-normal',
+    size === 'lg' ? 'h-6 px-3 text-base' : 'h-5 px-2.5 text-sm',
+    variant === 'secondary' && 'text-yellow-800',
+    className
   )
+}
+
+/**
+ * The site's label (section names, categories): shadcn's badge in the brand colours. Primary is
+ * white on the darker blue (5.02:1; the yellow text it had read 2.15:1), secondary brown on yellow.
+ */
+export default function Badge({ children, ...props }: BadgeProps) {
+  return <span className={badgeClassName(props)}>{children}</span>
 }

@@ -1,14 +1,14 @@
 import { DrawerAdm } from './components'
 import { getSession } from '@/lib/auth/session'
-import '@/styles/globals.scss'
+import '@/styles/admin.css'
 
 type propType = {
   children: React.ReactNode
 }
 
 export const metadata = {
-  title: 'Admin panel',
-  description: 'This is an admin panel',
+  title: 'Адмінка | Strahovka.lviv',
+  robots: { index: false, follow: false },
 }
 
 export default async function RootLayout(props: propType) {
@@ -20,11 +20,12 @@ export default async function RootLayout(props: propType) {
     // Browser extensions add attributes to <html> before hydration; this only silences that element.
     <html lang="uk" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <div className="drawer-mobile drawer">
+        {/* daisyUI 5: the side menu is always open from lg; below, a checkbox toggles it. */}
+        <div className="drawer lg:drawer-open">
           <input id="drawer-adm" type="checkbox" className="drawer-toggle" />
           <div className="drawer-content">
-            <label htmlFor="drawer-adm" className="btn-primary drawer-button btn lg:hidden">
-              Open drawer
+            <label htmlFor="drawer-adm" className="drawer-button btn btn-primary m-4 lg:hidden">
+              Меню
             </label>
             {props.children}
           </div>

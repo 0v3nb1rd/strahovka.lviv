@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import cn from 'classnames'
+import { cn } from '@/lib/utils'
 import type { Post } from '@/db/schema'
 
 import BlurImage from '../Blur-image'
@@ -21,7 +21,7 @@ interface Props {
 export default function NewsCard({ data, maxLength }: Props) {
   const href = postPath(data.category ?? '', data.slug)
   return (
-    <article className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow transition-shadow delay-75 duration-100 focus-within:shadow-xl hover:shadow-xl">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow delay-75 duration-100 focus-within:shadow-xl hover:shadow-xl">
       <div className="px-5 py-4">
         {maxLength === undefined && (
           <HeaderBlock date={data?.created_at} category={data?.category_ua} id={data?.id} views={data?.views} />
@@ -30,7 +30,7 @@ export default function NewsCard({ data, maxLength }: Props) {
         <h2 className={`line-clamp-3 font-medium ${maxLength === 3 ? 'text-xl' : 'text-2xl'}`}>
           <Link
             href={href}
-            className="after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary"
+            className="after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-primary"
           >
             {data?.title}
           </Link>

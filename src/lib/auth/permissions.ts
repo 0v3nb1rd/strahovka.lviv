@@ -54,11 +54,11 @@ export const canEnterAdmin = (role: unknown) => can(role, { lead: ['view'] })
 // admin menu shows only the sections the role can open.
 // `label: null` — protected but not in the menu.
 export const ADMIN_SECTIONS: Array<{ path: string; label: string | null; permissions: Permissions }> = [
-  { path: '/adm/blog', label: 'News', permissions: { content: ['edit'] } },
+  { path: '/adm/blog', label: 'Статті', permissions: { content: ['edit'] } },
   { path: '/adm/news', label: null, permissions: { content: ['edit'] } },
-  { path: '/adm/services', label: 'Services', permissions: { content: ['edit'] } },
-  { path: '/adm/leads', label: 'Leads', permissions: { lead: ['view'] } },
-  { path: '/adm/users', label: 'Users', permissions: { user: ['list'] } },
+  { path: '/adm/services', label: 'Послуги', permissions: { content: ['edit'] } },
+  { path: '/adm/leads', label: 'Заявки', permissions: { lead: ['view'] } },
+  { path: '/adm/users', label: 'Користувачі', permissions: { user: ['list'] } },
 ]
 
 /** Permission needed for an /adm path; /adm itself and unknown subpaths need staff access. */

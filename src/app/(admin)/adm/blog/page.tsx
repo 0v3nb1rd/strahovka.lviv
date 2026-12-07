@@ -27,7 +27,7 @@ export default async function AdminPostsPage() {
           <p className="mt-4 text-gray-500">Статей ще немає.</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
-            <table className="table-compact table w-full">
+            <table className="table-sm table w-full">
               <thead>
                 <tr>
                   <th scope="col">Дата</th>

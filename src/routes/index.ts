@@ -1,11 +1,11 @@
-import { BiInfoCircle, BiNews } from 'react-icons/bi'
-import { IconType } from 'react-icons/lib'
+import { InfoIcon, NewspaperIcon } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
 interface Props {
   id: string
   label: string
   path: string
-  icon?: IconType
+  icon?: LucideIcon
 }
 
 export const mainRoute: Props[] = [
@@ -36,12 +36,12 @@ export const blogRoute: Props[] = [
     id: '2',
     label: 'Новини',
     path: '/blog/news',
-    icon: BiNews,
+    icon: NewspaperIcon,
   },
   {
     id: '3',
     label: 'Поради',
     path: '/blog/tips',
-    icon: BiInfoCircle,
+    icon: InfoIcon,
   },
 ]

@@ -1,0 +1,131 @@
+/* Public site styles (Tailwind 4 + shadcn/ui). The admin has its own entry: admin.css. */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './shadcn.css';
+@import './base.css';
+
+/* The site has no dark theme: shadcn's `dark:` classes apply only under a `.dark` ancestor (none),
+   not with the visitor's OS dark mode (Tailwind 4's default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Theme (shadcn tokens). Brand: #31A3DD stays for backgrounds and decoration (`brand`); text, white
+  text on blue and focus rings use the darker #1a76a6 (`primary`, 5.02:1 with white) — #31A3DD gives
+  only 2.83:1 with white and 2.6:1 on the page background. No dark theme.
+  `accent` is shadcn's subtle hover background (ghost buttons, menu items), not a brand colour.
+*/
+:root {
+  --radius: 0.75rem;
+  --background: #f6f5f4;
+  --foreground: #1f2937;
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --popover: #ffffff;
+  --popover-foreground: #1f2937;
+  --primary: #1a76a6;
+  --primary-foreground: #ffffff;
+  --secondary: #fee440;
+  --secondary-foreground: #1f2937;
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;
+  --accent: #f3f4f6;
+  --accent-foreground: #1f2937;
+  --destructive: #c2410c;
+  --border: #e5e7eb;
+  --input: #d1d5db;
+  --ring: #1a76a6;
+  --brand: #31a3dd;
+  --brand-foreground: #1f2937;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* shadcn's sheet, dialog and tooltip slide and zoom in (tw-animate-css): appear at once instead. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='sheet-content'],
+  [data-slot='sheet-overlay'],
+  [data-slot='dialog-content'],
+  [data-slot='dialog-overlay'],
+  [data-slot='tooltip-content'] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.banner {
+  @apply relative h-[480px] w-full overflow-hidden rounded-2xl;
+  &::after {
+    @apply absolute bottom-0 left-1/2 h-24 w-full -translate-x-1/2 bg-linear-to-t from-white via-white/60 to-white/0 content-[''];
+  }
+  & > img {
+    @apply object-cover object-center;
+  }
+}
+
+header.scrolled .wrap {
+  @apply z-10;
+  nav {
+    @apply mt-1 bg-white/50 drop-shadow-xl;
+  }
+}
+
+ul.list-line {
+  @apply text-left;
+  > li {
+    @apply relative mb-2 pl-8 sm:pl-14;
+    &::before {
+      @apply absolute top-3.5 left-0 h-[2px] w-[20px] bg-black/50 content-[''] sm:w-[35px];
+    }
+    &.accent {
+      @apply text-brand;
+    }
+  }
+}
+
+.logo__text {
+  text-shadow:
+    2px 2px 0 #1f2937,
+    2px -2px 0 #1f2937,
+    -2px 2px 0 #1f2937,
+    -2px -2px 0 #1f2937,
+    2px 0px 0 #1f2937,
+    0px 2px 0 #1f2937,
+    -2px 0px 0 #1f2937,
+    0px -2px 0 #1f2937;
+  color: #ffffff;
+  background: transparent;
+}

@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import cn from 'classnames'
+import { cn } from '@/lib/utils'
 import type { Post } from '@/db/schema'
 
 import NewsCard from './NewsCard'

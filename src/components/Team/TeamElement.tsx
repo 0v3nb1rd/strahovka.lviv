@@ -80,7 +80,7 @@ export const TeamElement = ({ ...props }: TTeam) => {
     <li className="relative mb-14 mt-20 flex sm:w-3/4 md:w-2/5 lg:max-w-xs xl:w-1/3 2xl:max-w-sm">
       <div className="flex w-full flex-col items-center rounded-2xl bg-white px-6 pb-6 pt-16 text-center shadow-md">
         {/* Photo half above the card; decorative, the name is right under it. */}
-        <div className="absolute -top-16 left-1/2 h-32 w-32 -translate-x-1/2 overflow-hidden rounded-full shadow-sm">
+        <div className="absolute -top-16 left-1/2 h-32 w-32 -translate-x-1/2 overflow-hidden rounded-full shadow-xs">
           <Image src={props.img} className="object-cover" alt="" fill sizes="128px" />
         </div>
         <h3 className="text-2xl font-bold sm:text-3xl">{props.name}</h3>
@@ -96,7 +96,7 @@ export const TeamElement = ({ ...props }: TTeam) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${label}: ${props.name} (у новій вкладці)`}
-              className="rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {icon}
             </a>

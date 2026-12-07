@@ -11,7 +11,7 @@ export const Honeypot = forwardRef<HTMLInputElement>(function Honeypot(_, ref) {
   // Unique per form: the home page can render the order modal and the subscribe form together.
   const id = useId()
   return (
-    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+    <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
       <label htmlFor={id}>Website</label>
       <input ref={ref} id={id} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
     </div>

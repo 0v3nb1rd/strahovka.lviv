@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import type ReCAPTCHA from 'react-google-recaptcha'
-import { Button, Form } from '../UI'
+import { Button } from '@/components/ui/button'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { subscribeSchema } from '@/lib/validation/schema'
@@ -70,7 +70,7 @@ export default function CtaBlock() {
           Отримуйте актуальні пропозиції на автострахування першими!
         </h3>
 
-        <Form
+        <form
           onSubmit={(event) => handleSubmit(onSubmit)(event)}
           className="mx-auto mt-4 flex w-full max-w-md flex-col gap-3 sm:flex-row sm:gap-0"
         >
@@ -79,20 +79,20 @@ export default function CtaBlock() {
             type="email"
             autoComplete="email"
             aria-label="Ваш email"
-            className="grow rounded border-2 border-gray-300 px-3 py-3 focus:border-neutral focus:outline-none sm:rounded-l-2xl sm:rounded-r-none sm:border-r-0"
+            className="grow rounded-sm border-2 border-gray-300 px-3 py-3 focus:border-primary focus:outline-hidden sm:rounded-l-2xl sm:rounded-r-none sm:border-r-0"
             placeholder="Ваш email"
           />
 
           <Button
-            disabled={loading}
-            className={`min-h-[3.3rem] rounded bg-neutral px-5 py-4 font-bold text-white sm:rounded-l-none sm:rounded-r-2xl ${
-              loading ? 'loading' : ''
-            }`}
+            type="submit"
+            size="cta"
+            loading={loading}
+            className="h-auto min-h-[3.3rem] rounded-sm px-5 py-4 sm:rounded-l-none sm:rounded-r-2xl"
           >
             Підписатись
           </Button>
           <Honeypot ref={honeypotRef} />
-        </Form>
+        </form>
         <LazyReCAPTCHA
           size="normal"
           className="mt-4"

@@ -2,41 +2,31 @@
 
 import { useEffect, useState, forwardRef } from 'react'
 
-import cn from 'classnames'
+import { cn } from '@/lib/utils'
 
 import { Logo } from '../Logo'
 import Nav from '../Nav'
-import { Burger } from '../Burger'
+import MobileMenu from '../MobileMenu'
 
 import PhoneList from '@/components/PhoneList'
 
-import { Lang } from './Lang'
 
 const Header = forwardRef<HTMLElement>(() => {
   const [scrolled, setScrolled] = useState(false)
 
+  // The page scrolls the window (the daisyUI drawer that used to scroll it is gone).
   useEffect(() => {
-    document.querySelector('.drawer-content')?.addEventListener('scroll', (e) => handleScroll(e))
+    const onScroll = () => setScrolled(window.scrollY > 30)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleScroll = (e: any) => {
-    const offset = e.target.scrollTop
-    if (offset > 30) {
-      setScrolled(true)
-    } else {
-      setScrolled(false)
-    }
-  }
-
   return (
-    <header
-      className={cn('sticky top-0 z-30 flex h-0 w-full justify-center ', {
-        scrolled: scrolled,
-      })}
-    >
+    <header className={cn('sticky top-0 z-30 flex h-0 w-full justify-center', scrolled && 'scrolled')}>
       <div className="wrap container">
-        <nav className="my-4 flex items-center justify-between rounded-2xl bg-white px-2 py-1 text-base  backdrop-blur-lg transition-all">
-          <Burger className="flex-none xl:hidden" />
+        <nav className="my-4 flex items-center justify-between rounded-2xl bg-white px-2 py-1 text-base backdrop-blur-lg transition-all">
+          <MobileMenu className="flex-none xl:hidden" />
 
           <Logo isHeader />
 
@@ -45,7 +35,6 @@ const Header = forwardRef<HTMLElement>(() => {
           <div className="flex gap-4">
             <PhoneList className="mr-4 hidden xl:block" />
 
-            {/* <Lang /> */}
           </div>
         </nav>
       </div>

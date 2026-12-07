@@ -19,7 +19,7 @@ interface Props extends CardData {
  */
 export default function Card({ title_ua, short_text, icon_url, onClick, heading: Heading = 'h2' }: Props) {
   return (
-    <div className="relative flex h-full w-full flex-col rounded-2xl border bg-white/40 px-6 py-8 shadow backdrop-blur-lg transition delay-75 duration-100 hover:bg-white hover:shadow-2xl motion-safe:hover:-translate-y-1 motion-reduce:transition-none lg:min-h-[220px] lg:w-80 lg:px-8 lg:py-12">
+    <div className="relative flex h-full w-full flex-col rounded-2xl border bg-white/40 px-6 py-8 shadow-sm backdrop-blur-lg transition delay-75 duration-100 hover:bg-white hover:shadow-2xl motion-safe:hover:-translate-y-1 motion-reduce:transition-none lg:min-h-[220px] lg:w-80 lg:px-8 lg:py-12">
       <div className="flex items-center gap-4">
         {/* Decorative: the title next to it names the service. */}
         <Image src={`${icon_url}`} width="48" height="48" alt="" />
@@ -30,7 +30,7 @@ export default function Card({ title_ua, short_text, icon_url, onClick, heading:
         type="button"
         onClick={() => onClick({ title_ua, short_text, icon_url })}
         // Pushed to the bottom: the buttons line up across cards of different text length.
-        className="mt-auto self-end pt-4 text-sm text-gray-700 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary"
+        className="mt-auto self-end pt-4 text-sm text-gray-700 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-primary"
       >
         Замовити<span className="sr-only">{` ${title_ua}`}</span> <span aria-hidden="true">&gt;</span>
       </button>

@@ -8,14 +8,14 @@ export function Nav({ role, ...props }: { role?: string | null; className?: stri
 
   return (
     <ul {...props}>
-      <div className="mb-4">
-        <Link className="no-animation bordered flex justify-center" href="/adm">
-          👨‍💻 Admin Panel
+      <li className="mb-4">
+        <Link className="flex justify-center font-semibold" href="/adm">
+          Адмінка
         </Link>
-      </div>
+      </li>
       {sections.map((s) => (
         <li key={s.path}>
-          <Link className="btn w-full text-white" href={s.path}>
+          <Link className="btn btn-primary w-full" href={s.path}>
             {s.label}
           </Link>
         </li>

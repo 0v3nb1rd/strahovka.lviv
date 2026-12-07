@@ -95,7 +95,7 @@ export function ServiceForm({
     })
   }
 
-  const input = 'input-bordered input w-full'
+  const input = 'input w-full'
   return (
     <form onSubmit={submit} aria-busy={saving} className="mx-auto flex max-w-4xl flex-col gap-6 p-4 lg:p-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -144,7 +144,7 @@ export function ServiceForm({
       <label className="flex flex-col gap-1">
         <span className="text-sm font-semibold">Короткий опис</span>
         <textarea
-          className="textarea-bordered textarea w-full text-base"
+          className="textarea w-full text-base"
           rows={3}
           maxLength={SERVICE_LIMITS.short_text}
           value={fields.short_text}
@@ -171,7 +171,8 @@ export function ServiceForm({
       <CardsEditor cards={fields.cards} onChange={set('cards')} readOnly={saving} />
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" aria-disabled={saving} className={`btn-primary btn ${saving ? 'loading' : ''}`}>
+        <button type="submit" aria-disabled={saving} aria-busy={saving} className="btn btn-primary">
+          {saving && <span className="loading loading-xs loading-spinner" aria-hidden="true" />}
           Зберегти
         </button>
         {/* Same classes as the public /services/<slug>/ page; built from the form, no request. */}
@@ -182,7 +183,7 @@ export function ServiceForm({
                 {fields.category_ua && (
                   <span className="badge-secondary badge badge-lg mb-3">{fields.category_ua}</span>
                 )}
-                <h2 className="mb-2 max-w-2xl text-center text-2xl font-bold leading-tight sm:text-3xl md:text-4xl md:leading-tight">
+                <h2 className="mb-2 max-w-2xl text-center text-2xl leading-tight font-bold sm:text-3xl md:text-4xl md:leading-tight">
                   {fields.title}
                 </h2>
               </div>
@@ -196,13 +197,13 @@ export function ServiceForm({
                   <h3 className="text-center text-2xl font-bold text-gray-600">{fields.title} замовити:</h3>
                   <ul className="flex flex-wrap justify-center gap-4">
                     {fields.cards.map((c) => (
-                      <li key={c.key} className="flex w-72 flex-col rounded-2xl border bg-white/40 px-6 py-8 shadow">
+                      <li key={c.key} className="flex w-72 flex-col rounded-2xl border bg-white/40 px-6 py-8 shadow-sm">
                         <div className="flex items-center gap-4">
                           {/* eslint-disable-next-line @next/next/no-img-element -- preview of a local svg */}
                           <img src={c.icon_url} alt="" width={48} height={48} />
                           <span className="text-xl font-semibold text-gray-700">{c.title_ua}</span>
                         </div>
-                        <p className="mt-5 font-light leading-5 text-gray-700">{c.short_text}</p>
+                        <p className="mt-5 leading-5 font-light text-gray-700">{c.short_text}</p>
                         <span className="mt-4 self-end text-sm text-gray-700">Замовити &gt;</span>
                       </li>
                     ))}

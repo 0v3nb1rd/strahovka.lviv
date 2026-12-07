@@ -25,7 +25,7 @@ const NewsLayout = async (props: any) => {
             <Suspense fallback={<LoadingNews />}>{props.children}</Suspense>
           </section>
 
-          <section className="top-[5.5rem] mb-6 h-full max-w-3xl justify-end max-2xl:ml-auto max-2xl:flex max-md:w-full max-md:flex-col max-md:items-center max-sm:m-0 xl:sticky 2xl:w-[320px]">
+          <section className="top-22 mb-6 h-full max-w-3xl justify-end max-2xl:ml-auto max-2xl:flex max-md:w-full max-md:flex-col max-md:items-center max-sm:m-0 xl:sticky 2xl:w-[320px]">
             <div className="z-10 mb-6 overflow-hidden rounded-2xl bg-white p-5">
               <h2 className="text-lg font-bold">Популярні статті:</h2>
               <Suspense fallback={<LoadingTopNews />}>

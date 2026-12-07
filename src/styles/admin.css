@@ -1,0 +1,68 @@
+/*
+  Admin styles: Tailwind 4 + daisyUI 5. Temporary: the admin keeps daisyUI only until it moves to
+  the CMS package (Tailwind 4 + shadcn/ui), then this entry and daisyUI go. The site uses site.css,
+  so daisyUI's classes and theme never reach public pages.
+*/
+@import 'tailwindcss';
+@import './base.css';
+
+@plugin 'daisyui' {
+  themes: false;
+  logs: false;
+}
+
+/* The brand colours with readable contrast: white on #1a76a6 is 5.02:1 (on #31A3DD only 2.83:1). */
+@plugin 'daisyui/theme' {
+  name: 'strahovka';
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f4f6;
+  --color-base-300: #d1d5db;
+  --color-base-content: #1f2937;
+  --color-primary: #1a76a6;
+  --color-primary-content: #ffffff;
+  --color-secondary: #fee440;
+  --color-secondary-content: #1f2937;
+  --color-accent: #37cdff;
+  --color-accent-content: #1f2937;
+  --color-neutral: #1a76a6;
+  --color-neutral-content: #ffffff;
+  --color-info: #2094f3;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #fee440;
+  --color-warning-content: #1f2937;
+  --color-error: #c2410c;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 1rem;
+  --radius-field: 12px;
+  --radius-box: 8px;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Backdrop behind the mobile admin menu. */
+.drawer-toggle ~ .drawer-side > .drawer-overlay {
+  @apply bg-black/30 backdrop-blur-xs;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Buttons: no press scale; the menu panel appears instead of sliding in; spinners pause. */
+  .btn,
+  .btn:active {
+    transform: none;
+    transition: none;
+  }
+  .drawer-side > *:not(.drawer-overlay) {
+    transition: none;
+  }
+  .loading {
+    animation-play-state: paused;
+  }
+}

@@ -6,7 +6,7 @@ import type ReCAPTCHA from 'react-google-recaptcha'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 
-import { Form, Button } from '../UI'
+import { Button } from '@/components/ui/button'
 import Filed from './Filed'
 import { contactSchema } from '@/lib/validation/schema'
 import { newIdempotencyKey, sendContactForm, SendResult } from '@/lib/api'
@@ -67,7 +67,7 @@ export default function ContactForm({ className, ...rest }: { className?: string
     }
   }
   return (
-    <Form onSubmit={(event) => handleSubmit(onSubmit)(event)} className={className}>
+    <form onSubmit={(event) => handleSubmit(onSubmit)(event)} className={className}>
       <div className="flex flex-col gap-6">
         <Filed register={register} errors={errors?.fullName} fieldName="fullName" label="Ваше ім'я" required />
         {/* A phone, an email or both: one is enough (contactSchema). */}
@@ -95,10 +95,10 @@ export default function ContactForm({ className, ...rest }: { className?: string
         ref={recaptchaRef}
       />
 
-      <Button disabled={loading} className={`btn-secondary btn-wide mt-8 ${loading ? 'loading' : ''}`}>
+      <Button type="submit" variant="secondary" size="cta" loading={loading} className="mt-8 w-64">
         Надіслати звернення
       </Button>
       <FormStatus result={result} className="mt-4" />
-    </Form>
+    </form>
   )
 }

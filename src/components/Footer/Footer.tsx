@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { DiCode } from 'react-icons/di'
+import { CodeXmlIcon } from 'lucide-react'
 
 import { Logo } from '../Logo'
 import siteConfig from '@/config/site'
@@ -34,8 +34,8 @@ const FOOTER_LINKS = [
 
 const Footer = () => {
   return (
-    <footer className="mt-auto bg-gradient-to-r from-neutral-100/40 via-white/80 to-neutral-100/40">
-      <div className="mx-auto max-w-screen-xl px-4 py-6 sm:px-6 md:py-16 lg:px-8">
+    <footer className="mt-auto bg-linear-to-r from-neutral-100/40 via-white/80 to-neutral-100/40">
+      <div className="mx-auto max-w-(--breakpoint-xl) px-4 py-6 sm:px-6 md:py-16 lg:px-8">
         <div className="grid grid-cols-1 items-baseline gap-8 lg:grid-cols-3">
           <div>
             <Logo />
@@ -111,7 +111,7 @@ const Footer = () => {
             rel="noreferrer"
             aria-label="Розробник сайту — ovbi.dev"
           >
-            <DiCode className="inline-block text-2xl" aria-hidden="true" />
+            <CodeXmlIcon className="inline-block size-5" aria-hidden="true" />
           </a>
         </p>
       </div>

@@ -1,8 +1,8 @@
 import React from 'react'
 import type { Metadata } from 'next'
-import { Header, Footer, Drawer } from '@/components'
+import { Header, Footer } from '@/components'
 
-import '@/styles/globals.scss'
+import '@/styles/site.css'
 
 type propType = {
   children: React.ReactNode
@@ -27,23 +27,9 @@ export default function RootLayout(props: propType) {
     // Browser extensions add attributes to <html> before hydration; this only silences that element.
     <html lang="uk" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <div className="drawer absolute">
-          <input
-            id="drawer-menu"
-            type="checkbox"
-            className="drawer-toggle"
-            // State only: the burger button (aria-expanded) is the control; keep this out of Tab order.
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-          <div className="drawer-content">
-            <Header />
-            {props.children}
-            <Footer />
-          </div>
-
-          <Drawer />
-        </div>
+        <Header />
+        {props.children}
+        <Footer />
       </body>
     </html>
   )

@@ -8,6 +8,8 @@ import { authClient } from '@/lib/auth-client'
 import { afterSignInPath } from '@/lib/auth/redirect'
 
 import { Field, FormMessage, authErrorMessage } from './fields'
+import { Button } from '@/components/ui/button'
+import SectionDivider from '@/components/SectionDivider'
 
 type Props = { google: boolean; next?: string; oauthError: boolean }
 
@@ -58,31 +60,33 @@ export default function SignInForm({ google, next, oauthError }: Props) {
     <div>
       {google && (
         <>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="cta"
             onClick={signInWithGoogle}
             disabled={pending}
-            className="btn-outline btn w-full gap-3 normal-case"
+            className="w-full gap-3 normal-case"
           >
             <GoogleIcon />
             Увійти через Google
-          </button>
-          <div className="divider my-6">або</div>
+          </Button>
+          <SectionDivider className="my-6">або</SectionDivider>
         </>
       )}
 
       <form onSubmit={signInWithPassword} className="flex flex-col gap-2">
         <Field id="email" label="Email" type="email" autoComplete="email" />
         <Field id="password" label="Пароль" type="password" autoComplete="current-password" />
-        <button type="submit" disabled={pending} className="btn-secondary btn mt-4 w-full">
+        <Button type="submit" variant="secondary" size="cta" loading={pending} className="mt-4 w-full">
           Увійти
-        </button>
+        </Button>
       </form>
 
       <FormMessage error={error} />
 
       <p className="mt-6 text-center">
-        <Link href="/login/forgot-password/" className="link-hover link">
+        <Link href="/login/forgot-password/" className="underline-offset-4 hover:underline">
           Забули пароль?
         </Link>
       </p>

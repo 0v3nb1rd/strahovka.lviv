@@ -39,7 +39,7 @@ const LazyReCAPTCHA = forwardRef<ReCAPTCHA, Props>(function LazyReCAPTCHA({ clas
     <div
       ref={placeholderRef}
       aria-hidden="true"
-      className={`max-w-full rounded border border-gray-200 bg-gray-50 ${className}`}
+      className={`max-w-full rounded-sm border border-gray-200 bg-gray-50 ${className}`}
       style={{ width: WIDGET_WIDTH, height: WIDGET_HEIGHT }}
     />
   )

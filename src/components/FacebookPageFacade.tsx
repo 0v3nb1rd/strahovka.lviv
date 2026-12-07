@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { facebookPageUrl } from '@/config/site'
 import LazyMount from '@/components/LazyMount'
 import { FACEBOOK_PAGE_HEIGHT } from '@/components/facebookPageSize'
+import { buttonVariants } from '@/components/ui/button'
 
 const FacebookPage = dynamic(() => import('@/components/FacebookPage'), {
   ssr: false,
@@ -24,7 +25,7 @@ function FacebookPlaceholder() {
         href={facebookPageUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-primary btn-sm btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className={buttonVariants({ size: 'lg' })}
       >
         Відкрити сторінку<span className="sr-only"> у Facebook (у новій вкладці)</span>
       </a>
