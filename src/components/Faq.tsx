@@ -1,6 +1,7 @@
-import { BiChevronDown } from 'react-icons/bi'
+import { ChevronDownIcon } from 'lucide-react'
 
 import { JsonLd } from './JsonLd'
+import Badge from '@/components/Badge'
 
 const questions = [
   {
@@ -55,7 +56,9 @@ export default function Faq() {
       <JsonLd data={faqJsonLd} />
       <div className="mx-auto max-w-3xl">
         <div className="mb-8 flex flex-col items-center">
-          <span className="badge-secondary badge badge-lg mb-3">Питання</span>
+          <Badge variant="secondary" className="mb-3">
+            Питання
+          </Badge>
           <h2
             id="contacts-faq-title"
             className="text-center text-2xl font-bold leading-tight sm:text-3xl md:text-4xl md:leading-tight"
@@ -73,9 +76,9 @@ export default function Faq() {
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-lg font-semibold text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
                 {question}
-                <BiChevronDown
+                <ChevronDownIcon
                   aria-hidden="true"
-                  fontSize={26}
+                  size={26}
                   className="shrink-0 text-primary group-open:rotate-180 motion-safe:transition-transform"
                 />
               </summary>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import img_cooperation from '@/assets/photos/cooperation.jpg'
 import BlurImage from '@/components/Blur-image'
+import Badge from '@/components/Badge'
 
 export const metadata: Metadata = {
   title: 'Співпраця: стати страховим агентом | Strahovka.lviv',
@@ -18,7 +19,9 @@ export default async function CooperationPage() {
           <div className="flex flex-col gap-8">
             <div className="title mx-auto max-w-2xl">
               <div className="flex flex-col items-center">
-                <span className="badge-secondary badge badge-lg mb-3">Співпраця</span>
+                <Badge variant="secondary" className="mb-3">
+                  Співпраця
+                </Badge>
                 <h1 className="mb-2 max-w-2xl text-center text-2xl font-bold leading-tight sm:text-3xl md:text-4xl md:leading-tight">
                   Стати страховим агентом
                 </h1>

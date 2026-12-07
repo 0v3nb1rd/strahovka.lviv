@@ -1,4 +1,4 @@
-import { BiPhoneCall, BiEnvelope, BiMap } from 'react-icons/bi'
+import { PhoneCallIcon, MailIcon, MapPinIcon } from 'lucide-react'
 import PhoneList from '@/components/PhoneList'
 
 import { Team } from '@/components'
@@ -7,6 +7,7 @@ import type { Metadata } from 'next'
 import ContactForm from '@/components/Forms/ContactForm'
 import siteConfig from '@/config/site'
 import Faq from '@/components/Faq'
+import Badge from '@/components/Badge'
 
 // import { AuthRequiredError } from '@/lib/exceptions'
 
@@ -29,7 +30,9 @@ export default function ContactsPage() {
           <div className="flex flex-col gap-8">
             <div className="title mx-auto max-w-2xl">
               <div className="flex flex-col items-center">
-                <span className="badge-secondary badge badge-lg mb-3">Контакти</span>
+                <Badge variant="secondary" className="mb-3">
+                  Контакти
+                </Badge>
                 <h1 className="mb-2 max-w-2xl text-center text-2xl font-bold leading-tight sm:text-3xl md:text-4xl md:leading-tight">
                   Зв’яжіться з нами
                 </h1>
@@ -45,7 +48,7 @@ export default function ContactsPage() {
                 <li>
                   <div className="flex items-center gap-6">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white  shadow-2xl shadow-primary/50 md:h-[72px] md:w-[72px]">
-                      <BiPhoneCall fontSize={34} />
+                      <PhoneCallIcon size={34} />
                     </div>
                     <span className="flex flex-col">
                       <span className="font-medium text-black/60">Телефон:</span>
@@ -58,7 +61,7 @@ export default function ContactsPage() {
                 <li>
                   <div className="flex items-center gap-6">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#80ed99] shadow-2xl shadow-[#80ed99]/80 md:h-[72px] md:w-[72px]">
-                      <BiEnvelope fontSize={34} />
+                      <MailIcon size={34} />
                     </div>
                     <span className="flex flex-col">
                       <span className="font-medium text-black/60">Електронна пошта:</span>
@@ -72,7 +75,7 @@ export default function ContactsPage() {
                 <li>
                   <div className="flex items-center gap-6">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary shadow-2xl shadow-secondary/50 md:h-[72px] md:w-[72px] ">
-                      <BiMap fontSize={34} />
+                      <MapPinIcon size={34} />
                     </div>
                     <span className="flex flex-col">
                       <span className="text-lg font-medium text-black/60">Адреса:</span>

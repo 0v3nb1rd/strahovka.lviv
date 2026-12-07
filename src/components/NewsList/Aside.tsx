@@ -3,9 +3,11 @@
 import { usePathname } from 'next/navigation'
 
 import Link from 'next/link'
-import { BiInfoCircle, BiHome, BiNews } from 'react-icons/bi'
+import { InfoIcon, HouseIcon, NewspaperIcon } from 'lucide-react'
 
 import { blogRoute } from '@/routes'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export default function Aside({ className, ...rest }: { className?: string }) {
   const pathname = usePathname()
@@ -16,11 +18,14 @@ export default function Aside({ className, ...rest }: { className?: string }) {
         <li>
           <Link
             href="/blog"
-            className={`btn-ghost btn-block btn justify-start gap-2 text-base normal-case ${
-              pathname === '/blog/' ? 'btn-active' : ''
-            }`}
+            aria-current={pathname === '/blog/' ? 'page' : undefined}
+            className={cn(
+              buttonVariants({ variant: 'ghost', size: 'lg' }),
+              'h-12 w-full justify-start gap-2 px-4 text-base',
+              pathname === '/blog/' && 'bg-white shadow-xs'
+            )}
           >
-            <BiHome fontSize={24} />
+            <HouseIcon size={24} />
             Усі статті
           </Link>
         </li>
@@ -29,11 +34,14 @@ export default function Aside({ className, ...rest }: { className?: string }) {
           <li key={route.id}>
             <Link
               href={route.path}
-              className={`btn-ghost btn-block btn justify-start gap-2 text-base normal-case ${
-                pathname?.includes(route.path) ? 'btn-active' : ''
-              }`}
+              aria-current={pathname?.includes(route.path) ? 'page' : undefined}
+              className={cn(
+                buttonVariants({ variant: 'ghost', size: 'lg' }),
+                'h-12 w-full justify-start gap-2 px-4 text-base',
+                pathname?.includes(route.path) && 'bg-white shadow-xs'
+              )}
             >
-              {<route.icon fontSize={24} />}
+              {<route.icon size={24} />}
               {route.label}
             </Link>
           </li>

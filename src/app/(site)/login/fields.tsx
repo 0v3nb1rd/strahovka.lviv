@@ -1,4 +1,6 @@
 // Labelled inputs for the auth forms: the label stays visible, errors are announced (role="alert").
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 
 type FieldProps = {
   id: string
@@ -10,11 +12,11 @@ type FieldProps = {
 
 export function Field({ id, label, type, autoComplete, minLength }: FieldProps) {
   return (
-    <div className="form-control w-full">
-      <label htmlFor={id} className="label">
-        <span className="label-text text-base">{label}</span>
-      </label>
-      <input
+    <div className="flex w-full flex-col gap-2 py-2">
+      <Label htmlFor={id} className="text-base font-normal">
+        {label}
+      </Label>
+      <Input
         id={id}
         name={id}
         type={type}
@@ -22,7 +24,7 @@ export function Field({ id, label, type, autoComplete, minLength }: FieldProps) 
         minLength={minLength}
         maxLength={type === 'password' ? 128 : 254}
         required
-        className="input-bordered input w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="h-12 rounded-xl bg-white px-4 text-base"
       />
     </div>
   )

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { buttonVariants } from '@/components/ui/button'
 
 const PromoSection = () => {
   return (
@@ -9,7 +10,7 @@ const PromoSection = () => {
           Поліс ОСАЦВ не захищає Ваш автомобіль. Він захищає інших учасників дорожнього руху, яким може бути завдано
           шкоди, якщо Ви стали винуватцем ДТП.
         </p>
-        <Link href="/" className="btn-outline btn">
+        <Link href="/" className={buttonVariants({ variant: 'outline', size: 'cta' })}>
           Детальніше
         </Link>
       </div>

@@ -46,7 +46,7 @@ export default function Filed({
       {textarea ? (
         <textarea
           className={`peer block h-24 w-full resize-none appearance-none border-0 border-b border-gray-400 bg-transparent px-2 py-2.5 text-gray-900  focus:outline-hidden focus:ring-0
-						${errors ? 'border-error' : 'focus:border-accent'}
+						${errors ? 'border-destructive' : 'focus:border-primary'}
 					`}
           {...a11y}
           placeholder=" "
@@ -56,7 +56,7 @@ export default function Filed({
         <input
           type={type}
           className={`peer block w-full appearance-none border-0 border-b border-gray-400 bg-transparent px-2 py-2.5 text-gray-900 transition-colors focus:outline-hidden focus:ring-0
-						${errors ? 'border-error' : 'focus:border-accent'}
+						${errors ? 'border-destructive' : 'focus:border-primary'}
 					`}
           {...a11y}
           placeholder={placeholder}

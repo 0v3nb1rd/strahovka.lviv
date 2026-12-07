@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { authClient } from '@/lib/auth-client'
 
 import { Field, FormMessage, authErrorMessage } from '../fields'
+import { Button, buttonVariants } from '@/components/ui/button'
 
 export default function ResetPasswordForm({ token }: { token: string | null }) {
   const [pending, setPending] = useState(false)
@@ -34,7 +35,7 @@ export default function ResetPasswordForm({ token }: { token: string | null }) {
       <div>
         <FormMessage success="Пароль змінено. Усі попередні сеанси завершено — увійдіть з новим паролем." />
         <p className="mt-6 text-center">
-          <Link href="/login/" className="btn-secondary btn">
+          <Link href="/login/" className={buttonVariants({ variant: 'secondary', size: 'cta' })}>
             Увійти
           </Link>
         </p>
@@ -54,14 +55,14 @@ export default function ResetPasswordForm({ token }: { token: string | null }) {
             minLength={12}
           />
           <Field id="confirm" label="Повторіть пароль" type="password" autoComplete="new-password" minLength={12} />
-          <button type="submit" disabled={pending} className="btn-secondary btn mt-4 w-full">
+          <Button type="submit" variant="secondary" size="cta" loading={pending} className="mt-4 w-full">
             Зберегти пароль
-          </button>
+          </Button>
         </form>
       )}
       <FormMessage error={error} />
       <p className="mt-6 text-center">
-        <Link href={token ? '/login/' : '/login/forgot-password/'} className="link-hover link">
+        <Link href={token ? '/login/' : '/login/forgot-password/'} className="underline-offset-4 hover:underline">
           {token ? 'Повернутися до входу' : 'Надіслати новий лист'}
         </Link>
       </p>

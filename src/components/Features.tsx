@@ -9,7 +9,7 @@ export default function FeaturesSection() {
         <div>
           <Badge variant="secondary">Наші особливості</Badge>
           <h2 className="mt-4 pl-4 text-2xl font-bold text-gray-900 md:text-4xl">
-            Повний захист для вашої машини, <br className="lg:block" hidden /> та безліч переваг
+            Повний захист для вашої машини, <br className="hidden lg:block" /> та безліч переваг
           </h2>
         </div>
 

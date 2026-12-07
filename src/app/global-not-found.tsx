@@ -6,6 +6,7 @@ import Link from 'next/link'
 import ErrorScreen, { NOT_FOUND_TEXT, NOT_FOUND_TITLE } from '@/components/ErrorScreen'
 
 import '@/styles/site.css'
+import { buttonVariants } from '@/components/ui/button'
 
 export const metadata: Metadata = {
   title: `${NOT_FOUND_TITLE} | Strahovka.lviv`,
@@ -17,10 +18,10 @@ export default function GlobalNotFound() {
       <body className="bg-gray-200">
         {/* No site header here: centred on the screen instead of below it. */}
         <ErrorScreen title={NOT_FOUND_TITLE} text={NOT_FOUND_TEXT} className="min-h-screen justify-center py-16">
-          <Link href="/" className="btn-secondary btn">
+          <Link href="/" className={buttonVariants({ variant: 'secondary', size: 'cta' })}>
             На головну
           </Link>
-          <Link href="/contacts/" className="btn-outline btn">
+          <Link href="/contacts/" className={buttonVariants({ variant: 'outline', size: 'cta' })}>
             Контакти
           </Link>
         </ErrorScreen>

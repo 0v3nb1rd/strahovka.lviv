@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { DiCode } from 'react-icons/di'
+import { CodeXmlIcon } from 'lucide-react'
 
 import { Logo } from '../Logo'
 import siteConfig from '@/config/site'
@@ -111,7 +111,7 @@ const Footer = () => {
             rel="noreferrer"
             aria-label="Розробник сайту — ovbi.dev"
           >
-            <DiCode className="inline-block text-2xl" aria-hidden="true" />
+            <CodeXmlIcon className="inline-block size-5" aria-hidden="true" />
           </a>
         </p>
       </div>

@@ -12,6 +12,8 @@ import NewsList from '@/components/NewsList/NewsList'
 
 import { Suspense } from 'react'
 import Spinner from '@/components/Spinner'
+import { buttonVariants } from '@/components/ui/button'
+import SectionDivider from '@/components/SectionDivider'
 
 export const metadata: Metadata = {
   title: 'Страхування у Львові: автоцивілка, Зелена карта, КАСКО | Strahovka.lviv',
@@ -45,14 +47,14 @@ export default async function HomePage() {
             <div className="mx-auto w-full rounded-2xl ">
               <img src="/icons/info-yellow.svg" className="m-auto mb-8 h-10 w-10" alt="" />
               <p className="m-auto w-full text-center text-lg text-gray-600 md:w-2/3 md:text-3xl">
-                <span className="text-4xl font-bold text-neutral">“</span>
+                <span className="text-4xl font-bold text-brand">“</span>
                 Поліс <strong>ОСАЦВ</strong> не захищає Ваш автомобіль. Він захищає інших учасників дорожнього руху,
                 яким може бути завдано шкоди, якщо ви стали винуватцем ДТП.
-                <span className="text-4xl font-bold text-neutral">”</span>
+                <span className="text-4xl font-bold text-brand">”</span>
               </p>
               <div className="mt-8 flex items-center justify-center">
                 <div className="ml-2 flex items-center justify-center">
-                  <Link href="/services/car-insurance#service" scroll={false} className="btn-outline btn">
+                  <Link href="/services/car-insurance#service" scroll={false} className={buttonVariants({ variant: 'outline', size: 'cta' })}>
                     Замовити автоцивілку
                   </Link>
                 </div>
@@ -68,28 +70,26 @@ export default async function HomePage() {
 
       <section className="my-20">
         <div className="container">
-          <div className="divider ">
-            <img src="/icons/green-card.svg" className="h-10 w-10 " alt="" />
-          </div>
+          <SectionDivider><img src="/icons/green-card.svg" className="h-10 w-10 " alt="" /></SectionDivider>
           <div className="md:p-12">
             <div className="mx-auto w-full rounded-2xl ">
               <p className="m-auto w-full text-center text-lg text-gray-600 md:w-2/3 md:text-3xl">
-                <span className="text-4xl font-bold text-neutral">“</span>
+                <span className="text-4xl font-bold text-brand">“</span>
                 <strong>Зелена карта</strong> — це поліс обов’язкового страхування цивільної відповідальності
                 автовласників, які в’їжджають на своєму авто на територію країн-учасниць міжнародної системи Зелена
                 карта
-                <span className="text-4xl font-bold text-neutral">”</span>
+                <span className="text-4xl font-bold text-brand">”</span>
               </p>
               <div className="mt-8 flex items-center justify-center">
                 <div className="ml-2 flex items-center justify-center">
-                  <Link href="/services/car-insurance#service" scroll={false} className="btn-outline btn">
+                  <Link href="/services/car-insurance#service" scroll={false} className={buttonVariants({ variant: 'outline', size: 'cta' })}>
                     Замовити Зелену карту
                   </Link>
                 </div>
               </div>
             </div>
           </div>
-          <div className="divider"></div>
+          <SectionDivider />
         </div>
       </section>
 
@@ -97,14 +97,14 @@ export default async function HomePage() {
         <div className="container space-y-8">
           <div className="flex items-end justify-between">
             <div className="">
-              <Badge variant="secondary" linked>
+              <Badge variant="secondary">
                 Останні статті
               </Badge>
               <h2 className="mt-4 pl-4 text-2xl font-bold text-gray-900 md:text-4xl">
                 Тут ви можете ознайомитись з новинами, <br className="lg:block" /> та порадами
               </h2>
             </div>
-            <Link href="/blog" className="btn">
+            <Link href="/blog/" className={buttonVariants({ size: 'cta' })}>
               Усі статті
             </Link>
           </div>
@@ -119,28 +119,26 @@ export default async function HomePage() {
 
       <section className="my-20">
         <div className="container">
-          <div className="divider ">
-            <img src="/icons/safety.svg" className="h-10 w-10 " alt="" />
-          </div>
+          <SectionDivider><img src="/icons/safety.svg" className="h-10 w-10 " alt="" /></SectionDivider>
           <div className="md:p-12">
             <div className="mx-auto w-full rounded-2xl ">
               <p className="m-auto w-full text-center text-lg text-gray-600 md:w-2/3 md:text-3xl">
-                <span className="text-4xl font-bold text-neutral">“</span>
+                <span className="text-4xl font-bold text-brand">“</span>
                 Поліс <strong>КАСКО</strong> захищає Ваш автомобіль практично від будь-яких неприємностей, які можуть з
                 ним статися на стоянці або в дорозі. Усі непередбачені витрати, пов’язані з Вашим авто, він зводить
                 практично до нуля.
-                <span className="text-4xl font-bold text-neutral">”</span>
+                <span className="text-4xl font-bold text-brand">”</span>
               </p>
               <div className="mt-8 flex items-center justify-center">
                 <div className="ml-2 flex items-center justify-center">
-                  <Link href="/services/car-insurance#service" scroll={false} className="btn-outline btn">
+                  <Link href="/services/car-insurance#service" scroll={false} className={buttonVariants({ variant: 'outline', size: 'cta' })}>
                     Замовити КАСКО
                   </Link>
                 </div>
               </div>
             </div>
           </div>
-          <div className="divider"></div>
+          <SectionDivider />
         </div>
       </section>
 

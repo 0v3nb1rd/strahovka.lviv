@@ -4,6 +4,10 @@
 @import './shadcn.css';
 @import './base.css';
 
+/* The site has no dark theme: shadcn's `dark:` classes apply only under a `.dark` ancestor (none),
+   not with the visitor's OS dark mode (Tailwind 4's default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
   Theme (shadcn tokens). Brand: #31A3DD stays for backgrounds and decoration (`brand`); text, white
   text on blue and focus rings use the darker #1a76a6 (`primary`, 5.02:1 with white) — #31A3DD gives

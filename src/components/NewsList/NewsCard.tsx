@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import cn from 'classnames'
+import { cn } from '@/lib/utils'
 import type { Post } from '@/db/schema'
 
 import BlurImage from '../Blur-image'

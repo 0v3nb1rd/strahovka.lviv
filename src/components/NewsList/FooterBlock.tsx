@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-import { BiLike, BiShare } from 'react-icons/bi'
+import { ThumbsUpIcon, Share2Icon } from 'lucide-react'
 
 interface Props {
   id?: number
@@ -76,7 +76,7 @@ export default function FooterBlock({ id, likes, path, title }: Props) {
       {/* «Коментарі» and «Зберегти» were removed (01.12.2026): they did nothing; see the plan. */}
       <div className="flex items-center gap-3">
         <button type="button" onClick={handleShare} aria-label="Поділитися статтею" className="group">
-          <BiShare fontSize={22} aria-hidden="true" className="transition motion-safe:group-hover:scale-110" />
+          <Share2Icon size={22} aria-hidden="true" className="transition motion-safe:group-hover:scale-110" />
         </button>
         <span role="status" className="text-sm text-gray-500">
           {shareNote === 'copied' && 'Посилання скопійовано'}
@@ -91,8 +91,8 @@ export default function FooterBlock({ id, likes, path, title }: Props) {
         aria-pressed={isLiked}
         className="group z-20 ml-auto flex items-center gap-2"
       >
-        <BiLike
-          fontSize={22}
+        <ThumbsUpIcon
+          size={22}
           aria-hidden="true"
           className={`transition motion-safe:group-hover:scale-110 ${isLiked ? 'text-red-500' : ''}`}
         />
