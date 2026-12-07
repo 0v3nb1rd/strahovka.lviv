@@ -65,13 +65,7 @@ export default function ServiceCards({ service }: { service?: ServiceCard[] }) {
             </li>
           ))}
         </ul>
-        <Modal
-          variant="sm"
-          icon_url={modal.icon_url}
-          title={modal.title}
-          checked={modal.on}
-          onClose={handleClose}
-        />
+        <Modal icon_url={modal.icon_url} title={modal.title} open={modal.on} onClose={handleClose} />
       </div>
     )
   }
@@ -85,13 +79,7 @@ export default function ServiceCards({ service }: { service?: ServiceCard[] }) {
           </li>
         ))}
       </ul>
-      <Modal
-        variant="sm"
-        icon_url={modal.icon_url}
-        title={modal.title}
-        checked={modal.on}
-        onClose={handleClose}
-      />
+      <Modal icon_url={modal.icon_url} title={modal.title} open={modal.on} onClose={handleClose} />
     </div>
   )
 }
