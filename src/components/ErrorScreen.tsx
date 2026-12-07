@@ -21,7 +21,8 @@ export default function ErrorScreen({
   return (
     // The page's <main>: Next renders these pages in place of the whole page content (no section layout).
     <main className={`flex flex-col items-center px-4 ${className}`}>
-      <Image src={errorMascot} alt="" className="mb-8 w-56" />
+      {/* The largest thing on these pages (LCP): load it at once, not lazily. */}
+      <Image src={errorMascot} alt="" loading="eager" className="mb-8 w-56" />
       <div className="max-w-md rounded-2xl bg-white px-9 py-10 text-center shadow-md">
         <h1 className="mb-3 text-3xl font-bold">{title}</h1>
         <p className="text-gray-600">{text}</p>
