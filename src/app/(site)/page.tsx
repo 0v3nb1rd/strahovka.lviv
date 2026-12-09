@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { getPosts } from '@/lib/_actions/blog'
 
@@ -45,7 +46,7 @@ export default async function HomePage() {
         <div className="container">
           <div className="md:px-12">
             <div className="mx-auto w-full rounded-2xl ">
-              <img src="/icons/info-yellow.svg" className="m-auto mb-8 h-10 w-10" alt="" />
+              <Image src="/icons/info-yellow.svg" width={40} height={40} className="m-auto mb-8 h-10 w-10" alt="" />
               <p className="m-auto w-full text-center text-lg text-gray-600 md:w-2/3 md:text-3xl">
                 <span className="text-4xl font-bold text-brand">“</span>
                 Поліс <strong>ОСАЦВ</strong> не захищає Ваш автомобіль. Він захищає інших учасників дорожнього руху,
@@ -70,7 +71,7 @@ export default async function HomePage() {
 
       <section className="my-20">
         <div className="container">
-          <SectionDivider><img src="/icons/green-card.svg" className="h-10 w-10 " alt="" /></SectionDivider>
+          <SectionDivider><Image src="/icons/green-card.svg" width={40} height={40} className="h-10 w-10" alt="" /></SectionDivider>
           <div className="md:p-12">
             <div className="mx-auto w-full rounded-2xl ">
               <p className="m-auto w-full text-center text-lg text-gray-600 md:w-2/3 md:text-3xl">
@@ -119,7 +120,7 @@ export default async function HomePage() {
 
       <section className="my-20">
         <div className="container">
-          <SectionDivider><img src="/icons/safety.svg" className="h-10 w-10 " alt="" /></SectionDivider>
+          <SectionDivider><Image src="/icons/safety.svg" width={40} height={40} className="h-10 w-10" alt="" /></SectionDivider>
           <div className="md:p-12">
             <div className="mx-auto w-full rounded-2xl ">
               <p className="m-auto w-full text-center text-lg text-gray-600 md:w-2/3 md:text-3xl">

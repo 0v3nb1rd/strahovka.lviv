@@ -122,7 +122,7 @@ export default async function NewPage(props: Props) {
         {Boolean(service?.length) && (
           <Suspense fallback={<Spinner />}>
             <SectionDivider>
-              <img src="/icons/service.svg" alt="" className="h-10 w-10" />
+              <Image src="/icons/service.svg" width={40} height={40} alt="" className="h-10 w-10" />
             </SectionDivider>
             <div id="service">
               <h2 className="text-center text-2xl font-bold text-gray-600 md:text-3xl">
