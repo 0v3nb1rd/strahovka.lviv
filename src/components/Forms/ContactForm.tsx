@@ -4,6 +4,7 @@ import { useState, useRef } from 'react'
 
 import type ReCAPTCHA from 'react-google-recaptcha'
 import { useForm } from 'react-hook-form'
+import type { InferType } from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup'
 
 import { Button } from '@/components/ui/button'
@@ -13,12 +14,8 @@ import { newIdempotencyKey, sendContactForm, SendResult } from '@/lib/api'
 import { FormStatus, Honeypot } from './LeadFormParts'
 import LazyReCAPTCHA from './LazyReCAPTCHA'
 
-type FormValues = {
-  fullName?: string
-  phone?: string
-  email?: string
-  message?: string
-}
+// The schema is the source of truth: required fields stay required in the submitted data's type.
+type FormValues = InferType<typeof contactSchema>
 
 export default function ContactForm({ className, ...rest }: { className?: string }) {
   const [loading, setLoading] = useState(false)
@@ -38,7 +35,7 @@ export default function ContactForm({ className, ...rest }: { className?: string
   } = useForm<FormValues>({
     // Check a field when it is left, then as it is corrected; a submit with errors focuses the first one.
     mode: 'onTouched',
-    resolver: yupResolver<FormValues>(contactSchema),
+    resolver: yupResolver(contactSchema),
   })
 
   const onSubmit = async (data: FormValues) => {
