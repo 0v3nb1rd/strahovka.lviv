@@ -5,6 +5,7 @@ import Image from 'next/image'
 
 import type ReCAPTCHA from 'react-google-recaptcha'
 import { useForm } from 'react-hook-form'
+import type { InferType } from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup'
 
 import { Button } from '@/components/ui/button'
@@ -15,11 +16,8 @@ import { FormStatus, Honeypot } from '../Forms/LeadFormParts'
 import LazyReCAPTCHA from '../Forms/LazyReCAPTCHA'
 import { orderSchema } from '@/lib/validation/schema'
 
-export interface ServiceFormValues {
-  fullName?: string
-  phone?: string
-  message?: string
-}
+// The schema is the source of truth: required fields stay required in the submitted data's type.
+type ServiceFormValues = InferType<typeof orderSchema>
 
 interface Props {
   open: boolean
@@ -50,7 +48,7 @@ export default function Modal({ open, title, icon_url, onClose }: Props) {
   } = useForm<ServiceFormValues>({
     // Check a field when it is left, then as it is corrected; a submit with errors focuses the first one.
     mode: 'onTouched',
-    resolver: yupResolver<ServiceFormValues>(orderSchema),
+    resolver: yupResolver(orderSchema),
   })
 
   // Closing clears the captcha and the status message (state adjusted during render,

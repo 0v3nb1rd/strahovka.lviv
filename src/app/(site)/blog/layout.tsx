@@ -19,7 +19,7 @@ const NewsLayout = async (props: any) => {
     <main className="main main--news pt-32">
       <div className="container mx-auto">
         <div className="flex flex-wrap justify-between max-lg:flex-col">
-          <Aside className="w-full max-md:mx-4 lg:w-[240px]" />
+          <Aside className="w-full max-md:px-4 lg:w-[240px]" />
 
           <section className="mx-0 w-full pb-6 lg:mx-3 lg:w-[calc(100%-320px)] xl:mx-0 2xl:w-[640px]">
             <Suspense fallback={<LoadingNews />}>{props.children}</Suspense>

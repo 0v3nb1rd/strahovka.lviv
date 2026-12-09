@@ -35,7 +35,7 @@ export default function HeaderBlock({ id, date, views, category, isFullPage }: P
   }, [])
 
   return (
-    <ul className="header mb-3 flex gap-6">
+    <ul className="header mb-3 flex flex-wrap gap-x-6 gap-y-2">
       <li className="">
         <div>
           <Badge variant="primary">{category}</Badge>

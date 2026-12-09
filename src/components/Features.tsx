@@ -19,7 +19,7 @@ export default function FeaturesSection() {
               <Image src="/icons/security.svg" className="w-10" width="512" height="512" alt="" />
 
               <div className="space-y-2">
-                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">
+                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-700">
                   Безпечність
                 </h3>
                 <p className="text-sm text-gray-600">
@@ -41,7 +41,7 @@ export default function FeaturesSection() {
               <Image src="/icons/flexibility.svg" className="w-10" width="512" height="512" alt="" />
 
               <div className="space-y-2">
-                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">Гнучкість</h3>
+                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-700">Гнучкість</h3>
                 <p className="text-sm text-gray-600">
                   Індивідуальний підхід до кожного клієнта з урахуванням його потреб та умов експлуатації авто.
                 </p>
@@ -61,7 +61,7 @@ export default function FeaturesSection() {
               <Image src="/icons/thumb.svg" className="w-10" width="512" height="512" alt="" />
 
               <div className="space-y-2">
-                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">Простота</h3>
+                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-700">Простота</h3>
                 <p className="text-sm text-gray-600">
                   Швидке та зручне оформлення онлайн або в офісі, просте та зрозуміле пояснення страхових термінів та
                   умов.
@@ -81,7 +81,7 @@ export default function FeaturesSection() {
               <Image src="/icons/save.svg" className="w-10" width="512" height="512" alt="" />
 
               <div className="space-y-2">
-                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-600">Економія</h3>
+                <h3 className="text-xl font-medium text-gray-800 transition group-hover:text-yellow-700">Економія</h3>
                 <p className="text-sm text-gray-600">
                   Доступні та конкурентоспроможні ціни на страхові поліси забезпечують економію вашого бюджету.
                 </p>
