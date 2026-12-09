@@ -91,9 +91,9 @@ const Footer = () => {
             {FOOTER_LINKS.map((col) => (
               <div key={col.title}>
                 <p className="font-medium">{col.title}</p>
-                <nav aria-label={col.title} className="mt-4 flex flex-col space-y-2 text-sm text-gray-500">
+                <nav aria-label={col.title} className="mt-4 flex flex-col space-y-2 text-sm text-gray-600">
                   {col.links.map(({ href, label }) => (
-                    <Link key={href} className="hover:opacity-75" href={href}>
+                    <Link key={href} className="hover:text-gray-900" href={href}>
                       {label}
                     </Link>
                   ))}

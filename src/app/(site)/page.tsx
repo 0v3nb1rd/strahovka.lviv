@@ -95,7 +95,7 @@ export default async function HomePage() {
 
       <section className="my-20">
         <div className="container space-y-8">
-          <div className="flex items-end justify-between">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="">
               <Badge variant="secondary">
                 Останні статті
