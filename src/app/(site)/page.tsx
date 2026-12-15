@@ -30,14 +30,11 @@ export default async function HomePage() {
     <main className="main pt-32">
       <section>
         <div className="container">
-          {/* The page heading for screen readers and search engines; the banner is a picture. */}
           <h1 className="sr-only">Страхування у Львові: автоцивілка, Зелена карта, КАСКО</h1>
           <Banner />
 
-          <div className="-mt-24">
-            <div className="container">
-              <ServiceCards />
-            </div>
+          <div className="relative -mt-6 px-3 md:-mt-10 lg:-mt-14">
+            <ServiceCards />
           </div>
         </div>
       </section>

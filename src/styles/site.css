@@ -87,12 +87,17 @@
 }
 
 .banner {
-  @apply relative h-[480px] w-full overflow-hidden rounded-2xl;
-  &::after {
-    @apply absolute bottom-0 left-1/2 h-24 w-full -translate-x-1/2 bg-linear-to-t from-white via-white/60 to-white/0 content-[''];
-  }
+  @apply @container relative overflow-hidden rounded-2xl bg-[#041633] text-white;
+
+  /* Frame only the rightmost 760 × 480 pixels, excluding the original lettering. */
   & > img {
-    @apply object-cover object-center;
+    @apply absolute top-0 right-0 aspect-760/480 h-auto w-full object-cover object-right md:w-[58.46%];
+    mask-image: linear-gradient(black 46%, transparent 98%);
+
+    @variant md {
+      mask-image: linear-gradient(to right, transparent, black 13%), linear-gradient(black 83%, transparent);
+      mask-composite: intersect;
+    }
   }
 }
 
