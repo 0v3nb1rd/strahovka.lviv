@@ -72,10 +72,10 @@ export default function ServiceCards({ service }: { service?: ServiceCard[] }) {
   return (
     <div>
       {/* Cards stretch to the tallest one in the row (equal height). */}
-      <ul className="flex flex-wrap justify-center gap-2 max-lg:flex-col lg:items-stretch lg:gap-4">
+      <ul className="mx-auto grid max-w-[62rem] gap-2 lg:grid-cols-3 lg:gap-4">
         {serviceData.top.map((card) => (
           <li key={card.id} className="flex">
-            <Card {...card} onClick={(obj: any) => handleClick(obj)} />
+            <Card {...card} className="bg-white/95 lg:w-full" onClick={handleClick} />
           </li>
         ))}
       </ul>
