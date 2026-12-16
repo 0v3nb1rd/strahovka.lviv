@@ -1,11 +1,14 @@
 'use client'
 
+import { Button as AdminButton } from '@ovbi/cms/admin/ui'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
-// Preview of the form's current (unsaved) contents, rendered in the browser from the form state:
-// no server request. The site decides what the page looks like (`children`); the package gives
-// the dialog and the rich-text block with the shared `.content` styles.
+import { Button } from '@/components/ui/button'
+
+// Preview of the form's current (unsaved) contents, rendered in the browser from the form state: no
+// server request. The dialog sits on <body>, outside the admin, so the site's own classes (site.css)
+// style it as on the public page.
 
 /** HTML from the editor with the same `.content` styles as the public page. */
 export function RichTextContent({ html, className = '' }: { html: string; className?: string }) {
@@ -20,9 +23,9 @@ export function PreviewButton({ children, label = 'Переглянути' }: { 
   const opener = useRef<HTMLButtonElement>(null)
   return (
     <>
-      <button ref={opener} type="button" className="btn-outline btn" onClick={() => setOpen(true)}>
+      <AdminButton ref={opener} variant="secondary" onClick={() => setOpen(true)}>
         {label}
-      </button>
+      </AdminButton>
       {open && (
         <PreviewDialog
           onClose={() => {
@@ -54,9 +57,9 @@ function PreviewDialog({ children, onClose }: { children: ReactNode; onClose: ()
         <h2 id="rte-preview-title" className="text-sm font-semibold">
           Попередній перегляд — незбережені зміни теж показано
         </h2>
-        <button type="button" className="btn-ghost btn-sm btn" autoFocus onClick={() => ref.current?.close()}>
+        <Button type="button" variant="ghost" size="sm" autoFocus onClick={() => ref.current?.close()}>
           Закрити
-        </button>
+        </Button>
       </div>
       <div className="p-4 md:p-8">{children}</div>
     </dialog>,

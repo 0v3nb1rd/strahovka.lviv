@@ -1,6 +1,6 @@
 import { revalidatePath } from 'next/cache'
 
-import { requirePermission } from '@/lib/auth/session'
+import { cms } from '@/lib/cms'
 import { updateServiceCategory } from '@/lib/_actions/services'
 import { validateServiceUpdate } from '@/lib/validation/service'
 
@@ -8,7 +8,7 @@ import { validateServiceUpdate } from '@/lib/validation/service'
 // page's order cards (name, text, icon). Only these fields are written, whatever else the body
 // carries (slug, images…).
 export async function POST(request: Request) {
-  const guard = await requirePermission(request, { content: ['edit'] })
+  const guard = await cms.requirePermission(request, { service: ['edit'] })
   if ('response' in guard) return guard.response
 
   const body = await request.json().catch(() => null)

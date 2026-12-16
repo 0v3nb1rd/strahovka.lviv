@@ -65,10 +65,9 @@
   }
 }
 
-/* Rich text from the admin editor (service and article bodies). The same class wraps the editing
-   area in components/RichTextEditor, so the editor shows what the page will show. Tailwind's
-   preflight resets headings and lists, hence the explicit styles. `primary` is each entry's own
-   theme colour (shadcn on the site, daisyUI in the admin): both are the darker brand blue. */
+/* Rich text from the admin editor (service and article bodies) on the site, and in the admin's
+   service preview, so it shows what the page will show. Tailwind's preflight resets headings and
+   lists, hence the explicit styles. `primary` is the site theme's darker brand blue. */
 .content {
   & > * + * {
     margin-top: 1em;

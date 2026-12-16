@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { getRelatedService, getServiceCatBySlug } from '@/lib/_actions/services'
-import { requirePagePermission } from '@/lib/auth/session'
+import { cms } from '@/lib/cms'
 import { ServiceForm } from './ServiceForm'
 
 interface Props {
@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function EditServicePage(props: Props) {
   const params = await props.params
-  await requirePagePermission({ content: ['edit'] }, `/adm/services/${encodeURIComponent(params.slug)}/`)
+  await cms.requirePagePermission({ service: ['edit'] }, `/adm/services/${encodeURIComponent(params.slug)}/`)
   const { serviceCat, error } = await getServiceCatBySlug(params.slug)
   if (error) throw error
   if (!serviceCat) notFound()

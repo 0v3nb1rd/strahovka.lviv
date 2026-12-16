@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { Button, Text } from '@ovbi/cms/admin/ui'
 import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 export default function RetryButton({ id }: { id: number }) {
   const router = useRouter()
@@ -29,14 +30,13 @@ export default function RetryButton({ id }: { id: number }) {
   }
 
   return (
-    <div className="flex flex-col gap-1">
-      <button type="button" onClick={retry} disabled={busy} aria-busy={busy} className="btn btn-outline btn-xs">
-        {busy && <span className="loading loading-xs loading-spinner" aria-hidden="true" />}
+    <div className="ovbi:flex ovbi:flex-col ovbi:gap-1">
+      <Button variant="secondary" size="sm" onClick={retry} loading={busy}>
         Повторити
-      </button>
-      <span role="status" aria-live="polite" className="max-w-48 text-xs text-red-600">
+      </Button>
+      <Text as="span" size="xs" tone="error" role="status" aria-live="polite">
         {error}
-      </span>
+      </Text>
     </div>
   )
 }

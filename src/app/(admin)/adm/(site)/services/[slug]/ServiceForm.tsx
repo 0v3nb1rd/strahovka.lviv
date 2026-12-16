@@ -1,11 +1,13 @@
 'use client'
 
-import { useState, useTransition, type FormEvent } from 'react'
+import { DraftNotice, RichTextEditor, useLocalDraft } from '@ovbi/cms/admin/editor'
+import { Button, Field, Input, PageHeader, Text, Textarea, TextLink, useUnsavedChanges } from '@ovbi/cms/admin/ui'
+import { useId, useState, useTransition, type FormEvent } from 'react'
 
-import { DraftNotice, PreviewButton, RichTextContent, RichTextEditor, useLocalDraft } from '@/components/RichTextEditor'
-import { useUnsavedGuard } from '../../components/useUnsavedGuard'
+import { badgeClassName } from '@/components/Badge'
 import { SERVICE_LIMITS, validateServiceUpdate, type CardInput } from '@/lib/validation/service'
 import { CardsEditor, fromDraft, toDraft, type CardDraft } from './CardsEditor'
+import { PreviewButton, RichTextContent } from './Preview'
 
 type TextFields = { title: string; category_ua: string; short_text: string; full_text: string }
 type Fields = TextFields & { cards: CardDraft[] }
@@ -39,8 +41,9 @@ export function ServiceForm({
   const [status, setStatus] = useState<Status>(null)
   const [saving, startSaving] = useTransition()
   const dirty = !same(fields, saved)
+  const fullTextLabel = useId()
 
-  useUnsavedGuard(dirty)
+  useUnsavedChanges(dirty)
   // Unsaved edits survive a closed tab or a crash: a copy in this browser, offered on the next visit.
   const localDraft = useLocalDraft(`strahovka-cms:service:${id}`, fields, saved)
 
@@ -95,15 +98,16 @@ export function ServiceForm({
     })
   }
 
-  const input = 'input w-full'
   return (
-    <form onSubmit={submit} aria-busy={saving} className="mx-auto flex max-w-4xl flex-col gap-6 p-4 lg:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-lg font-bold">Редагування послуги</h1>
-        <a href={`/services/${slug}/`} target="_blank" rel="noopener noreferrer" className="link text-sm">
-          Відкрити на сайті
-        </a>
-      </div>
+    <form onSubmit={submit} aria-busy={saving} className="ovbi:flex ovbi:max-w-4xl ovbi:flex-col ovbi:gap-6">
+      <PageHeader
+        title="Редагування послуги"
+        actions={
+          <TextLink href={`/services/${slug}/`} target="_blank" rel="noopener noreferrer">
+            Відкрити на сайті
+          </TextLink>
+        }
+      />
 
       {localDraft.draft && (
         <DraftNotice
@@ -120,42 +124,44 @@ export function ServiceForm({
         />
       )}
 
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-semibold">Заголовок</span>
-        <input
-          className={input}
-          required
-          maxLength={SERVICE_LIMITS.title}
-          value={fields.title}
-          readOnly={saving}
-          onChange={(e) => set('title')(e.target.value)}
-        />
-      </label>
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-semibold">Бейдж</span>
-        <input
-          className={input}
-          maxLength={SERVICE_LIMITS.category_ua}
-          value={fields.category_ua}
-          readOnly={saving}
-          onChange={(e) => set('category_ua')(e.target.value)}
-        />
-      </label>
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-semibold">Короткий опис</span>
-        <textarea
-          className="textarea w-full text-base"
-          rows={3}
-          maxLength={SERVICE_LIMITS.short_text}
-          value={fields.short_text}
-          readOnly={saving}
-          onChange={(e) => set('short_text')(e.target.value)}
-        />
-        <span className="text-xs text-gray-500">Показується в картці послуги й у пошуковиках.</span>
-      </label>
+      <Field label="Заголовок">
+        {(p) => (
+          <Input
+            {...p}
+            required
+            maxLength={SERVICE_LIMITS.title}
+            value={fields.title}
+            readOnly={saving}
+            onChange={(e) => set('title')(e.target.value)}
+          />
+        )}
+      </Field>
+      <Field label="Бейдж">
+        {(p) => (
+          <Input
+            {...p}
+            maxLength={SERVICE_LIMITS.category_ua}
+            value={fields.category_ua}
+            readOnly={saving}
+            onChange={(e) => set('category_ua')(e.target.value)}
+          />
+        )}
+      </Field>
+      <Field label="Короткий опис" hint="Показується в картці послуги й у пошуковиках.">
+        {(p) => (
+          <Textarea
+            {...p}
+            rows={3}
+            maxLength={SERVICE_LIMITS.short_text}
+            value={fields.short_text}
+            readOnly={saving}
+            onChange={(e) => set('short_text')(e.target.value)}
+          />
+        )}
+      </Field>
 
-      <div className="flex flex-col gap-1">
-        <span id="service-full-text-label" className="text-sm font-semibold">
+      <div className="ovbi:grid ovbi:gap-1.5">
+        <span id={fullTextLabel} className="ovbi:text-sm ovbi:font-medium ovbi:text-zinc-800">
           Текст сторінки
         </span>
         <RichTextEditor
@@ -163,25 +169,23 @@ export function ServiceForm({
           value={fields.full_text}
           onChange={set('full_text')}
           readOnly={saving}
-          labelledBy="service-full-text-label"
+          labelledBy={fullTextLabel}
         />
-        <input type="hidden" name="full_text" value={fields.full_text} />
       </div>
 
       <CardsEditor cards={fields.cards} onChange={set('cards')} readOnly={saving} />
 
-      <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" aria-disabled={saving} aria-busy={saving} className="btn btn-primary">
-          {saving && <span className="loading loading-xs loading-spinner" aria-hidden="true" />}
+      <div className="ovbi:flex ovbi:flex-wrap ovbi:items-center ovbi:gap-4">
+        <Button type="submit" loading={saving}>
           Зберегти
-        </button>
+        </Button>
         {/* Same classes as the public /services/<slug>/ page; built from the form, no request. */}
         <PreviewButton>
           {() => (
             <div className="flex flex-col gap-8 rounded-2xl bg-white p-6">
               <div className="flex flex-col items-center">
                 {fields.category_ua && (
-                  <span className="badge-secondary badge badge-lg mb-3">{fields.category_ua}</span>
+                  <span className={badgeClassName({ variant: 'secondary', className: 'mb-3' })}>{fields.category_ua}</span>
                 )}
                 <h2 className="mb-2 max-w-2xl text-center text-2xl leading-tight font-bold sm:text-3xl md:text-4xl md:leading-tight">
                   {fields.title}
@@ -218,13 +222,9 @@ export function ServiceForm({
             </div>
           )}
         </PreviewButton>
-        <span
-          role="status"
-          aria-live="polite"
-          className={status?.kind === 'error' ? 'text-sm text-red-600' : 'text-sm text-gray-600'}
-        >
+        <Text as="span" role="status" aria-live="polite" tone={status?.kind === 'error' ? 'error' : 'muted'}>
           {status?.text ?? (dirty ? 'Є незбережені зміни' : '')}
-        </span>
+        </Text>
       </div>
     </form>
   )

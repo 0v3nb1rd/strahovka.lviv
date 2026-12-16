@@ -1,6 +1,6 @@
 import * as yup from 'yup'
 
-import { requirePermission } from '@/lib/auth/session'
+import { cms } from '@/lib/cms'
 import { getLead } from '@/lib/leads'
 import { deliverLead } from '@/lib/leads/deliver'
 
@@ -11,7 +11,7 @@ export const maxDuration = 30
 const bodySchema = yup.object({ id: yup.number().strict().integer().positive().required() })
 
 export async function POST(request: Request) {
-  const guard = await requirePermission(request, { lead: ['retry'] })
+  const guard = await cms.requirePermission(request, { lead: ['retry'] })
   if ('response' in guard) return guard.response
 
   let id: number
