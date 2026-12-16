@@ -258,6 +258,16 @@ export const lead = pgTable(
   ]
 )
 
+// Likes and views of blog posts once they live in the CMS (`ovbi.contents`, same ids as `posts`).
+// Counters change on every visit, so they stay in a site table: a view does not touch the CMS row,
+// its `updated_at` or the CMS cache. The foreign key to `ovbi.contents` (on delete cascade) is
+// added in the migration's SQL: that table belongs to the CMS, not to this schema.
+export const postStats = pgTable('post_stats', {
+  contentId: integer('content_id').primaryKey().notNull(),
+  likeCount: integer('like_count').default(0).notNull(),
+  views: integer().default(0).notNull(),
+})
+
 // Row types, named like the Prisma models the components already import.
 export type Service_category = typeof serviceCategory.$inferSelect
 export type Service = typeof service.$inferSelect
