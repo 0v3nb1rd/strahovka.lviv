@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"engines": {
-		"node": "22.x"
+		"node": "24.x"
 	},
 	"scripts": {
 		"dev": "next dev",
@@ -19,13 +19,8 @@
 		"@base-ui/react": "1.9.0",
 		"@hookform/resolvers": "7.0.9",
 		"@neondatabase/serverless": "1.2.1",
-		"@tiptap/extension-image": "3.35.1",
-		"@tiptap/pm": "3.35.1",
-		"@tiptap/react": "3.35.1",
-		"@tiptap/starter-kit": "3.35.1",
-		"@types/bcrypt": "^5.0.0",
-		"bcrypt": "^5.1.0",
-		"better-auth": "1.7.29",
+		"@ovbi/cms": "npm:@ovbidev/cms@0.3.0",
+		"@vercel/blob": "2.9.0",
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",
 		"drizzle-orm": "0.45.4",
@@ -51,7 +46,6 @@
 		"@types/react-dom": "^19.3.0",
 		"@types/react-google-recaptcha": "^2.1.9",
 		"@types/sanitize-html": "^2.16.2",
-		"daisyui": "5.8.2",
 		"drizzle-kit": "0.31.11",
 		"encoding": "^0.1.13",
 		"eslint": "^9.39.5",
