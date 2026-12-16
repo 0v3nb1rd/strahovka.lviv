@@ -1,3 +1,7 @@
+// Uploads from the admin live in the project's Vercel Blob store, served from
+// https://<store id>.public.blob.vercel-storage.com (the id is part of the read-write token).
+const blobStore = /^vercel_blob_rw_([a-z\d]+)_/i.exec(process.env.BLOB_READ_WRITE_TOKEN ?? '')?.[1]
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -32,6 +36,7 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'facebook.com',
       },
+      ...(blobStore ? [{ protocol: 'https', hostname: `${blobStore.toLowerCase()}.public.blob.vercel-storage.com` }] : []),
     ],
   },
   trailingSlash: true,
@@ -57,9 +62,15 @@ const nextConfig = {
       },
     ]
   },
-  // The list lives in src/config/redirects.js (the CMS will import it into the database).
+  // Old site URLs: src/config/redirects.js (the CMS will import it into the database). Then the
+  // addresses of the admin before OvBi CMS (sign-in, articles).
   async redirects() {
-    return require('./src/config/redirects.js')
+    return [
+      ...require('./src/config/redirects.js'),
+      { source: '/login/:path*', destination: '/adm/login/', permanent: true },
+      { source: '/adm/blog/:path*', destination: '/adm/content/', permanent: true },
+      { source: '/adm/news/:path*', destination: '/adm/content/', permanent: true },
+    ]
   },
 }
 
