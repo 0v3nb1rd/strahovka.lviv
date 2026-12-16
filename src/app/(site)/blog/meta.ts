@@ -1,4 +1,4 @@
-import type { PostCategory } from '@/lib/validation/post'
+import type { PostCategory } from '@/lib/blog-url'
 
 // Titles and descriptions of the blog list pages (search results and link previews).
 export const BLOG_META = {

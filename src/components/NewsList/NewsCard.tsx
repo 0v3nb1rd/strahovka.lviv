@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
-import type { Post } from '@/db/schema'
+import type { BlogPost } from '@/lib/_actions/blog'
 
 import BlurImage from '../Blur-image'
 
@@ -9,7 +9,7 @@ import FooterBlock from './FooterBlock'
 import { postPath } from '@/lib/blog-url'
 
 interface Props {
-  data: Post
+  data: BlogPost
   maxLength?: number
 }
 
@@ -19,12 +19,12 @@ interface Props {
  * link is invalid HTML and confuses keyboards and screen readers).
  */
 export default function NewsCard({ data, maxLength }: Props) {
-  const href = postPath(data.category ?? '', data.slug)
+  const href = postPath(data.category, data.slug)
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow delay-75 duration-100 focus-within:shadow-xl hover:shadow-xl">
       <div className="px-5 py-4">
         {maxLength === undefined && (
-          <HeaderBlock date={data?.created_at} category={data?.category_ua} id={data?.id} views={data?.views} />
+          <HeaderBlock date={data.publishedAt} category={data.categoryName} id={data.id} views={data.views} />
         )}
 
         <h2 className={`line-clamp-3 font-medium ${maxLength === 3 ? 'text-xl' : 'text-2xl'}`}>
@@ -37,7 +37,7 @@ export default function NewsCard({ data, maxLength }: Props) {
         </h2>
       </div>
 
-      {data?.image_url && (
+      {data.cover && (
         <figure
           className={cn(' relative mt-auto w-full', {
             'h-[240px]': maxLength === 3,
@@ -45,7 +45,7 @@ export default function NewsCard({ data, maxLength }: Props) {
           })}
         >
           <BlurImage
-            src={`${data?.image_url}`}
+            src={data.cover.url}
             // Decorative here: the title right above names the article.
             alt=""
             fill
@@ -55,7 +55,7 @@ export default function NewsCard({ data, maxLength }: Props) {
         </figure>
       )}
 
-      {maxLength === undefined && <FooterBlock id={data?.id} likes={data?.like_count} path={href} title={data.title} />}
+      {maxLength === undefined && <FooterBlock id={data?.id} likes={data.likes} path={href} title={data.title} />}
     </article>
   )
 }

@@ -1,12 +1,12 @@
 import { Suspense } from 'react'
 import { cn } from '@/lib/utils'
-import type { Post } from '@/db/schema'
+import type { BlogPost } from '@/lib/_actions/blog'
 
 import NewsCard from './NewsCard'
 import SkeletonNews from '@/app/(site)/blog/components/LoadingTopNews'
 
 interface Props {
-  newsData: Post[]
+  newsData: BlogPost[]
   maxLength?: number
 }
 
@@ -17,7 +17,7 @@ export default function NewsList({ newsData, maxLength }: Props) {
         'grid-cols-1 md:grid-cols-2 lg:grid-cols-3': maxLength === 3,
       })}
     >
-      {newsData?.slice(0, maxLength).map((data: Post) => (
+      {newsData?.slice(0, maxLength).map((data) => (
         <li key={data.id}>
           <Suspense fallback={<SkeletonNews />}>
             <NewsCard maxLength={maxLength} data={data} />

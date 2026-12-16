@@ -67,8 +67,8 @@ export async function GET() {
     '## Статті',
     '',
     ...posts.map((p) => {
-      const about = toPlainText(p.short_text)
-      return `- [${oneLine(toPlainText(p.title))}](${absoluteUrl(postPath(p.category ?? 'news', p.slug))})${
+      const about = toPlainText(p.excerpt)
+      return `- [${oneLine(toPlainText(p.title))}](${absoluteUrl(postPath(p.category, p.slug))})${
         about ? `: ${oneLine(about)}` : ''
       }`
     }),

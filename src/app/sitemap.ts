@@ -21,19 +21,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === '' ? 1 : 0.7,
   }))
 
-  // Fetch dynamic blog posts directly from database
-  const blogNews = await getPostSitemapEntries('news')
-  const blogNewsEntries = blogNews.map((p) => ({
-    url: `${SITE_URL}${addTrailingSlash(`/blog/news/${p.slug}`)}`,
-    lastModified: p.updated_at ?? p.created_at ?? undefined,
-    changeFrequency: 'daily' as const,
-    priority: 0.8,
-  }))
-
-  const blogTips = await getPostSitemapEntries('tips')
-  const blogTipsEntries = blogTips.map((p) => ({
-    url: `${SITE_URL}${addTrailingSlash(`/blog/tips/${p.slug}`)}`,
-    lastModified: p.updated_at ?? p.created_at ?? undefined,
+  // Published articles from the CMS (those marked noindex are left out).
+  const blogEntries = (await getPostSitemapEntries()).map((p) => ({
+    url: `${SITE_URL}${p.path}`,
+    lastModified: p.lastModified,
     changeFrequency: 'daily' as const,
     priority: 0.8,
   }))
@@ -47,5 +38,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }))
 
-  return [...staticEntries, ...serviceEntries, ...blogNewsEntries, ...blogTipsEntries]
+  return [...staticEntries, ...serviceEntries, ...blogEntries]
 }
