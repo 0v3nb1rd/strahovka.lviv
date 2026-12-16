@@ -64,6 +64,13 @@
       "when": 1797439536085,
       "tag": "0008_post_stats",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797443576691,
+      "tag": "0009_cms_owns_users_and_posts",
+      "breakpoints": true
     }
   ]
 }
